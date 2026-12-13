@@ -718,6 +718,10 @@
           "href": "/case-studies"
         },
         {
+          "label": "金融 AI 安全驗證",
+          "href": "/services/fintech-ai-security-assurance"
+        },
+        {
           "label": "核心技術",
           "href": "/technology"
         },
@@ -1075,6 +1079,75 @@
       "closingStatement": "讓每一次共創，留下可驗證、可重用、可持續改善的資安能力。",
       "cta": { "label": "討論共創場景", "href": "/contact" },
       "foundersLink": { "label": "認識創辦團隊", "href": "/company/founders" }
+    },
+    "fintechAssurancePage": {
+      "eyebrow": "FINTECH AI SECURITY ASSURANCE",
+      "title": "金融 AI 安全驗證服務",
+      "summary": "針對金融服務的 AI 應用與軟體，提供 AI 輔助原始碼檢測、受控紅隊驗測、防禦性 AI 研判及團隊培訓。每項工作先確認授權範圍、資料邊界與驗收方式，再交付可供覆核的證據。",
+      "homeEyebrow": "CORE SERVICE · FINTECH AI ASSURANCE",
+      "homeTitle": "金融 AI 安全驗證服務",
+      "homeSummary": "涵蓋 AI 輔助原始碼檢測、受控紅隊、防禦性 AI 研判與培訓，將發現連到改善與重驗。",
+      "homeLinkLabel": "查看服務內容",
+      "serviceTitle": "四項核心服務",
+      "serviceSummary": "可依既有 AppSec、SOC 與 AI 治理流程選擇服務範圍；具體測項與交付內容在工作說明書中確認。",
+      "services": [
+        {
+          "id": "code-review",
+          "title": "AI 輔助原始碼檢測",
+          "description": "以相同版本和範圍對照既有掃描基線，由人員覆核新增發現與誤報，追蹤修補及原案重驗。"
+        },
+        {
+          "id": "ai-red-team",
+          "title": "受控 AI Red Team",
+          "description": "在授權環境使用合成或核准資料，測試 AI 應用及 Agent／MCP 的權限、資料出口、告警與留證；可納入主管桌上演練。"
+        },
+        {
+          "id": "defensive-ai",
+          "title": "防禦性 AI 研判",
+          "description": "把核准情資與資產、部署版本及告警對照，保留來源與反證，交由資安團隊判讀和處置。"
+        },
+        {
+          "id": "team-enablement",
+          "title": "AI 安全培訓與交班",
+          "description": "以金融場景練習測試邊界、證據覆核與改善追蹤，交接查核表及重驗方法。"
+        }
+      ],
+      "processTitle": "從授權範圍到原案重驗",
+      "processSummary": "每個委託先確定可測的系統、資料與責任，再用可重驗的證據支持改善決策。",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "確認授權範圍",
+          "description": "與業主定義系統、資料處理位置、排除項、測試時段及驗收方式。"
+        },
+        {
+          "id": "baseline",
+          "title": "建立比較基線",
+          "description": "保留版本、既有控制與已知結果，以相同範圍比較後續檢測與演練。"
+        },
+        {
+          "id": "validate",
+          "title": "受控驗測與覆核",
+          "description": "在核准環境執行檢測與情境測試，記錄預期和實際結果、來源及人工判讀。"
+        },
+        {
+          "id": "retest",
+          "title": "修補、重驗與交班",
+          "description": "將發現連到主責與改善工單，由客戶核對複測證據並決定後續處置。"
+        }
+      ],
+      "outputsTitle": "可供團隊覆核的交付紀錄",
+      "outputs": [
+        "核准範圍、排除項與資料處理邊界",
+        "版本化測項與證據索引",
+        "發現事項、主責與改善工單",
+        "原案複測結果與交班摘要"
+      ],
+      "boundaryTitle": "由客戶掌握的安全邊界",
+      "boundaryNote": "測試只在客戶核准的系統、時段與資料範圍內執行，優先使用合成或授權資料。客戶保有啟停、風險接受及對外通報決策；交付依實際測項與證據描述，不等同第三方認證或保證零風險。",
+      "platformNote": "可依場域需求搭配 SenseL 的證據與驗證工作流，讓檢測、改善和重驗有跡可循。",
+      "platformLink": { "label": "查看 SenseL 平台", "href": "/platform" },
+      "cta": { "label": "討論 AI 安全驗證範圍", "href": "/contact" }
     },
     "trustPage": {
       "eyebrow": "TRUST CENTER",
@@ -1943,6 +2016,10 @@
           "href": "/case-studies"
         },
         {
+          "label": "FinTech AI Assurance",
+          "href": "/services/fintech-ai-security-assurance"
+        },
+        {
           "label": "Technology",
           "href": "/technology"
         },
@@ -2300,6 +2377,75 @@
       "closingStatement": "Make every collaboration a source of security capabilities that can be verified, reused, and improved.",
       "cta": { "label": "Discuss a co-creation opportunity", "href": "/contact" },
       "foundersLink": { "label": "Meet the founders", "href": "/company/founders" }
+    },
+    "fintechAssurancePage": {
+      "eyebrow": "FINTECH AI SECURITY ASSURANCE",
+      "title": "FinTech AI Security Assurance",
+      "summary": "Scoped code review, AI red-team testing, defensive analysis, and training for financial services, with human review and traceable evidence.",
+      "homeEyebrow": "CORE SERVICE · FINTECH AI ASSURANCE",
+      "homeTitle": "FinTech AI Security Assurance",
+      "homeSummary": "Connect AI-assisted code review, controlled red-team testing, defensive analysis, and training to remediation and retesting.",
+      "homeLinkLabel": "Explore the service",
+      "serviceTitle": "Four service areas",
+      "serviceSummary": "Select a scope that fits existing AppSec, SOC, and AI governance workflows. Tests and deliverables are agreed in the statement of work.",
+      "services": [
+        {
+          "id": "code-review",
+          "title": "AI-assisted source-code review",
+          "description": "Compare the same code version and scope with existing scan results. People review new findings and false positives, then track fixes and retests."
+        },
+        {
+          "id": "ai-red-team",
+          "title": "Controlled AI red-team testing",
+          "description": "Use an authorized environment and synthetic or approved data to test AI applications, Agent/MCP permissions, data egress, alerts, and evidence. Leadership tabletop exercises can be included."
+        },
+        {
+          "id": "defensive-ai",
+          "title": "Defensive AI-assisted analysis",
+          "description": "Relate approved threat intelligence to assets, deployment versions, and alerts. Preserve sources and counter-evidence for human security review and response."
+        },
+        {
+          "id": "team-enablement",
+          "title": "AI security training and handover",
+          "description": "Use financial-services scenarios to practice test boundaries, evidence review, and remediation tracking. Hand over checklists and retest methods."
+        }
+      ],
+      "processTitle": "From authorized scope to retest",
+      "processSummary": "Each engagement starts by agreeing on testable systems, data, and responsibilities, then uses repeatable evidence to support improvement decisions.",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "Agree on scope and authority",
+          "description": "Define systems, data-processing locations, exclusions, test windows, and acceptance with the owner."
+        },
+        {
+          "id": "baseline",
+          "title": "Preserve a comparison baseline",
+          "description": "Record versions, existing controls, and known results so later tests can be compared on the same scope."
+        },
+        {
+          "id": "validate",
+          "title": "Test and review under control",
+          "description": "Run checks and scenarios in an approved environment, recording expected and observed results, sources, and human review."
+        },
+        {
+          "id": "retest",
+          "title": "Remediate, retest, and hand over",
+          "description": "Link findings to owners and work items. The customer reviews retest evidence and decides the next action."
+        }
+      ],
+      "outputsTitle": "Records your team can review",
+      "outputs": [
+        "Approved scope, exclusions, and data boundaries",
+        "Versioned test cases and an evidence index",
+        "Findings, owners, and remediation work items",
+        "Original-case retest results and handover summary"
+      ],
+      "boundaryTitle": "Customer-controlled boundaries",
+      "boundaryNote": "Testing is limited to systems, windows, and data the customer approves, with synthetic or authorized data preferred. The customer retains decisions on start and stop, risk acceptance, and external reporting. Results describe the tested scope and evidence; they are not third-party certification or a guarantee of zero risk.",
+      "platformNote": "When appropriate, SenseL evidence and validation workflows can connect testing, remediation, and retesting within the agreed scope.",
+      "platformLink": { "label": "Explore the SenseL platform", "href": "/platform" },
+      "cta": { "label": "Discuss an AI assurance scope", "href": "/contact" }
     },
     "trustPage": {
       "eyebrow": "TRUST CENTER",

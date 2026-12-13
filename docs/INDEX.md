@@ -38,4 +38,5 @@
 - `../PLANS.md` — ExecPlan rules.
 - `plans/0001-public-portal-mvp.md` — active implementation plan.
 - `plans/0002-corporate-culture.md` — bilingual corporate culture page and publication checks.
+- `plans/0003-fintech-ai-assurance.md` — de-identified FinTech AI Security Assurance landing page.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

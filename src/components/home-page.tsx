@@ -126,6 +126,14 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
               </article>
             ))}
           </div>
+          <article className="mt-5 flex flex-col gap-6 rounded-[1.6rem] border border-forest bg-forest p-7 text-warm-white sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-avocado">{content.fintechAssurancePage.homeEyebrow}</p>
+              <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em]">{content.fintechAssurancePage.homeTitle}</h3>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-white/70 sm:text-base">{content.fintechAssurancePage.homeSummary}</p>
+            </div>
+            <Link className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold text-avocado hover:text-warm-white" href={localizedHref(locale, "/services/fintech-ai-security-assurance")}>{content.fintechAssurancePage.homeLinkLabel}<ArrowIcon /></Link>
+          </article>
         </Container>
       </section>
 

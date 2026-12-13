@@ -12,6 +12,8 @@ const requiredCaseIds = ["regional-hospital-edr", "semiconductor-ot-energy", "sm
 const requiredNdrDownloads = ["datasheet-zh-hant", "datasheet-en", "catalog-zh-hant"];
 const requiredCultureValueIds = ["integrity-evidence", "research-practice", "co-create-productize", "accountable-delivery"];
 const requiredCultureStepIds = ["define", "build", "evolve"];
+const requiredFintechServiceIds = ["code-review", "ai-red-team", "defensive-ai", "team-enablement"];
+const requiredFintechStepIds = ["scope", "baseline", "validate", "retest"];
 const forbiddenPublicNames = ["童綜合", "光田", "美光", "鼎新", "Micron", "Tungs", "Kuang Tien"];
 const forbiddenUnapprovedClaims = ["1,000", "1000 endpoints", "千台 EDR", "1,700", "10,207", "6.04%", "33 days", "33 天"];
 const allowedMaturity = new Set(["open-source-mvp", "public-research-artifact", "research-preview", "lab-baseline"]);
@@ -57,6 +59,28 @@ for (const locale of requiredLocales) {
       !site.footer?.links?.some(({ href }) => href === "/company/culture") ||
       !site.footer?.links?.some(({ href }) => href === "/company/founders")) {
     errors.push(`${locale}: company navigation must include culture and retain the founders footer link`);
+  }
+
+  const fintech = site.fintechAssurancePage;
+  if (!fintech?.title || !fintech.summary || !fintech.homeTitle || !fintech.homeSummary || !fintech.serviceTitle ||
+      !fintech.processTitle || !fintech.outputsTitle || fintech.outputs?.length !== 4 ||
+      !fintech.boundaryNote || fintech.cta?.href !== "/contact" || fintech.platformLink?.href !== "/platform") {
+    errors.push(`${locale}: incomplete FinTech AI Security Assurance page`);
+  }
+  if ((fintech?.summary?.length ?? 0) > 155) errors.push(`${locale}: FinTech assurance meta description is longer than 155 characters`);
+  for (const [items, requiredIds, label] of [
+    [fintech?.services ?? [], requiredFintechServiceIds, "service"],
+    [fintech?.steps ?? [], requiredFintechStepIds, "delivery step"],
+  ]) {
+    if (JSON.stringify(items.map(({ id }) => id)) !== JSON.stringify(requiredIds)) {
+      errors.push(`${locale}: FinTech assurance ${label} ids or order differ from the required set`);
+    }
+    for (const item of items) {
+      if (!item.title || !item.description) errors.push(`${locale}: incomplete FinTech assurance ${label} ${item.id}`);
+    }
+  }
+  if (!site.footer?.links?.some(({ href }) => href === "/services/fintech-ai-security-assurance")) {
+    errors.push(`${locale}: footer must link to FinTech AI Security Assurance`);
   }
 
   if (!site.meta?.title || !site.meta?.description) errors.push(`${locale}: missing metadata`);
@@ -160,6 +184,20 @@ const cultureIds = (locale, field) => content[locale]?.culturePage?.[field]?.map
 for (const field of ["values", "steps"]) {
   if (JSON.stringify(cultureIds("zh-Hant", field)) !== JSON.stringify(cultureIds("en", field))) {
     errors.push(`Corporate culture ${field} ids and order must match across locales`);
+  }
+}
+
+const fintechIds = (locale, field) => content[locale]?.fintechAssurancePage?.[field]?.map(({ id }) => id) ?? [];
+for (const field of ["services", "steps"]) {
+  if (JSON.stringify(fintechIds("zh-Hant", field)) !== JSON.stringify(fintechIds("en", field))) {
+    errors.push(`FinTech assurance ${field} ids and order must match across locales`);
+  }
+}
+for (const locale of requiredLocales) {
+  const serializedFintech = JSON.stringify(content[locale]?.fintechAssurancePage ?? {});
+  const withheldTerms = ["\u7389\u5c71\u4eba\u58fd", "\u4e09\u5546\u7f8e\u90a6", "\u8cc7\u7b56\u6703", "\u96fb\u5b50\u4fdd\u55ae", "\u56db\u9031", "HTB", "COAE", "HDIM", "GuardLoop"];
+  for (const term of withheldTerms) {
+    if (serializedFintech.includes(term)) errors.push(`${locale}: FinTech assurance page contains withheld proposal detail`);
   }
 }
 

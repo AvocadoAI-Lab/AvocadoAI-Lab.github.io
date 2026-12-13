@@ -189,6 +189,29 @@ export type CulturePage = {
   foundersLink: Cta;
 };
 
+export type FintechAssurancePage = {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  homeEyebrow: string;
+  homeTitle: string;
+  homeSummary: string;
+  homeLinkLabel: string;
+  serviceTitle: string;
+  serviceSummary: string;
+  services: CultureItem[];
+  processTitle: string;
+  processSummary: string;
+  steps: CultureItem[];
+  outputsTitle: string;
+  outputs: string[];
+  boundaryTitle: string;
+  boundaryNote: string;
+  platformNote: string;
+  platformLink: Cta;
+  cta: Cta;
+};
+
 export type Workshop = {
   title: string;
   description: string;
@@ -347,6 +370,7 @@ export type SiteContent = {
     registrationNumber: string;
   };
   culturePage: CulturePage;
+  fintechAssurancePage: FintechAssurancePage;
   trustPage: {
     eyebrow: string;
     title: string;
