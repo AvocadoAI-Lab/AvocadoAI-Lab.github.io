@@ -14,7 +14,7 @@ The public portal uses Next.js static export and bilingual content in `src/conte
 
 - [x] 2026-12-13: Added original bilingual culture content, a dedicated company route, navigation, metadata, sitemap, and content/route validation checks.
 - [x] 2026-12-13: Passed repository checks and both production build modes; inspected Traditional Chinese desktop/mobile and English mobile renders at true 375px, plus 320px overflow checks.
-- [ ] 2026-12-13: Publish and verify the Traditional Chinese and English culture pages on the live portal.
+- [x] 2026-12-13: Published and verified the Traditional Chinese and English culture pages on the live portal.
 
 ## Surprises & Discoveries
 
@@ -40,4 +40,4 @@ Revert the focused culture-page commit to restore the former company navigation 
 
 ## Outcomes & Retrospective
 
-The dedicated culture route now presents four Avocado.ai-specific values and a three-stage field-to-component-to-product workflow in both locales. The top-level company link reaches culture, while the founders contact page is unchanged and remains linked from the footer and culture closing panel. `npm run check`, `npm run build`, and `npm run build:pages` passed; generated routes and visual layouts were inspected at desktop and mobile sizes. Publication verification remains pending.
+The dedicated culture route now presents four Avocado.ai-specific values and a three-stage field-to-component-to-product workflow in both locales. The top-level company link reaches culture, while the founders contact page is unchanged and remains linked from the footer and culture closing panel. `npm run check`, `npm run build`, and `npm run build:pages` passed; generated routes and visual layouts were inspected at desktop and mobile sizes. GitHub Pages deployment and CI passed, and both live culture URLs returned HTTP 200 with the expected localized heading.

@@ -14,7 +14,7 @@ An owner-supplied board proposal is a confidential source for the service taxono
 
 - [x] 2026-12-13: Added a bilingual de-identified service page and a compact homepage/footer entry.
 - [x] 2026-12-13: Passed content, route, type, lint, build, static export, privacy scan, and mobile visual checks.
-- [ ] 2026-12-13: Publish and verify both localized routes on the live portal.
+- [x] 2026-12-13: Published and verified both localized routes on the live portal.
 
 ## Surprises & Discoveries
 
@@ -41,4 +41,4 @@ Revert the focused service-page commit to remove the service route, content, hom
 
 ## Outcomes & Retrospective
 
-The bilingual landing page now explains four service areas, scoped delivery, representative records, and customer-controlled boundaries. The homepage and footer link to it without changing the three existing market solutions. `npm run check`, `npm run build`, and `npm run build:pages` passed; desktop and true 375px/320px mobile renders were inspected with one H1 and no horizontal overflow. A source/privacy review found no client identity, financial or schedule terms, certification, or proposal file in the public page. Publication verification remains pending.
+The bilingual landing page now explains four service areas, scoped delivery, representative records, and customer-controlled boundaries. The homepage and footer link to it without changing the three existing market solutions. `npm run check`, `npm run build`, and `npm run build:pages` passed; desktop and true 375px/320px mobile renders were inspected with one H1 and no horizontal overflow. A source/privacy review found no client identity, financial or schedule terms, certification, or proposal file in the public page. GitHub Pages deployment and CI passed; both live service URLs and the homepage entry returned HTTP 200 with the expected localized content.
