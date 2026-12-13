@@ -37,4 +37,5 @@
 - `../AGENTS.md` — persistent repository instructions.
 - `../PLANS.md` — ExecPlan rules.
 - `plans/0001-public-portal-mvp.md` — active implementation plan.
+- `plans/0002-corporate-culture.md` — bilingual corporate culture page and publication checks.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

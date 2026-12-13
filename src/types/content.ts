@@ -167,6 +167,28 @@ export type TrustSection = {
   items: string[];
 };
 
+export type CultureItem = {
+  id: string;
+  title: string;
+  description: string;
+};
+
+export type CulturePage = {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  valuesEyebrow: string;
+  valuesTitle: string;
+  values: CultureItem[];
+  modelEyebrow: string;
+  modelTitle: string;
+  modelSummary: string;
+  steps: CultureItem[];
+  closingStatement: string;
+  cta: Cta;
+  foundersLink: Cta;
+};
+
 export type Workshop = {
   title: string;
   description: string;
@@ -324,6 +346,7 @@ export type SiteContent = {
     registrationNumberLabel: string;
     registrationNumber: string;
   };
+  culturePage: CulturePage;
   trustPage: {
     eyebrow: string;
     title: string;

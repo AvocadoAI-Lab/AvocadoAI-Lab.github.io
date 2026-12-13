@@ -26,7 +26,7 @@
         },
         {
           "label": "公司",
-          "href": "/company/founders"
+          "href": "/company/culture"
         }
       ],
       "customerLogin": {
@@ -722,6 +722,10 @@
           "href": "/technology"
         },
         {
+          "label": "企業文化",
+          "href": "/company/culture"
+        },
+        {
           "label": "創辦團隊",
           "href": "/company/founders"
         },
@@ -1020,6 +1024,58 @@
       "registrationNumberLabel": "統一編號",
       "registrationNumber": "95433935"
     },
+    "culturePage": {
+      "eyebrow": "AVOCADO.AI · COMPANY CULTURE",
+      "title": "以可信研發，鑄造可落地的資安能力。",
+      "summary": "酪梨智慧從真實場域出發，研發 AI 資安技術，將可驗證的能力轉化為可組合的資安應用元件、服務與產品，與客戶共創 IT、OT 與 AI 系統的安全解法。",
+      "valuesEyebrow": "OUR VALUES",
+      "valuesTitle": "四項核心價值",
+      "values": [
+        {
+          "id": "integrity-evidence",
+          "title": "誠實與可驗證",
+          "description": "如實說明能力、限制與未知；讓資安判斷可追溯來源，不以 AI 推測代替事實。"
+        },
+        {
+          "id": "research-practice",
+          "title": "研發與落地",
+          "description": "結合資安研究、AI 與產品工程，在明確邊界內驗證，讓技術回應實際營運流程。"
+        },
+        {
+          "id": "co-create-productize",
+          "title": "共創與產品化",
+          "description": "與客戶釐清場域需求，把可重用的解法鑄造成資安應用元件，逐步延伸為服務與產品。"
+        },
+        {
+          "id": "accountable-delivery",
+          "title": "負責任的交付",
+          "description": "尊重資料邊界、智慧財產與授權；高風險動作保留人工核准，讓交付與改善有跡可循。"
+        }
+      ],
+      "modelEyebrow": "HOW WE WORK",
+      "modelTitle": "從場域問題到可重用的產品能力",
+      "modelSummary": "我們以明確範圍、可組合元件與驗證證據，連接客戶需求、服務交付和產品演進。",
+      "steps": [
+        {
+          "id": "define",
+          "title": "定義場域與邊界",
+          "description": "共同盤點資產、風險、資料授權與驗收目標，先把問題及責任範圍說清楚。"
+        },
+        {
+          "id": "build",
+          "title": "鑄造應用元件",
+          "description": "將觀測、分析、驗證與證據能力組成可重用元件，銜接既有工具與工作流程。"
+        },
+        {
+          "id": "evolve",
+          "title": "交付、驗證、演進",
+          "description": "依約定範圍形成服務與產品，記錄測試、限制、回饋及改善，持續檢視適用性。"
+        }
+      ],
+      "closingStatement": "讓每一次共創，留下可驗證、可重用、可持續改善的資安能力。",
+      "cta": { "label": "討論共創場景", "href": "/contact" },
+      "foundersLink": { "label": "認識創辦團隊", "href": "/company/founders" }
+    },
     "trustPage": {
       "eyebrow": "TRUST CENTER",
       "title": "以可查證的邊界建立信任，而不是用模糊承諾取代證據。",
@@ -1195,7 +1251,7 @@
         },
         {
           "label": "Company",
-          "href": "/company/founders"
+          "href": "/company/culture"
         }
       ],
       "customerLogin": {
@@ -1891,6 +1947,10 @@
           "href": "/technology"
         },
         {
+          "label": "Culture",
+          "href": "/company/culture"
+        },
+        {
           "label": "Founders",
           "href": "/company/founders"
         },
@@ -2188,6 +2248,58 @@
       "companyInfoTitle": "Company information",
       "registrationNumberLabel": "Unified Business Number",
       "registrationNumber": "95433935"
+    },
+    "culturePage": {
+      "eyebrow": "AVOCADO.AI · COMPANY CULTURE",
+      "title": "Build trustworthy security capabilities, together.",
+      "summary": "Avocado.ai develops AI-enabled cybersecurity technology and co-creates verifiable components, services, and products for IT, OT, and AI systems.",
+      "valuesEyebrow": "OUR VALUES",
+      "valuesTitle": "Our core values",
+      "values": [
+        {
+          "id": "integrity-evidence",
+          "title": "Integrity & evidence",
+          "description": "State capabilities, limits, and unknowns plainly. Ground security judgments in source evidence rather than AI inference alone."
+        },
+        {
+          "id": "research-practice",
+          "title": "Research to practice",
+          "description": "Bring cybersecurity research, AI, and product engineering together; validate within defined boundaries and design for real operating workflows."
+        },
+        {
+          "id": "co-create-productize",
+          "title": "Co-create & productize",
+          "description": "Work with customers to define field needs, turn reusable solutions into security application components, and develop them into services and products."
+        },
+        {
+          "id": "accountable-delivery",
+          "title": "Accountable delivery",
+          "description": "Respect data boundaries, intellectual property, and authorization. Keep people in control of high-risk actions and improvements traceable."
+        }
+      ],
+      "modelEyebrow": "HOW WE WORK",
+      "modelTitle": "From field problems to reusable capabilities",
+      "modelSummary": "We connect customer needs, service delivery, and product evolution through clear scope, composable components, and validation evidence.",
+      "steps": [
+        {
+          "id": "define",
+          "title": "Define the environment and boundaries",
+          "description": "Map assets, risks, data authorization, and acceptance goals together so the problem and responsibilities are clear."
+        },
+        {
+          "id": "build",
+          "title": "Build security application components",
+          "description": "Combine visibility, analysis, validation, and evidence into reusable components that connect with existing tools and workflows."
+        },
+        {
+          "id": "evolve",
+          "title": "Deliver, validate, and evolve",
+          "description": "Shape services and products around agreed scope; record tests, limits, feedback, and improvements as fit is reassessed."
+        }
+      ],
+      "closingStatement": "Make every collaboration a source of security capabilities that can be verified, reused, and improved.",
+      "cta": { "label": "Discuss a co-creation opportunity", "href": "/contact" },
+      "foundersLink": { "label": "Meet the founders", "href": "/company/founders" }
     },
     "trustPage": {
       "eyebrow": "TRUST CENTER",

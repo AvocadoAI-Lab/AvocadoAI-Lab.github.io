@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 
 const content = JSON.parse(fs.readFileSync(path.resolve("src/content/site-content.json"), "utf8"));
 const errors = [];
-const allowedStatic = new Set(["/agent-assurance", "/platform", "/products/ndr-e200", "/case-studies", "/technology", "/resources", "/trust", "/company/founders", "/contact"]);
+const allowedStatic = new Set(["/agent-assurance", "/platform", "/products/ndr-e200", "/case-studies", "/technology", "/resources", "/trust", "/company/culture", "/company/founders", "/contact"]);
 const allowedSolutions = new Set(["/solutions/managed-security", "/solutions/fab-intelligence", "/solutions/healthcare-resilience"]);
 const allowedDownloads = new Map([
   ["/datasheets/avocado-ndr-e200/avocado-ndr-e200-datasheet-zh-hant.pdf", "4ea2cbeff8ce300bb5b71aafac6937122173608442a858172d14d5da5ac1139b"],
