@@ -10,8 +10,7 @@ const requiredAgentModuleIds = ["assess", "validate", "gate", "lens"];
 const requiredProductFamilyIds = ["agent-assurance", "security-operations", "validation-evidence"];
 const requiredCaseIds = ["regional-hospital-edr", "semiconductor-ot-energy", "smb-supply-chain"];
 const requiredNdrDownloads = ["datasheet-zh-hant", "datasheet-en", "catalog-zh-hant"];
-const requiredCultureValueIds = ["integrity-evidence", "research-practice", "co-create-productize", "accountable-delivery"];
-const requiredCultureStepIds = ["define", "build", "evolve"];
+const requiredCultureValueIds = ["integrity", "commitment", "innovation", "customer-trust"];
 const requiredFintechServiceIds = ["code-review", "ai-red-team", "defensive-ai", "team-enablement"];
 const requiredFintechStepIds = ["scope", "baseline", "validate", "retest"];
 const forbiddenPublicNames = ["童綜合", "光田", "美光", "鼎新", "Micron", "Tungs", "Kuang Tien"];
@@ -40,20 +39,18 @@ for (const locale of requiredLocales) {
   }
 
   const culture = site.culturePage;
-  if (!culture?.title || !culture.summary || !culture.valuesTitle || !culture.modelTitle || !culture.modelSummary ||
+  if (!culture?.title || !culture.summary || !culture.valuesEyebrow || !culture.valuesTitle || !culture.philosophyEyebrow ||
+      !culture.philosophyTitle || !culture.philosophyStatement || !culture.philosophyDetail ||
       !culture.closingStatement || culture.cta?.href !== "/contact" || culture.foundersLink?.href !== "/company/founders") {
     errors.push(`${locale}: incomplete corporate culture page`);
   }
-  for (const [items, requiredIds, label] of [
-    [culture?.values ?? [], requiredCultureValueIds, "value"],
-    [culture?.steps ?? [], requiredCultureStepIds, "working-model step"],
-  ]) {
-    if (JSON.stringify(items.map(({ id }) => id)) !== JSON.stringify(requiredIds)) {
-      errors.push(`${locale}: corporate culture ${label} ids or order differ from the required set`);
-    }
-    for (const item of items) {
-      if (!item.title || !item.description) errors.push(`${locale}: incomplete corporate culture ${label} ${item.id}`);
-    }
+  if ((culture?.summary?.length ?? 0) > 155) errors.push(`${locale}: corporate culture meta description is longer than 155 characters`);
+  const cultureValues = culture?.values ?? [];
+  if (JSON.stringify(cultureValues.map(({ id }) => id)) !== JSON.stringify(requiredCultureValueIds)) {
+    errors.push(`${locale}: corporate culture value ids or order differ from the required set`);
+  }
+  for (const value of cultureValues) {
+    if (!value.title || !value.description) errors.push(`${locale}: incomplete corporate culture value ${value.id}`);
   }
   if (!site.navigation?.items?.some(({ href }) => href === "/company/culture") ||
       !site.footer?.links?.some(({ href }) => href === "/company/culture") ||
@@ -180,11 +177,9 @@ if (JSON.stringify(stableAgentFields(content["zh-Hant"]?.agentAssurance?.modules
   errors.push("Agent Assurance ids, maturity, and order must match across locales");
 }
 
-const cultureIds = (locale, field) => content[locale]?.culturePage?.[field]?.map(({ id }) => id) ?? [];
-for (const field of ["values", "steps"]) {
-  if (JSON.stringify(cultureIds("zh-Hant", field)) !== JSON.stringify(cultureIds("en", field))) {
-    errors.push(`Corporate culture ${field} ids and order must match across locales`);
-  }
+const cultureIds = (locale) => content[locale]?.culturePage?.values?.map(({ id }) => id) ?? [];
+if (JSON.stringify(cultureIds("zh-Hant")) !== JSON.stringify(cultureIds("en"))) {
+  errors.push("Corporate culture value ids and order must match across locales");
 }
 
 const fintechIds = (locale, field) => content[locale]?.fintechAssurancePage?.[field]?.map(({ id }) => id) ?? [];

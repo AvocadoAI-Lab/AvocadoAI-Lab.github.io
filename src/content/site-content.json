@@ -1030,54 +1030,38 @@
     },
     "culturePage": {
       "eyebrow": "AVOCADO.AI · COMPANY CULTURE",
-      "title": "以可信研發，鑄造可落地的資安能力。",
-      "summary": "酪梨智慧從真實場域出發，研發 AI 資安技術，將可驗證的能力轉化為可組合的資安應用元件、服務與產品，與客戶共創 IT、OT 與 AI 系統的安全解法。",
-      "valuesEyebrow": "OUR VALUES",
+      "title": "以誠信為本，讓 AI 資安創新值得信任。",
+      "summary": "誠信、承諾、創新與客戶信任，是酪梨智慧面對每一個資安挑戰的態度。我們尊重事實與資料邊界，對交付負責，與客戶建立長久信任。",
+      "valuesEyebrow": "我們的價值觀",
       "valuesTitle": "四項核心價值",
       "values": [
         {
-          "id": "integrity-evidence",
-          "title": "誠實與可驗證",
-          "description": "如實說明能力、限制與未知；讓資安判斷可追溯來源，不以 AI 推測代替事實。"
+          "id": "integrity",
+          "title": "誠信正直",
+          "description": "如實說明技術能做到什麼、還不能做到什麼；讓證據與可覆核的判斷先於 AI 宣稱，珍視客戶資料與智慧財產。"
         },
         {
-          "id": "research-practice",
-          "title": "研發與落地",
-          "description": "結合資安研究、AI 與產品工程，在明確邊界內驗證，讓技術回應實際營運流程。"
+          "id": "commitment",
+          "title": "承諾當責",
+          "description": "承諾之前先說清楚，承諾之後負責到底。對範圍、責任與交付標準保持透明；遇到落差，主動說明並修正。"
         },
         {
-          "id": "co-create-productize",
-          "title": "共創與產品化",
-          "description": "與客戶釐清場域需求，把可重用的解法鑄造成資安應用元件，逐步延伸為服務與產品。"
+          "id": "innovation",
+          "title": "務實創新",
+          "description": "保持好奇，也保持務實。從真實資安問題出發，驗證想法、修正假設，將有效能力鑄成可重用的元件、服務與產品。"
         },
         {
-          "id": "accountable-delivery",
-          "title": "負責任的交付",
-          "description": "尊重資料邊界、智慧財產與授權；高風險動作保留人工核准，讓交付與改善有跡可循。"
+          "id": "customer-trust",
+          "title": "客戶信任",
+          "description": "將客戶的安全目標與自主決策放在中心。傾聽場域需求、尊重既有流程，以透明合作累積長期信任。"
         }
       ],
-      "modelEyebrow": "HOW WE WORK",
-      "modelTitle": "從場域問題到可重用的產品能力",
-      "modelSummary": "我們以明確範圍、可組合元件與驗證證據，連接客戶需求、服務交付和產品演進。",
-      "steps": [
-        {
-          "id": "define",
-          "title": "定義場域與邊界",
-          "description": "共同盤點資產、風險、資料授權與驗收目標，先把問題及責任範圍說清楚。"
-        },
-        {
-          "id": "build",
-          "title": "鑄造應用元件",
-          "description": "將觀測、分析、驗證與證據能力組成可重用元件，銜接既有工具與工作流程。"
-        },
-        {
-          "id": "evolve",
-          "title": "交付、驗證、演進",
-          "description": "依約定範圍形成服務與產品，記錄測試、限制、回饋及改善，持續檢視適用性。"
-        }
-      ],
-      "closingStatement": "讓每一次共創，留下可驗證、可重用、可持續改善的資安能力。",
-      "cta": { "label": "討論共創場景", "href": "/contact" },
+      "philosophyEyebrow": "經營理念",
+      "philosophyTitle": "值得信任的技術，始於值得信任的態度。",
+      "philosophyStatement": "AI 可以加速分析，不能取代對事實、承諾與客戶的責任。",
+      "philosophyDetail": "我們從真實資安需求出發，尊重資料與決策邊界，與客戶共同驗證；把有效研究鑄造成可長期使用的資安元件、服務與產品。",
+      "closingStatement": "信任不是口號，而是每一次誠實、負責與持續改善的選擇。",
+      "cta": { "label": "談談你的資安挑戰", "href": "/contact" },
       "foundersLink": { "label": "認識創辦團隊", "href": "/company/founders" }
     },
     "fintechAssurancePage": {
@@ -2346,54 +2330,38 @@
     },
     "culturePage": {
       "eyebrow": "AVOCADO.AI · COMPANY CULTURE",
-      "title": "Build trustworthy security capabilities, together.",
-      "summary": "Avocado.ai develops AI-enabled cybersecurity technology and co-creates verifiable components, services, and products for IT, OT, and AI systems.",
+      "title": "Build AI security worthy of trust.",
+      "summary": "Integrity, commitment, innovation, and customer trust guide Avocado.ai. We respect facts and data boundaries, stay accountable, and earn trust over time.",
       "valuesEyebrow": "OUR VALUES",
-      "valuesTitle": "Our core values",
+      "valuesTitle": "Four core values",
       "values": [
         {
-          "id": "integrity-evidence",
-          "title": "Integrity & evidence",
-          "description": "State capabilities, limits, and unknowns plainly. Ground security judgments in source evidence rather than AI inference alone."
+          "id": "integrity",
+          "title": "Integrity",
+          "description": "We state what technology can and cannot yet do. Evidence and reviewable judgment come before AI claims; customer data and intellectual property are treated with care."
         },
         {
-          "id": "research-practice",
-          "title": "Research to practice",
-          "description": "Bring cybersecurity research, AI, and product engineering together; validate within defined boundaries and design for real operating workflows."
+          "id": "commitment",
+          "title": "Commitment",
+          "description": "We make clear, measured commitments on scope, responsibility, and delivery. When we fall short, we say so and follow through on improvement."
         },
         {
-          "id": "co-create-productize",
-          "title": "Co-create & productize",
-          "description": "Work with customers to define field needs, turn reusable solutions into security application components, and develop them into services and products."
+          "id": "innovation",
+          "title": "Practical Innovation",
+          "description": "We stay curious and practical. Real security problems drive research; we test ideas, revise assumptions, and forge useful capabilities into reusable components, services, and products."
         },
         {
-          "id": "accountable-delivery",
-          "title": "Accountable delivery",
-          "description": "Respect data boundaries, intellectual property, and authorization. Keep people in control of high-risk actions and improvements traceable."
+          "id": "customer-trust",
+          "title": "Customer Trust",
+          "description": "We put customers' security goals and decision rights at the center, listen to field needs, respect existing workflows, and earn lasting trust through transparent collaboration."
         }
       ],
-      "modelEyebrow": "HOW WE WORK",
-      "modelTitle": "From field problems to reusable capabilities",
-      "modelSummary": "We connect customer needs, service delivery, and product evolution through clear scope, composable components, and validation evidence.",
-      "steps": [
-        {
-          "id": "define",
-          "title": "Define the environment and boundaries",
-          "description": "Map assets, risks, data authorization, and acceptance goals together so the problem and responsibilities are clear."
-        },
-        {
-          "id": "build",
-          "title": "Build security application components",
-          "description": "Combine visibility, analysis, validation, and evidence into reusable components that connect with existing tools and workflows."
-        },
-        {
-          "id": "evolve",
-          "title": "Deliver, validate, and evolve",
-          "description": "Shape services and products around agreed scope; record tests, limits, feedback, and improvements as fit is reassessed."
-        }
-      ],
-      "closingStatement": "Make every collaboration a source of security capabilities that can be verified, reused, and improved.",
-      "cta": { "label": "Discuss a co-creation opportunity", "href": "/contact" },
+      "philosophyEyebrow": "OUR PHILOSOPHY",
+      "philosophyTitle": "Trustworthy technology begins with how we work.",
+      "philosophyStatement": "AI can accelerate analysis. It cannot replace responsibility for facts, commitments, or customers.",
+      "philosophyDetail": "We start with real security needs, respect data and decision boundaries, and validate with customers. Useful research becomes security components, services, and products built to last.",
+      "closingStatement": "Trust is more than a promise. It is built through honest choices, accountability, and continual improvement.",
+      "cta": { "label": "Discuss your security challenge", "href": "/contact" },
       "foundersLink": { "label": "Meet the founders", "href": "/company/founders" }
     },
     "fintechAssurancePage": {

@@ -28,16 +28,11 @@ export function CultureDetail({ locale, content }: { locale: Locale; content: Si
 
       <section className="surface-grid bg-graphite py-20 text-warm-white sm:py-28">
         <Container>
-          <SectionHeader description={page.modelSummary} eyebrow={page.modelEyebrow} inverse title={page.modelTitle} />
-          <ol className="mt-10 grid gap-4 lg:grid-cols-3">
-            {page.steps.map((step, index) => (
-              <li className="rounded-[1.6rem] border border-white/10 bg-white/[0.04] p-7" key={step.id}>
-                <span aria-hidden="true" className="font-mono text-xs font-bold text-avocado">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">{step.description}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHeader eyebrow={page.philosophyEyebrow} inverse title={page.philosophyTitle} />
+          <div className="mt-10 max-w-4xl border-l-2 border-avocado pl-6 sm:pl-8">
+            <p className="text-xl font-semibold leading-relaxed text-warm-white sm:text-2xl">{page.philosophyStatement}</p>
+            <p className="mt-6 text-base leading-8 text-white/70 sm:text-lg">{page.philosophyDetail}</p>
+          </div>
         </Container>
       </section>
 

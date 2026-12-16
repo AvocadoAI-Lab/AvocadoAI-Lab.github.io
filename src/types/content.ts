@@ -180,10 +180,10 @@ export type CulturePage = {
   valuesEyebrow: string;
   valuesTitle: string;
   values: CultureItem[];
-  modelEyebrow: string;
-  modelTitle: string;
-  modelSummary: string;
-  steps: CultureItem[];
+  philosophyEyebrow: string;
+  philosophyTitle: string;
+  philosophyStatement: string;
+  philosophyDetail: string;
   closingStatement: string;
   cta: Cta;
   foundersLink: Cta;
