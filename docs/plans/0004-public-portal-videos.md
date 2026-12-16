@@ -12,7 +12,7 @@ The publication owner supplied both clips for the public Avocado AI Portal. Both
 
 - [x] 2026-12-16 Verified the event context, compressed both clips, and integrated the video section.
 - [x] 2026-12-16 Passed the repository checks, both builds, and local playback and seeking from the static export.
-- [ ] 2026-12-16 Publish and check the public URLs.
+- [x] 2026-12-16 Published both locales and verified the public video URLs.
 
 ## Surprises & Discoveries
 
@@ -37,4 +37,4 @@ Revert the video publication commit to remove the section and files from the nex
 
 ## Outcomes & Retrospective
 
-The two MP4s total 50.2 MB. Local browser checks passed on the 390 px Traditional Chinese layout and the 1280 px English layout, including playback, mid-clip seeking, and zero MP4 requests during initial page load.
+The two MP4s total 50.2 MB. Browser checks passed locally and on the public site at 390 px in Traditional Chinese and 1280 px in English. Both videos played and supported mid-clip seeking. The initial page load made zero MP4 requests. The public video URLs returned HTTP 206 for byte-range requests. [GitHub Pages deployment](https://github.com/AvocadoAI-Lab/AvocadoAI-Lab.github.io/actions/runs/49739985204)
