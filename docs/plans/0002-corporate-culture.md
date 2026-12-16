@@ -17,7 +17,7 @@ The public portal uses Next.js static export and bilingual content in `src/conte
 - [x] 2026-12-13: Published and verified the Traditional Chinese and English culture pages on the live portal.
 - [x] 2026-12-16: Reframed both locales around integrity, commitment, innovation, and customer trust, using original Avocado.ai language.
 - [x] 2026-12-16: Replaced the ordered delivery model with a concise company-philosophy statement; verified content parity, builds, and mobile layout.
-- [ ] 2026-12-16: Publish the revised culture page and verify both live locales.
+- [x] 2026-12-16: Published the revised culture page and verified both live locales.
 
 ## Surprises & Discoveries
 
@@ -46,4 +46,4 @@ Revert the focused culture-page commit to restore the former company navigation 
 
 ## Outcomes & Retrospective
 
-The original bilingual culture page was published on 2026-12-13 with four values and a three-stage workflow. The 2026-12-16 revision now recasts the four values as Integrity, Commitment, Practical Innovation, and Customer Trust and replaces the workflow with a statement of company philosophy. The founders contact page and navigation remain unchanged. `npm run check`, `npm run build`, and `npm run build:pages` passed; Chinese and English pages had one H1 and no horizontal overflow at true 375px, while Chinese also passed at 320px. Publication verification for this revision remains pending.
+The original bilingual culture page was published on 2026-12-13 with four values and a three-stage workflow. The 2026-12-16 revision recasts the four values as Integrity, Commitment, Practical Innovation, and Customer Trust and replaces the workflow with a statement of company philosophy. The founders contact page and navigation remain unchanged. `npm run check`, `npm run build`, and `npm run build:pages` passed; Chinese and English pages had one H1 and no horizontal overflow at true 375px, while Chinese also passed at 320px. GitHub CI and Pages deployment passed for commit `e7d1973`; both live culture URLs showed the new localized heading.
