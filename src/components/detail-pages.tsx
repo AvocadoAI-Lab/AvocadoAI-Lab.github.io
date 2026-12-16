@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale, SiteContent, Solution } from "@/types/content";
 import { localizedHref } from "@/lib/links";
-import { bookingUrl, contactEmail, contactName } from "@/lib/site";
+import { basePath, bookingUrl, contactEmail, contactName } from "@/lib/site";
 import { EventGallery } from "@/components/event-gallery";
 import { ArrowIcon, Icon } from "@/components/icons";
 import { NdrE200Downloads } from "@/components/ndr-e200-detail";
@@ -458,6 +458,32 @@ export function ResourcesDetail({ locale, content }: { locale: Locale; content: 
     <>
       <PageHero eyebrow={page.eyebrow} summary={page.summary} title={page.title} />
       <NdrE200Downloads content={content} />
+      <section aria-labelledby="resource-videos-title" className="scroll-mt-24 bg-[#edf0e8] py-14 sm:py-20" id="videos">
+        <Container>
+          <h2 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl" id="resource-videos-title">{page.videos.title}</h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {page.videos.items.map((video) => (
+              <article className="overflow-hidden rounded-[2rem] border border-black/10 bg-white" key={video.src}>
+                <video
+                  aria-label={video.title}
+                  className="block aspect-video w-full bg-graphite"
+                  controls
+                  playsInline
+                  poster={`${basePath}${video.poster}`}
+                  preload="none"
+                >
+                  <source src={`${basePath}${video.src}`} type="video/mp4" />
+                  <a href={`${basePath}${video.src}`}>{page.videos.openLabel}</a>
+                </video>
+                <div className="p-6 sm:p-7">
+                  <h3 className="text-xl font-semibold tracking-[-0.025em]">{video.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-evidence">{video.summary}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </section>
       <section className="soft-grid py-20 sm:py-28">
         <Container>
           <div className="flex flex-wrap gap-3">{page.topics.map((topic) => <Tag key={topic}>{topic}</Tag>)}</div>

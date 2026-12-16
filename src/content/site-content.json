@@ -1199,7 +1199,7 @@
     "resourcesPage": {
       "eyebrow": "EVIDENCE HUB",
       "title": "產品資料、技術證據與公開紀錄。",
-      "summary": "下載 AvocadoNDR E200 產品資料，並查看 SenseL 的公開工程、研究方法、可重現評測與活動紀錄。",
+      "summary": "下載 AvocadoNDR E200 產品資料、觀看 SenseL 展示影片，並查看公開研究、可重現評測與活動紀錄。",
       "topics": [
         "產品資料",
         "Open Engineering",
@@ -1209,6 +1209,24 @@
         "Research Maturity",
         "Event Records"
       ],
+      "videos": {
+        "title": "活動與展示影片",
+        "openLabel": "開啟影片（MP4）",
+        "items": [
+          {
+            "title": "亮點團隊｜酪梨智慧",
+            "summary": "中小企業融資環境計畫的團隊專訪，介紹如何運用公開資料輔助企業評估。",
+            "src": "/videos/avocado-ai-highlight-team.mp4",
+            "poster": "/videos/avocado-ai-highlight-team.webp"
+          },
+          {
+            "title": "SenseL｜FinTech Taipei 2026 展場影片",
+            "summary": "從金融資安自評出發，介紹如何選定一個系統展開驗證。",
+            "src": "/videos/sensel-fintech-2026.mp4",
+            "poster": "/videos/sensel-fintech-2026.webp"
+          }
+        ]
+      },
       "eventGallery": {
         "eyebrow": "EVENT RECORDS",
         "title": "活動現場與產品展示",
@@ -2497,7 +2515,7 @@
     "resourcesPage": {
       "eyebrow": "EVIDENCE HUB",
       "title": "Product information, technical evidence, and public record.",
-      "summary": "Download AvocadoNDR E200 product information and explore SenseL's open engineering, research methods, reproducible evaluations, and event records.",
+      "summary": "Download AvocadoNDR E200 product information, watch SenseL demos, and explore open research, reproducible evaluations, and event records.",
       "topics": [
         "Product Datasheets",
         "Open Engineering",
@@ -2507,6 +2525,24 @@
         "Research Maturity",
         "Event Records"
       ],
+      "videos": {
+        "title": "Event and demo videos",
+        "openLabel": "Open video (MP4)",
+        "items": [
+          {
+            "title": "Team Spotlight: Avocado AI",
+            "summary": "A Mandarin interview from the SME financing initiative on using public data to assess businesses.",
+            "src": "/videos/avocado-ai-highlight-team.mp4",
+            "poster": "/videos/avocado-ai-highlight-team.webp"
+          },
+          {
+            "title": "SenseL at FinTech Taipei 2026",
+            "summary": "A booth demo on moving from financial security self-assessment to validating a single system. On-screen text is in Traditional Chinese.",
+            "src": "/videos/sensel-fintech-2026.mp4",
+            "poster": "/videos/sensel-fintech-2026.webp"
+          }
+        ]
+      },
       "eventGallery": {
         "eyebrow": "EVENT RECORDS",
         "title": "Events and product demonstrations",

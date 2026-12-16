@@ -383,6 +383,11 @@ export type SiteContent = {
     title: string;
     summary: string;
     topics: string[];
+    videos: {
+      title: string;
+      openLabel: string;
+      items: { title: string; summary: string; src: string; poster: string }[];
+    };
     eventGallery: {
       eyebrow: string;
       title: string;

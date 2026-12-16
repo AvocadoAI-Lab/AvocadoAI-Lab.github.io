@@ -25,6 +25,7 @@ No entry below is approved merely because it appears in a draft deck or proposal
 | C-019 | Avocado.ai participated in the 新漢 AIoT 新創加速器 2025 成果發表; the two supplied event photographs may be reused on the public portal. | Explicit publication instruction and supplied photographs, 2026-08-31 | Publication owner / media rights | Approved for public use |
 | C-020 | AvocadoNDR Edge E200 product capabilities: passive SPAN/TAP observation or local authorized PCAP, asset and Purdue views, industrial-risk context, Operations, and optional AI Agent / Fab Evidence. | Owner-supplied product documents and explicit portal publication instruction, 2026-10-06 | Publication owner / product | Approved for public use |
 | C-021 | Named hardware-platform collaboration and external protection-relay scenario test-site claims from the supplied drafts. | Owner-supplied product documents, 2026-10-06; public PDFs use neutral deployment-scope wording | Publication owner / partner and test-record review | Withheld pending third-party publication permission |
+| C-022 | Publish the supplied Avocado AI team spotlight and SenseL FinTech Taipei 2026 booth videos in the public Resources section. | Publication owner's explicit request and supplied videos, 2026-12-16. The [SME program site](https://0800280280.sme.gov.tw/Data-Driven2026/index.php?a1=a) lists the spotlight, and the [exhibitor directory](https://www.fintechtaipei.tw/Exhibitor) lists Avocado AI. | Publication owner | Approved for public use |
 
 ## Release rule
 
