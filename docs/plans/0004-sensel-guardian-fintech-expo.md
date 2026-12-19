@@ -18,7 +18,7 @@ This is the GitHub Pages-exported Next.js public site, not the authenticated Sen
 - [x] 2026-12-20: Expand the bilingual FinTech service page with scoped financial-security operations and AI validation messaging.
 - [x] 2026-12-20: Add a bilingual FinTech Taipei 2026 event record using all four supplied photos.
 - [x] 2026-12-20: Pass content, routes, type, lint, builds, representative visual/mobile, asset, and claims checks.
-- [ ] 2026-12-20: Publish and verify both locales on the live portal.
+- [x] 2026-12-20: Publish and verify both locales on the live portal.
 
 ## Surprises & Discoveries
 
@@ -47,4 +47,4 @@ Revert the focused implementation commit to restore the prior public presentatio
 
 ## Outcomes & Retrospective
 
-Implementation and local verification complete. The four source photographs were copied byte-for-byte; the Guardian is a static public illustration. Both builds and `npm run check` pass. Publication and live-route confirmation remain pending.
+Implementation and local verification complete. The four source photographs were copied byte-for-byte; the Guardian is a static public illustration. Both builds and `npm run check` pass. Commit `310e37b` was pushed to `main`; CI and GitHub Pages deployment succeeded. Live checks returned HTTP 200 with the new content on the Traditional Chinese homepage and FinTech page, the English founder and Resources pages, the Guardian SVG, and all four JPEGs. The public homepage no longer contains a customer-login label.
