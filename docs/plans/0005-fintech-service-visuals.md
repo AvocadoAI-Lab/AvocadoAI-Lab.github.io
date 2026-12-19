@@ -17,7 +17,7 @@ The source is the owner's 13-page `SenseL_FinTech2026_攤位簡報_v5_無講稿.
 - [x] 2026-12-20: Build semantic, responsive original illustrations and reuse one approved exhibition photograph.
 - [x] 2026-12-20: Extend content checks and record the source-to-public wording decision.
 - [x] 2026-12-20: Pass content, routes, type, lint, build, Pages export, responsive, and independent claims review.
-- [ ] 2026-12-20: Publish to the existing GitHub Pages repo and confirm live pages/assets.
+- [x] 2026-12-20: Publish to the existing GitHub Pages repo and confirm live pages/assets.
 
 ## Surprises & Discoveries
 
@@ -45,4 +45,4 @@ Revert the focused implementation commit. The previous FinTech landing page and 
 
 ## Outcomes & Retrospective
 
-The bilingual landing pages now contain four selectable services with typical records, a five-stage SenseL evidence flow, four AI-assistant test areas, a three-input first-engagement checklist, and one approved exhibition photo. Original responsive figures replace fictional deck mockups. Local content, route, type, lint, production build, and GitHub Pages export checks passed; desktop and 375/320px previews showed no horizontal overflow. Independent claims review found no release blocker; live deployment confirmation remains.
+The bilingual landing pages now contain four selectable services with typical records, a five-stage SenseL evidence flow, four AI-assistant test areas, a three-input first-engagement checklist, and one approved exhibition photo. Original responsive figures replace fictional deck mockups. Local content, route, type, lint, production build, and GitHub Pages export checks passed; desktop and 375/320px previews showed no horizontal overflow. Independent claims review found no release blocker. Commit `e71fdc4` passed GitHub CI and Pages deployment; both locale pages and the approved photo returned HTTP 200 on the custom domain and GitHub Pages origin, with the new copy present.
