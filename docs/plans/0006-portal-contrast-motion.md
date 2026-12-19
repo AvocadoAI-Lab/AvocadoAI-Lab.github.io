@@ -16,7 +16,7 @@ The existing Next.js static portal uses shared Tailwind color tokens, reusable U
 - [x] 2026-12-20: Increase light/dark text, card, section, and focus contrast without changing brand identity.
 - [x] 2026-12-20: Add brief nonessential signal, interactive-card, CTA, and manual-gallery motion with reduced-motion fallback.
 - [x] 2026-12-20: Pass local quality gates and inspect desktop/mobile, keyboard focus, and reduced-motion behavior.
-- [ ] 2026-12-20: Publish to the existing GitHub Pages repository and confirm live pages.
+- [x] 2026-12-20: Publish to the existing GitHub Pages repository and confirm live pages.
 
 ## Surprises & Discoveries
 
@@ -44,4 +44,4 @@ Revert the focused visual implementation commit; the content and static routes r
 
 ## Outcomes & Retrospective
 
-The color token and surface changes make the home, shared inner-page hero, navigation, footer, product cards, and FinTech diagrams more distinct while retaining the avocado CTA color. A one-time signal sweep and decorative Guardian entrance, short card/arrow interaction feedback, and a manual-gallery fade were added without client-side animation dependencies. `npm run check`, `npm run build`, `npm run build:pages`, and `git diff --check` passed. Browser QA confirmed the Chinese desktop homepage, 375/320px layouts without horizontal overflow, one H1 on the FinTech page, a visible dark keyboard outline on light surfaces, and no hero/Guardian animation when `prefers-reduced-motion: reduce` is emulated. The gallery advanced only after clicking Next and applied its short image animation. Independent review found no release blocker; live deployment remains.
+The color token and surface changes make the home, shared inner-page hero, navigation, footer, product cards, and FinTech diagrams more distinct while retaining the avocado CTA color. A one-time signal sweep and decorative Guardian entrance, short card/arrow interaction feedback, and a manual-gallery fade were added without client-side animation dependencies. `npm run check`, `npm run build`, `npm run build:pages`, and `git diff --check` passed. Browser QA confirmed the Chinese desktop homepage, 375/320px layouts without horizontal overflow, one H1 on the FinTech page, a visible dark keyboard outline on light surfaces, and no hero/Guardian animation when `prefers-reduced-motion: reduce` is emulated. The gallery advanced only after clicking Next and applied its short image animation. Independent review found no release blocker. Implementation commit `c9818c8` passed GitHub CI and Pages deployment; the live Chinese and English homepages had the new forest token and hero animation, and the live FinTech service page retained its workflow without overflow.
