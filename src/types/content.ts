@@ -174,6 +174,18 @@ export type CultureItem = {
   description: string;
 };
 
+export type FintechService = CultureItem & {
+  deliverables: string[];
+};
+
+export type FintechEventPhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+  linkLabel: string;
+  href: string;
+};
+
 export type CulturePage = {
   eyebrow: string;
   title: string;
@@ -200,12 +212,31 @@ export type FintechAssurancePage = {
   homeLinkLabel: string;
   serviceTitle: string;
   serviceSummary: string;
-  services: CultureItem[];
+  serviceDeliverablesLabel: string;
+  serviceChoiceNote: string;
+  services: FintechService[];
   operationsEyebrow: string;
   operationsTitle: string;
   operationsSummary: string;
   operationsItems: CultureItem[];
+  workflowEyebrow: string;
+  workflowTitle: string;
+  workflowSummary: string;
+  workflowSteps: CultureItem[];
+  workflowCaption: string;
+  evidenceStatesTitle: string;
+  evidenceStates: CultureItem[];
+  guardianAssistTitle: string;
+  guardianAssistSummary: string;
   aiValidationNote: string;
+  aiChecksEyebrow: string;
+  aiChecksTitle: string;
+  aiChecksSummary: string;
+  aiChecks: CultureItem[];
+  aiChecksCaption: string;
+  firstScopeTitle: string;
+  firstScopeSummary: string;
+  firstScopeInputs: CultureItem[];
   processTitle: string;
   processSummary: string;
   steps: CultureItem[];
@@ -215,6 +246,7 @@ export type FintechAssurancePage = {
   boundaryNote: string;
   platformNote: string;
   platformLink: Cta;
+  eventPhoto: FintechEventPhoto;
   cta: Cta;
 };
 

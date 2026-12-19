@@ -41,4 +41,5 @@
 - `plans/0002-corporate-culture.md` — bilingual corporate culture page and publication checks.
 - `plans/0003-fintech-ai-assurance.md` — de-identified FinTech AI Security Assurance landing page.
 - `plans/0004-sensel-guardian-fintech-expo.md` — public visual alignment, Guardian, financial-security story, and FinTech Taipei 2026 event records.
+- `plans/0005-fintech-service-visuals.md` — concrete FinTech service deliverables, native diagrams, and qualified first-engagement path.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

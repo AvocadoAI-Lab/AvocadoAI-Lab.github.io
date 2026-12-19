@@ -13,7 +13,12 @@ const requiredNdrDownloads = ["datasheet-zh-hant", "datasheet-en", "catalog-zh-h
 const requiredCultureValueIds = ["integrity", "commitment", "innovation", "customer-trust"];
 const requiredFintechServiceIds = ["code-review", "ai-red-team", "defensive-ai", "team-enablement"];
 const requiredFintechOperationsIds = ["existing-signals", "evidence-led-cases", "human-led-response"];
+const requiredFintechWorkflowIds = ["intake", "govern", "correlate", "respond", "report"];
+const requiredFintechEvidenceIds = ["observed", "inferred", "unknown"];
+const requiredFintechAiCheckIds = ["authorization", "untrusted-content", "tool-boundaries", "handoff"];
+const requiredFintechFirstScopeIds = ["system", "environment", "owners"];
 const requiredFintechStepIds = ["scope", "baseline", "validate", "retest"];
+const requiredFintechPhoto = "/events/fintech-taipei-2026/sensel-demo-conversation.jpg";
 const requiredFintechEventImages = [
   "/events/fintech-taipei-2026/booth-conversation.jpg",
   "/events/fintech-taipei-2026/sensel-demo-conversation.jpg",
@@ -72,7 +77,12 @@ for (const locale of requiredLocales) {
 
   const fintech = site.fintechAssurancePage;
   if (!fintech?.title || !fintech.summary || !fintech.homeTitle || !fintech.homeSummary || !fintech.serviceTitle ||
+      !fintech.serviceDeliverablesLabel || !fintech.serviceChoiceNote ||
       !fintech.operationsTitle || !fintech.operationsSummary || !fintech.aiValidationNote ||
+      !fintech.workflowEyebrow || !fintech.workflowTitle || !fintech.workflowSummary || !fintech.workflowCaption ||
+      !fintech.evidenceStatesTitle || !fintech.guardianAssistTitle || !fintech.guardianAssistSummary ||
+      !fintech.aiChecksEyebrow || !fintech.aiChecksTitle || !fintech.aiChecksSummary || !fintech.aiChecksCaption ||
+      !fintech.firstScopeTitle || !fintech.firstScopeSummary ||
       !fintech.processTitle || !fintech.outputsTitle || fintech.outputs?.length !== 4 ||
       !fintech.boundaryNote || fintech.cta?.href !== "/contact" || fintech.platformLink?.href !== "/platform") {
     errors.push(`${locale}: incomplete FinTech AI Security Assurance page`);
@@ -81,6 +91,10 @@ for (const locale of requiredLocales) {
   for (const [items, requiredIds, label] of [
     [fintech?.services ?? [], requiredFintechServiceIds, "service"],
     [fintech?.operationsItems ?? [], requiredFintechOperationsIds, "financial operations item"],
+    [fintech?.workflowSteps ?? [], requiredFintechWorkflowIds, "workflow step"],
+    [fintech?.evidenceStates ?? [], requiredFintechEvidenceIds, "evidence state"],
+    [fintech?.aiChecks ?? [], requiredFintechAiCheckIds, "AI test area"],
+    [fintech?.firstScopeInputs ?? [], requiredFintechFirstScopeIds, "first-scope input"],
     [fintech?.steps ?? [], requiredFintechStepIds, "delivery step"],
   ]) {
     if (JSON.stringify(items.map(({ id }) => id)) !== JSON.stringify(requiredIds)) {
@@ -89,6 +103,16 @@ for (const locale of requiredLocales) {
     for (const item of items) {
       if (!item.title || !item.description) errors.push(`${locale}: incomplete FinTech assurance ${label} ${item.id}`);
     }
+  }
+  for (const service of fintech?.services ?? []) {
+    if (service.deliverables?.length !== 3 || service.deliverables.some((item) => !item.trim())) {
+      errors.push(`${locale}: service ${service.id} requires three clear deliverables`);
+    }
+  }
+  if (fintech?.eventPhoto?.src !== requiredFintechPhoto || fintech.eventPhoto.href !== "/resources" ||
+      !fintech.eventPhoto.alt || !fintech.eventPhoto.caption || !fintech.eventPhoto.linkLabel ||
+      !fs.existsSync(path.resolve("public", requiredFintechPhoto.slice(1)))) {
+    errors.push(`${locale}: FinTech service event photo is incomplete or missing`);
   }
   if (!site.footer?.links?.some(({ href }) => href === "/services/fintech-ai-security-assurance")) {
     errors.push(`${locale}: footer must link to FinTech AI Security Assurance`);
@@ -208,10 +232,17 @@ if (JSON.stringify(cultureIds("zh-Hant")) !== JSON.stringify(cultureIds("en"))) 
 }
 
 const fintechIds = (locale, field) => content[locale]?.fintechAssurancePage?.[field]?.map(({ id }) => id) ?? [];
-for (const field of ["services", "operationsItems", "steps"]) {
+for (const field of ["services", "operationsItems", "workflowSteps", "evidenceStates", "aiChecks", "firstScopeInputs", "steps"]) {
   if (JSON.stringify(fintechIds("zh-Hant", field)) !== JSON.stringify(fintechIds("en", field))) {
     errors.push(`FinTech assurance ${field} ids and order must match across locales`);
   }
+}
+const fintechPhotoFields = (locale) => {
+  const photo = content[locale]?.fintechAssurancePage?.eventPhoto;
+  return { src: photo?.src, href: photo?.href };
+};
+if (JSON.stringify(fintechPhotoFields("zh-Hant")) !== JSON.stringify(fintechPhotoFields("en"))) {
+  errors.push("FinTech service photo and destination must match across locales");
 }
 const eventImageFields = (locale) => content[locale]?.resourcesPage?.eventGallery?.events?.map(({ id, images }) => ({ id, images: images.map(({ src }) => src) })) ?? [];
 if (JSON.stringify(eventImageFields("zh-Hant")) !== JSON.stringify(eventImageFields("en"))) {
@@ -222,7 +253,7 @@ if (!fs.existsSync(path.resolve("public/brand/sensel-guardian-wave.svg"))) {
 }
 for (const locale of requiredLocales) {
   const serializedFintech = JSON.stringify(content[locale]?.fintechAssurancePage ?? {});
-  const withheldTerms = ["\u7389\u5c71\u4eba\u58fd", "\u4e09\u5546\u7f8e\u90a6", "\u8cc7\u7b56\u6703", "\u96fb\u5b50\u4fdd\u55ae", "\u56db\u9031", "HTB", "COAE", "HDIM", "GuardLoop"];
+  const withheldTerms = ["\u7389\u5c71\u4eba\u58fd", "\u4e09\u5546\u7f8e\u90a6", "\u8cc7\u7b56\u6703", "\u96fb\u5b50\u4fdd\u55ae", "\u56db\u9031", "HTB", "COAE", "HDIM", "GuardLoop", "case-7a1c", "82%", "SLA 24", "38 \u544a\u8b66", "14 \u9805\u81ea\u8a55", "\u56db\u5929", "4-week", "four-week", "2027"];
   for (const term of withheldTerms) {
     if (serializedFintech.includes(term)) errors.push(`${locale}: FinTech assurance page contains withheld proposal detail`);
   }

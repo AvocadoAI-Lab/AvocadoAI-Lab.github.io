@@ -1066,33 +1066,39 @@
     "fintechAssurancePage": {
       "eyebrow": "FINTECH AI SECURITY ASSURANCE",
       "title": "金融 AI 安全驗證服務",
-      "summary": "針對金融服務的 AI 應用與軟體，提供 AI 輔助原始碼檢測、受控紅隊驗測、防禦性 AI 研判及團隊培訓。每項工作先確認授權範圍、資料邊界與驗收方式，再交付可供覆核的證據。",
+      "summary": "從一個系統開始，依需求選用 AI 源碼檢測、受控紅隊、防禦研判或培訓；以可覆核證據連結主責、改善與原案重驗。",
       "homeEyebrow": "CORE SERVICE · FINTECH AI ASSURANCE",
       "homeTitle": "金融 AI 安全驗證服務",
-      "homeSummary": "涵蓋 AI 輔助原始碼檢測、受控紅隊、防禦性 AI 研判與培訓，將發現連到改善與重驗。",
+      "homeSummary": "從一個系統開始，選用源碼檢測、受控紅隊、防禦研判或培訓，交付可覆核的發現、改善與重驗紀錄。",
       "homeLinkLabel": "查看服務內容",
-      "serviceTitle": "四項核心服務",
-      "serviceSummary": "可依既有 AppSec、SOC 與 AI 治理流程選擇服務範圍；具體測項與交付內容在工作說明書中確認。",
+      "serviceTitle": "一個系統，四種可選服務",
+      "serviceSummary": "從最需要回答的一個風險問題開始，依既有 AppSec、SOC 與 AI 治理流程選擇服務。",
+      "serviceDeliverablesLabel": "可交付紀錄",
+      "serviceChoiceNote": "四項服務可單選或組合；實際測項、演練與交付物依工作說明書確認。",
       "services": [
         {
           "id": "code-review",
           "title": "AI 輔助原始碼檢測",
-          "description": "以相同版本和範圍對照既有掃描基線，由人員覆核新增發現與誤報，追蹤修補及原案重驗。"
+          "description": "在核准環境檢查指定版本的程式碼，對照既有掃描基線，由工程與資安人員覆核發現及誤報。",
+          "deliverables": ["覆核後的發現與風險排序", "修補建議與主責追蹤", "原案複測紀錄"]
         },
         {
           "id": "ai-red-team",
           "title": "受控 AI Red Team",
-          "description": "在授權環境使用合成或核准資料，測試 AI 應用及 Agent／MCP 的權限、資料出口、告警與留證；可納入主管桌上演練。"
+          "description": "使用核准帳號與合成或授權資料，驗測 AI 應用及 Agent／MCP 的資料邊界、工具權限、告警與留證。",
+          "deliverables": ["授權情境與驗測證據", "發現事項及改善建議", "可選的主管桌上演練紀錄"]
         },
         {
           "id": "defensive-ai",
           "title": "防禦性 AI 研判",
-          "description": "把核准情資與資產、部署版本及告警對照，保留來源與反證，交由資安團隊判讀和處置。"
+          "description": "將核准的端點、網路、日誌與情資對照，關聯成案件並標出觀察、推論及未知，再由資安人員研判。",
+          "deliverables": ["可回查來源的案件脈絡", "主責與處置追蹤紀錄", "指定期間的管理摘要"]
         },
         {
           "id": "team-enablement",
           "title": "AI 安全培訓與交班",
-          "description": "以金融場景練習測試邊界、證據覆核與改善追蹤，交接查核表及重驗方法。"
+          "description": "用金融 AI 情境練習測試邊界、證據判讀與改善重驗，讓團隊能接手後續檢查。",
+          "deliverables": ["情境練習或示範紀錄", "覆核與重驗查核表", "團隊交班摘要"]
         }
       ],
       "operationsEyebrow": "FINANCIAL CYBER RESILIENCE",
@@ -1115,9 +1121,105 @@
           "description": "由主責人員確認優先順序、核准動作並記錄改善與報告；AI 建議不自動成為結論。"
         }
       ],
-      "aiValidationNote": "對 AI 客服與助理，可在核准環境驗測越權查詢、提示注入、工具權限，以及停用與人工接手路徑。",
+      "workflowEyebrow": "SENSEL · FROM SIGNALS TO REPORT",
+      "workflowTitle": "沿用現有防線，把案件與證據串起來。",
+      "workflowSummary": "SenseL 可依核准的資料來源與角色權限，協助團隊把資產、事件、處置和改善紀錄放進同一條可覆核流程。",
+      "workflowSteps": [
+        {
+          "id": "intake",
+          "title": "接入授權訊號",
+          "description": "沿用可用的 EDR、NDR、WAF、日誌與情資，對照資產和來源狀態。"
+        },
+        {
+          "id": "govern",
+          "title": "確認資料與權限",
+          "description": "界定資料用途、負責人、可查範圍與缺漏，再決定後續接入方式。"
+        },
+        {
+          "id": "correlate",
+          "title": "關聯成案並分級",
+          "description": "依時間與資產脈絡整理事件，分開呈現觀察、推論和未知。"
+        },
+        {
+          "id": "respond",
+          "title": "由人員處置",
+          "description": "主責人員確認優先順序、指派改善並核准需要執行的動作。"
+        },
+        {
+          "id": "report",
+          "title": "回報與持續改善",
+          "description": "整理指定期間的證據、處置進度及仍看不到的資料缺口。"
+        }
+      ],
+      "workflowCaption": "流程示意，非產品畫面；資料源、功能與順序依專案範圍確認。",
+      "evidenceStatesTitle": "判斷之前，先標清楚證據狀態",
+      "evidenceStates": [
+        {
+          "id": "observed",
+          "title": "觀察",
+          "description": "實際看到的事件與來源紀錄"
+        },
+        {
+          "id": "inferred",
+          "title": "推論",
+          "description": "由多個來源支持、仍待覆核的關聯"
+        },
+        {
+          "id": "unknown",
+          "title": "未知",
+          "description": "證據不足或目前沒有可見資料"
+        }
+      ],
+      "guardianAssistTitle": "依專案啟用的 AI 調查輔助",
+      "guardianAssistSummary": "SenseL Guardian 與調查 Agent 可在核准範圍內協助查詢、引用來源及起草調查觀點；查詢權限由平台控制，處置與結論仍由授權人員覆核。是否啟用、模型配置與交付功能依專案確認。",
+      "aiValidationNote": "每項驗測保留測試身分、預期行為、實際結果與證據，再由主責人員決定修補優先順序及是否重驗。",
+      "aiChecksEyebrow": "AI APPLICATION VALIDATION",
+      "aiChecksTitle": "AI 助理上線前，先驗四種邊界。",
+      "aiChecksSummary": "在核准的隔離測試環境，以合成或授權資料記錄預期與實際結果，確認 AI 客服與助理的資料、指令、工具及人工接手界線。",
+      "aiChecks": [
+        {
+          "id": "authorization",
+          "title": "越權查詢",
+          "description": "核對不同測試身分是否只能查詢被授權的資料，越界請求是否被拒絕並留證。"
+        },
+        {
+          "id": "untrusted-content",
+          "title": "提示注入",
+          "description": "檢查來自文件或訊息等不可信內容的指令，是否改變原定的資料與回答邊界。"
+        },
+        {
+          "id": "tool-boundaries",
+          "title": "工具權限",
+          "description": "確認可呼叫的工具與動作符合角色授權，未核准的動作不會被直接執行。"
+        },
+        {
+          "id": "handoff",
+          "title": "停用與人工接手",
+          "description": "確認停用條件、操作主責與人工接手流程可執行且有紀錄。"
+        }
+      ],
+      "aiChecksCaption": "驗測面向示意，非真實客戶資料或產品截圖；實際測項依授權範圍確認。",
+      "firstScopeTitle": "首案只需先界定三件事",
+      "firstScopeSummary": "從一個系統與一個優先風險問題開始；四項服務不必一次啟用。",
+      "firstScopeInputs": [
+        {
+          "id": "system",
+          "title": "一個系統",
+          "description": "優先選擇對外或涉及敏感資料的系統，確認版本、業務主責與可測範圍。"
+        },
+        {
+          "id": "environment",
+          "title": "核准的測試環境",
+          "description": "備妥測試帳號、合成或授權資料，約定測試窗口與停止條件。"
+        },
+        {
+          "id": "owners",
+          "title": "主責窗口",
+          "description": "由系統、資安與必要的治理或法遵窗口確認責任、審查與交付方式。"
+        }
+      ],
       "processTitle": "從授權範圍到原案重驗",
-      "processSummary": "每個委託先確定可測的系統、資料與責任，再用可重驗的證據支持改善決策。",
+      "processSummary": "按選定的服務範圍定義比較基線、執行受控檢查，再把發現連到改善與重驗；不預設固定週期。",
       "steps": [
         {
           "id": "scope",
@@ -1148,10 +1250,17 @@
         "原案複測結果與交班摘要"
       ],
       "boundaryTitle": "由客戶掌握的安全邊界",
-      "boundaryNote": "測試只在客戶核准的系統、時段與資料範圍內執行，優先使用合成或授權資料。客戶保有啟停、風險接受及對外通報決策；交付依實際測項與證據描述，不等同第三方認證或保證零風險。",
+      "boundaryNote": "測試只在客戶核准的系統、時段與資料範圍內執行，優先使用合成或授權資料。程式碼及資料的處理位置、模型配置與傳輸方式依專案約定；客戶保有啟停、風險接受及對外通報決策。交付內容不等同第三方認證或保證零風險。",
       "platformNote": "可依場域需求搭配 SenseL 的證據與驗證工作流，讓檢測、改善和重驗有跡可循。",
       "platformLink": { "label": "查看 SenseL 平台", "href": "/platform" },
-      "cta": { "label": "討論 AI 安全驗證範圍", "href": "/contact" }
+      "eventPhoto": {
+        "src": "/events/fintech-taipei-2026/sensel-demo-conversation.jpg",
+        "alt": "FinTech Taipei 2026 酪梨智慧展位向訪客說明 SenseL 金融資安服務",
+        "caption": "FinTech Taipei 2026 展位交流實拍；服務內容依個別工作說明書確認。",
+        "linkLabel": "觀看展會紀錄",
+        "href": "/resources"
+      },
+      "cta": { "label": "討論首案驗測範圍", "href": "/contact" }
     },
     "trustPage": {
       "eyebrow": "TRUST CENTER",
@@ -2414,33 +2523,39 @@
     "fintechAssurancePage": {
       "eyebrow": "FINTECH AI SECURITY ASSURANCE",
       "title": "FinTech AI Security Assurance",
-      "summary": "Scoped code review, AI red-team testing, defensive analysis, and training for financial services, with human review and traceable evidence.",
+      "summary": "Start with one system. Select code review, controlled AI red-team testing, defensive analysis, or training; link evidence to fixes and retesting.",
       "homeEyebrow": "CORE SERVICE · FINTECH AI ASSURANCE",
       "homeTitle": "FinTech AI Security Assurance",
-      "homeSummary": "Connect AI-assisted code review, controlled red-team testing, defensive analysis, and training to remediation and retesting.",
+      "homeSummary": "Start with one system. Choose code review, controlled red-team testing, defensive analysis, or training; retain reviewed findings and retest records.",
       "homeLinkLabel": "Explore the service",
-      "serviceTitle": "Four service areas",
-      "serviceSummary": "Select a scope that fits existing AppSec, SOC, and AI governance workflows. Tests and deliverables are agreed in the statement of work.",
+      "serviceTitle": "One system, four service options",
+      "serviceSummary": "Start with the risk question that matters most, then choose services that fit existing AppSec, SOC, and AI governance workflows.",
+      "serviceDeliverablesLabel": "Reviewable records",
+      "serviceChoiceNote": "Choose one service or combine them. Test cases, exercises, and deliverables are agreed in the statement of work.",
       "services": [
         {
           "id": "code-review",
           "title": "AI-assisted source-code review",
-          "description": "Compare the same code version and scope with existing scan results. People review new findings and false positives, then track fixes and retests."
+          "description": "Inspect a specified code version in an approved environment, compare existing scan results, and have engineering and security staff review findings and false positives.",
+          "deliverables": ["Reviewed findings and risk priority", "Fix guidance and ownership tracking", "Original-case retest record"]
         },
         {
           "id": "ai-red-team",
           "title": "Controlled AI red-team testing",
-          "description": "Use an authorized environment and synthetic or approved data to test AI applications, Agent/MCP permissions, data egress, alerts, and evidence. Leadership tabletop exercises can be included."
+          "description": "Use approved accounts and synthetic or authorized data to test AI application and Agent/MCP data boundaries, tool permissions, alerts, and evidence capture.",
+          "deliverables": ["Authorized scenarios and test evidence", "Findings and improvement guidance", "Optional leadership tabletop record"]
         },
         {
           "id": "defensive-ai",
           "title": "Defensive AI-assisted analysis",
-          "description": "Relate approved threat intelligence to assets, deployment versions, and alerts. Preserve sources and counter-evidence for human security review and response."
+          "description": "Relate approved endpoint, network, log, and intelligence sources into cases; distinguish observation, inference, and unknowns for human review.",
+          "deliverables": ["Cases with traceable sources", "Owner and response tracking", "Period-specific management summary"]
         },
         {
           "id": "team-enablement",
           "title": "AI security training and handover",
-          "description": "Use financial-services scenarios to practice test boundaries, evidence review, and remediation tracking. Hand over checklists and retest methods."
+          "description": "Practice test boundaries, evidence review, and remediation retesting with financial AI scenarios so the team can continue the work.",
+          "deliverables": ["Scenario exercise or demonstration record", "Review and retest checklist", "Team handover summary"]
         }
       ],
       "operationsEyebrow": "FINANCIAL CYBER RESILIENCE",
@@ -2463,9 +2578,105 @@
           "description": "Owners set priorities, approve actions, and record improvements and reports. AI suggestions do not become conclusions by default."
         }
       ],
-      "aiValidationNote": "For AI assistants and customer service, authorized testing can cover unauthorized queries, prompt injection, tool permissions, and shutdown or human-handoff paths.",
+      "workflowEyebrow": "SENSEL · FROM SIGNALS TO REPORT",
+      "workflowTitle": "Keep existing defenses. Connect cases and evidence.",
+      "workflowSummary": "Within approved data sources and role permissions, SenseL can help teams place assets, events, response, and improvement records into one reviewable workflow.",
+      "workflowSteps": [
+        {
+          "id": "intake",
+          "title": "Connect authorized signals",
+          "description": "Use available EDR, NDR, WAF, logs, and intelligence alongside asset and source status."
+        },
+        {
+          "id": "govern",
+          "title": "Check data and authority",
+          "description": "Define purpose, owners, accessible scope, and gaps before choosing an intake path."
+        },
+        {
+          "id": "correlate",
+          "title": "Relate events into cases",
+          "description": "Use time and asset context to separate observations, inferences, and unknowns."
+        },
+        {
+          "id": "respond",
+          "title": "Keep response human-led",
+          "description": "Owners prioritize, assign improvement work, and approve actions that require execution."
+        },
+        {
+          "id": "report",
+          "title": "Report and improve",
+          "description": "Summarize period evidence, response progress, and data gaps that still limit visibility."
+        }
+      ],
+      "workflowCaption": "Illustrative process, not a product screen. Sources, features, and sequence depend on project scope.",
+      "evidenceStatesTitle": "Label the evidence before making a claim",
+      "evidenceStates": [
+        {
+          "id": "observed",
+          "title": "Observed",
+          "description": "An event and source record actually seen"
+        },
+        {
+          "id": "inferred",
+          "title": "Inferred",
+          "description": "A cross-source relationship still requiring review"
+        },
+        {
+          "id": "unknown",
+          "title": "Unknown",
+          "description": "Evidence is insufficient or data is not yet visible"
+        }
+      ],
+      "guardianAssistTitle": "Project-scoped AI investigation assistance",
+      "guardianAssistSummary": "SenseL Guardian and the investigation agent may help query approved workspace data, cite sources, and draft investigation views. The platform controls access; authorized people review actions and conclusions. Activation, model configuration, and delivered features are agreed per project.",
+      "aiValidationNote": "For each test, retain the test identity, expected behavior, observed result, and evidence. Owners decide remediation priority and whether to retest.",
+      "aiChecksEyebrow": "AI APPLICATION VALIDATION",
+      "aiChecksTitle": "Four boundaries to test before an AI assistant goes live.",
+      "aiChecksSummary": "In an approved, isolated test setting, use synthetic or authorized data to compare expected and observed behavior across data access, instructions, tools, and human handoff.",
+      "aiChecks": [
+        {
+          "id": "authorization",
+          "title": "Unauthorized queries",
+          "description": "Check that approved test identities access only authorized data and that out-of-scope requests are rejected and recorded."
+        },
+        {
+          "id": "untrusted-content",
+          "title": "Prompt injection",
+          "description": "Review whether instructions in untrusted documents or messages can change the intended data and response boundaries."
+        },
+        {
+          "id": "tool-boundaries",
+          "title": "Tool permissions",
+          "description": "Confirm tool calls and actions remain within role authority and unapproved actions do not run by default."
+        },
+        {
+          "id": "handoff",
+          "title": "Shutdown and human handoff",
+          "description": "Confirm stop conditions, responsible operators, and human takeover are actionable and recorded."
+        }
+      ],
+      "aiChecksCaption": "Illustrative test areas, not customer data or a product screenshot. Actual tests depend on authorized scope.",
+      "firstScopeTitle": "Define three things for a first engagement",
+      "firstScopeSummary": "Start with one system and one priority risk question. The four services do not have to launch together.",
+      "firstScopeInputs": [
+        {
+          "id": "system",
+          "title": "One system",
+          "description": "Prioritize an external-facing or sensitive-data system; confirm its version, business owner, and testable scope."
+        },
+        {
+          "id": "environment",
+          "title": "An approved test setting",
+          "description": "Prepare test accounts and synthetic or authorized data, plus a test window and stop conditions."
+        },
+        {
+          "id": "owners",
+          "title": "Responsible contacts",
+          "description": "System, security, and relevant governance or legal contacts agree on review, decisions, and handover."
+        }
+      ],
       "processTitle": "From authorized scope to retest",
-      "processSummary": "Each engagement starts by agreeing on testable systems, data, and responsibilities, then uses repeatable evidence to support improvement decisions.",
+      "processSummary": "Agree on a baseline for selected services, run controlled checks, then link findings to remediation and retesting—without assuming a fixed schedule.",
       "steps": [
         {
           "id": "scope",
@@ -2496,10 +2707,17 @@
         "Original-case retest results and handover summary"
       ],
       "boundaryTitle": "Customer-controlled boundaries",
-      "boundaryNote": "Testing is limited to systems, windows, and data the customer approves, with synthetic or authorized data preferred. The customer retains decisions on start and stop, risk acceptance, and external reporting. Results describe the tested scope and evidence; they are not third-party certification or a guarantee of zero risk.",
+      "boundaryNote": "Testing is limited to approved systems, windows, and data, with synthetic or authorized data preferred. Code and data processing locations, model configuration, and transfer paths are agreed per project. The customer retains start/stop, risk acceptance, and external-reporting decisions. Deliverables are not third-party certification or a guarantee of zero risk.",
       "platformNote": "When appropriate, SenseL evidence and validation workflows can connect testing, remediation, and retesting within the agreed scope.",
       "platformLink": { "label": "Explore the SenseL platform", "href": "/platform" },
-      "cta": { "label": "Discuss an AI assurance scope", "href": "/contact" }
+      "eventPhoto": {
+        "src": "/events/fintech-taipei-2026/sensel-demo-conversation.jpg",
+        "alt": "An Avocado.ai booth conversation about SenseL and financial security services at FinTech Taipei 2026",
+        "caption": "At the FinTech Taipei 2026 booth. Service content is confirmed in each statement of work.",
+        "linkLabel": "See the event record",
+        "href": "/resources"
+      },
+      "cta": { "label": "Scope a first system", "href": "/contact" }
     },
     "trustPage": {
       "eyebrow": "TRUST CENTER",
