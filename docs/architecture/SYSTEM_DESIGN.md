@@ -54,7 +54,7 @@ The customer portal should be a separate application, for example `portal.avocad
 - rate limiting, anomaly detection, session revocation, and security monitoring;
 - secure support access with explicit customer approval and time-limited elevation.
 
-The public site's Customer Login link is only a navigation link to that separate system.
+The public site currently has no customer-login entry point. Any future link to the authenticated system requires a separate product and access review; public Pages content must not expose tenant data or imply shared public-site authentication.
 
 ## 7. Deployment and environments
 

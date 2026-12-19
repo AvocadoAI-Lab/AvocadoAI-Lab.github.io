@@ -8,7 +8,3 @@ export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "rain.chung
 export function bookingUrl(locale: Locale): string {
   return process.env.NEXT_PUBLIC_BOOKING_URL || `/${locale}/contact`;
 }
-
-export function customerPortalUrl(): string {
-  return process.env.NEXT_PUBLIC_CUSTOMER_PORTAL_URL || "https://sensel.avocadolab.ai/dashboard/smb-portal";
-}

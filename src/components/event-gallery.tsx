@@ -50,7 +50,7 @@ export function EventGallery({ eyebrow, title, summary, events, locale }: EventG
   }
 
   return (
-    <section className="surface-grid bg-graphite py-20 text-warm-white sm:py-28">
+    <section className="surface-grid bg-graphite py-20 text-warm-white sm:py-28" id="event-records">
       <Container>
         <SectionHeader description={summary} eyebrow={eyebrow} inverse title={title} />
 

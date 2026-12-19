@@ -118,6 +118,7 @@ export type Founder = {
   role: string;
   email: string;
   whatsapp: string;
+  linkedin?: string;
   shortBio: string;
   domains: string[];
 };
@@ -200,6 +201,11 @@ export type FintechAssurancePage = {
   serviceTitle: string;
   serviceSummary: string;
   services: CultureItem[];
+  operationsEyebrow: string;
+  operationsTitle: string;
+  operationsSummary: string;
+  operationsItems: CultureItem[];
+  aiValidationNote: string;
   processTitle: string;
   processSummary: string;
   steps: CultureItem[];
@@ -223,7 +229,6 @@ export type SiteContent = {
     menuLabel: string;
     localeLabel: string;
     items: NavItem[];
-    customerLogin: Cta;
     primaryCta: Cta;
   };
   hero: {
@@ -236,6 +241,8 @@ export type SiteContent = {
     visualInputs: string[];
     visualCoreLabel: string;
     visualCoreCaption: string;
+    guardianLabel: string;
+    guardianSummary: string;
     visualOutputs: string[];
   };
   proof: { label: string; items: string[] };

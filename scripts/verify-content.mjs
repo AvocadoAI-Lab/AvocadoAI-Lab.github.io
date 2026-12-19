@@ -12,7 +12,15 @@ const requiredCaseIds = ["regional-hospital-edr", "semiconductor-ot-energy", "sm
 const requiredNdrDownloads = ["datasheet-zh-hant", "datasheet-en", "catalog-zh-hant"];
 const requiredCultureValueIds = ["integrity", "commitment", "innovation", "customer-trust"];
 const requiredFintechServiceIds = ["code-review", "ai-red-team", "defensive-ai", "team-enablement"];
+const requiredFintechOperationsIds = ["existing-signals", "evidence-led-cases", "human-led-response"];
 const requiredFintechStepIds = ["scope", "baseline", "validate", "retest"];
+const requiredFintechEventImages = [
+  "/events/fintech-taipei-2026/booth-conversation.jpg",
+  "/events/fintech-taipei-2026/sensel-demo-conversation.jpg",
+  "/events/fintech-taipei-2026/booth-security-demo.jpg",
+  "/events/fintech-taipei-2026/fintechspace-group-photo.jpg",
+];
+const ericLinkedin = "https://www.linkedin.com/in/ching-hao-mao-25051a80/";
 const forbiddenPublicNames = ["童綜合", "光田", "美光", "鼎新", "Micron", "Tungs", "Kuang Tien"];
 const forbiddenUnapprovedClaims = ["1,000", "1000 endpoints", "千台 EDR", "1,700", "10,207", "6.04%", "33 days", "33 天"];
 const allowedMaturity = new Set(["open-source-mvp", "public-research-artifact", "research-preview", "lab-baseline"]);
@@ -37,6 +45,10 @@ for (const locale of requiredLocales) {
   for (const id of ["rain-chung", "eric-mao"]) {
     if (!founderIds.includes(id)) errors.push(`${locale}: missing founder ${id}`);
   }
+  if (site.foundersSection?.people?.find(({ id }) => id === "eric-mao")?.linkedin !== ericLinkedin) {
+    errors.push(`${locale}: missing Eric Mao LinkedIn profile`);
+  }
+  if ("customerLogin" in (site.navigation ?? {})) errors.push(`${locale}: public navigation must not expose customer login`);
 
   const culture = site.culturePage;
   if (!culture?.title || !culture.summary || !culture.valuesEyebrow || !culture.valuesTitle || !culture.philosophyEyebrow ||
@@ -60,6 +72,7 @@ for (const locale of requiredLocales) {
 
   const fintech = site.fintechAssurancePage;
   if (!fintech?.title || !fintech.summary || !fintech.homeTitle || !fintech.homeSummary || !fintech.serviceTitle ||
+      !fintech.operationsTitle || !fintech.operationsSummary || !fintech.aiValidationNote ||
       !fintech.processTitle || !fintech.outputsTitle || fintech.outputs?.length !== 4 ||
       !fintech.boundaryNote || fintech.cta?.href !== "/contact" || fintech.platformLink?.href !== "/platform") {
     errors.push(`${locale}: incomplete FinTech AI Security Assurance page`);
@@ -67,6 +80,7 @@ for (const locale of requiredLocales) {
   if ((fintech?.summary?.length ?? 0) > 155) errors.push(`${locale}: FinTech assurance meta description is longer than 155 characters`);
   for (const [items, requiredIds, label] of [
     [fintech?.services ?? [], requiredFintechServiceIds, "service"],
+    [fintech?.operationsItems ?? [], requiredFintechOperationsIds, "financial operations item"],
     [fintech?.steps ?? [], requiredFintechStepIds, "delivery step"],
   ]) {
     if (JSON.stringify(items.map(({ id }) => id)) !== JSON.stringify(requiredIds)) {
@@ -83,6 +97,17 @@ for (const locale of requiredLocales) {
   if (!site.meta?.title || !site.meta?.description) errors.push(`${locale}: missing metadata`);
   if (!site.hero?.primaryCta?.href) errors.push(`${locale}: missing hero CTA`);
   if (site.hero?.visualInputs?.length !== 6) errors.push(`${locale}: hero must declare six visual inputs`);
+  if (!site.hero?.guardianLabel || !site.hero.guardianSummary) errors.push(`${locale}: missing Guardian brand copy`);
+
+  const fintechEvent = site.resourcesPage?.eventGallery?.events?.find(({ id }) => id === "fintech-taipei-2026");
+  if (!fintechEvent?.title || !fintechEvent.summary || JSON.stringify(fintechEvent.images?.map(({ src }) => src)) !== JSON.stringify(requiredFintechEventImages)) {
+    errors.push(`${locale}: FinTech Taipei 2026 gallery requires four approved photographs in order`);
+  }
+  for (const image of fintechEvent?.images ?? []) {
+    if (!image.alt || !image.caption || !fs.existsSync(path.resolve("public", image.src.slice(1)))) {
+      errors.push(`${locale}: incomplete or missing FinTech Taipei 2026 photograph ${image.src}`);
+    }
+  }
 
   const productFamilyItems = site.productFamily?.items ?? [];
   const productFamilyIds = productFamilyItems.map((item) => item.id);
@@ -183,10 +208,17 @@ if (JSON.stringify(cultureIds("zh-Hant")) !== JSON.stringify(cultureIds("en"))) 
 }
 
 const fintechIds = (locale, field) => content[locale]?.fintechAssurancePage?.[field]?.map(({ id }) => id) ?? [];
-for (const field of ["services", "steps"]) {
+for (const field of ["services", "operationsItems", "steps"]) {
   if (JSON.stringify(fintechIds("zh-Hant", field)) !== JSON.stringify(fintechIds("en", field))) {
     errors.push(`FinTech assurance ${field} ids and order must match across locales`);
   }
+}
+const eventImageFields = (locale) => content[locale]?.resourcesPage?.eventGallery?.events?.map(({ id, images }) => ({ id, images: images.map(({ src }) => src) })) ?? [];
+if (JSON.stringify(eventImageFields("zh-Hant")) !== JSON.stringify(eventImageFields("en"))) {
+  errors.push("Event records and image paths must match across locales");
+}
+if (!fs.existsSync(path.resolve("public/brand/sensel-guardian-wave.svg"))) {
+  errors.push("Missing public Guardian illustration");
 }
 for (const locale of requiredLocales) {
   const serializedFintech = JSON.stringify(content[locale]?.fintechAssurancePage ?? {});

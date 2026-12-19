@@ -4,7 +4,7 @@
 
 ### Site settings
 
-Canonical domain, locales, contact channels, booking URL, customer portal URL, social profiles, legal links, and approved brand assets.
+Canonical domain, locales, contact channels, booking URL, social profiles, legal links, and approved brand assets. Customer authentication remains outside the public site.
 
 ### Page
 

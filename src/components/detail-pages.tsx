@@ -403,6 +403,18 @@ export function FoundersDetail({ locale, content }: { locale: Locale; content: S
                     <span className="block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-evidence">{labels.whatsapp}</span>
                     <span className="mt-1 block">{founder.whatsapp}</span>
                   </a>
+                  {founder.linkedin ? (
+                    <a
+                      aria-label={locale === "zh-Hant" ? `在新視窗查看 ${founder.name} 的 LinkedIn 個人檔案` : `View ${founder.name}'s LinkedIn profile in a new window`}
+                      className="block rounded-2xl border border-black/8 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/25 hover:bg-forest/5"
+                      href={founder.linkedin}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <span className="block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-evidence">LinkedIn</span>
+                      <span className="mt-1 block">{locale === "zh-Hant" ? "查看個人檔案" : "View profile"}</span>
+                    </a>
+                  ) : null}
                 </address>
               </article>
             ))}

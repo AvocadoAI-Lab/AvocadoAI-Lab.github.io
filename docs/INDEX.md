@@ -17,6 +17,7 @@
 
 - `content/CONTENT_MODEL.md` — content entities and publication workflow.
 - `content/CLAIMS_LEDGER.md` — approval register for public claims.
+- `content/fintech-taipei-2026-assets.md` — provenance and publication scope for the four event photographs.
 - `content/FOUNDER_PROFILE_APPROVAL.md` — draft founder titles, biographies, photography, and quote approvals.
 
 ## Delivery
@@ -39,4 +40,5 @@
 - `plans/0001-public-portal-mvp.md` — active implementation plan.
 - `plans/0002-corporate-culture.md` — bilingual corporate culture page and publication checks.
 - `plans/0003-fintech-ai-assurance.md` — de-identified FinTech AI Security Assurance landing page.
+- `plans/0004-sensel-guardian-fintech-expo.md` — public visual alignment, Guardian, financial-security story, and FinTech Taipei 2026 event records.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

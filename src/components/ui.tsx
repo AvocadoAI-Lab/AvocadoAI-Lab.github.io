@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Cta, Locale } from "@/types/content";
 import { localizedHref } from "@/lib/links";
+import { basePath } from "@/lib/site";
 import { ArrowIcon } from "@/components/icons";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -46,11 +48,17 @@ export function PageHero({ eyebrow, title, summary, actions }: { eyebrow: string
   return (
     <section className="page-hero border-b border-black/8 py-14 sm:py-20">
       <Container>
-        <div className="max-w-4xl rounded-[2rem] border border-black/8 bg-white/75 p-7 shadow-[0_22px_60px_rgba(16,23,20,0.05)] sm:p-10 lg:p-12">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.045em] text-graphite sm:text-5xl lg:text-6xl">{title}</h1>
-          <p className="mt-6 max-w-3xl text-base leading-8 text-evidence sm:text-lg">{summary}</p>
-          {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+        <div className="relative grid max-w-5xl overflow-hidden rounded-[1.7rem] border border-forest/10 bg-white/90 p-7 shadow-[0_18px_55px_rgba(20,35,27,0.055)] sm:p-10 md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-6 lg:p-12">
+          <div className="absolute right-0 top-0 h-1 w-40 bg-avocado" />
+          <div>
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.045em] text-graphite sm:text-5xl lg:text-6xl">{title}</h1>
+            <p className="mt-6 max-w-3xl text-base leading-8 text-evidence sm:text-lg">{summary}</p>
+            {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+          </div>
+          <div aria-hidden="true" className="hidden h-36 w-36 place-items-center rounded-[1.3rem] border border-forest/10 bg-[#f3f7ee] md:grid">
+            <Image alt="" className="h-28 w-28 object-contain" height={128} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={128} />
+          </div>
         </div>
       </Container>
     </section>

@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-graphite: #101714;
-  --color-forest: #184b3c;
-  --color-avocado: #9bcb3c;
-  --color-warm-white: #f6f7f2;
-  --color-evidence: #66716b;
+  --color-graphite: #14231b;
+  --color-forest: #245c36;
+  --color-avocado: #9ccb3b;
+  --color-warm-white: #f8faf5;
+  --color-evidence: #5d6b61;
   --color-signal-amber: #d99a2b;
-  --color-mist: #e9ece5;
+  --color-mist: #e8eee5;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -79,42 +79,55 @@ summary::-webkit-details-marker {
 
 .surface-grid {
   background-image:
-    linear-gradient(rgba(155, 203, 60, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(155, 203, 60, 0.045) 1px, transparent 1px);
+    linear-gradient(rgba(156, 203, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 203, 59, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .soft-grid {
-  background: #f1f4ee;
+  background-color: #f3f7ee;
+  background-image:
+    linear-gradient(rgba(36, 92, 54, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 92, 54, 0.026) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dashboard-grid {
+  background-image:
+    linear-gradient(rgba(36, 92, 54, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 92, 54, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .portal-hero {
   background:
-    radial-gradient(circle at 85% 10%, rgba(155, 203, 60, 0.16), transparent 28%),
-    linear-gradient(180deg, #edf3e8 0%, var(--color-warm-white) 78%);
+    radial-gradient(circle at 85% 10%, rgba(156, 203, 59, 0.16), transparent 28%),
+    linear-gradient(180deg, #f1f6eb 0%, var(--color-warm-white) 78%);
 }
 
 .page-hero {
   background:
-    radial-gradient(circle at 80% 0%, rgba(155, 203, 60, 0.14), transparent 28%),
-    #eef2e9;
+    radial-gradient(circle at 80% 0%, rgba(156, 203, 59, 0.13), transparent 28%),
+    #f1f6ec;
 }
 
 .hero-signal {
-  background:
-    radial-gradient(circle at 78% 18%, rgba(155, 203, 60, 0.14), transparent 32%),
-    var(--color-graphite);
+  background-color: #f3f7ee;
+  background-image:
+    linear-gradient(rgba(36, 92, 54, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 92, 54, 0.035) 1px, transparent 1px);
+  background-size: 42px 42px;
 }
 
 .hero-glow {
   background:
-    radial-gradient(circle at 80% 18%, rgba(155, 203, 60, 0.18), transparent 34%),
-    radial-gradient(circle at 12% 80%, rgba(24, 75, 60, 0.18), transparent 38%),
+    radial-gradient(circle at 80% 18%, rgba(156, 203, 59, 0.18), transparent 34%),
+    radial-gradient(circle at 12% 80%, rgba(36, 92, 54, 0.18), transparent 38%),
     var(--color-graphite);
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #f6f7f2 4%, #cce891 52%, #f6f7f2 96%);
+  background: linear-gradient(100deg, #f8faf5 4%, #cce891 52%, #f8faf5 96%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

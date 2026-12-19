@@ -29,10 +29,6 @@
           "href": "/company/culture"
         }
       ],
-      "customerLogin": {
-        "label": "客戶登入",
-        "href": "/contact"
-      },
       "primaryCta": {
         "label": "預約安全範圍評估",
         "href": "/contact"
@@ -42,6 +38,8 @@
       "eyebrow": "SENSEL · AI、IT 與 OT 安全平台",
       "title": "把關鍵動作，變成可驗證的安全證據。",
       "description": "SenseL 串接 AI Agent、EDR、OT 與營運訊號，建立可追溯事件、可重播驗證與人工核准流程。",
+      "guardianLabel": "酪梨守護者",
+      "guardianSummary": "連結訊號、證據與人工決策。",
       "primaryCta": {
         "label": "探索 SenseL 平台",
         "href": "/platform"
@@ -585,6 +583,7 @@
           "role": "Co-Founder & CTO / Chief Architect",
           "email": "eric.mao@mail.avocadolab.ai",
           "whatsapp": "+886 939 097 985",
+          "linkedin": "https://www.linkedin.com/in/ching-hao-mao-25051a80/",
           "shortBio": "負責 SenseL 的產品架構與技術發展，涵蓋 AI-native Security Operations、XDR、OT / IoMT、Threat Intelligence、Security Validation 與 Secure AI Governance。",
           "domains": [
             "Architecture",
@@ -1096,6 +1095,27 @@
           "description": "以金融場景練習測試邊界、證據覆核與改善追蹤，交接查核表及重驗方法。"
         }
       ],
+      "operationsEyebrow": "FINANCIAL CYBER RESILIENCE",
+      "operationsTitle": "從分散訊號，到可覆核的金融資安決策。",
+      "operationsSummary": "在約定範圍內沿用既有資安工具，將相關事件整理為有來源的案件；清楚區分觀測、推論與未知，由人員決定處置並追蹤改善。",
+      "operationsItems": [
+        {
+          "id": "existing-signals",
+          "title": "沿用現有工具",
+          "description": "依授權串接 EDR、NDR、WAF、日誌與情資來源，不要求先汰換既有防線。"
+        },
+        {
+          "id": "evidence-led-cases",
+          "title": "有依據的案件",
+          "description": "關聯跨來源事件，保留時間、來源及反證，讓團隊能覆核研判依據。"
+        },
+        {
+          "id": "human-led-response",
+          "title": "人工掌握處置",
+          "description": "由主責人員確認優先順序、核准動作並記錄改善與報告；AI 建議不自動成為結論。"
+        }
+      ],
+      "aiValidationNote": "對 AI 客服與助理，可在核准環境驗測越權查詢、提示注入、工具權限，以及停用與人工接手路徑。",
       "processTitle": "從授權範圍到原案重驗",
       "processSummary": "每個委託先確定可測的系統、資料與責任，再用可重驗的證據支持改善決策。",
       "steps": [
@@ -1217,6 +1237,34 @@
         "summary": "切換活動與照片，查看 Avocado.ai 如何在公開場合展示 SenseL 並交流真實場域需求。",
         "events": [
           {
+            "id": "fintech-taipei-2026",
+            "eyebrow": "FINTECH TAIPEI · 2026",
+            "title": "FinTech Taipei 2026｜酪梨智慧展位",
+            "summary": "酪梨智慧於金融科技展現場介紹 SenseL 的金融資安營運與驗證方法，並與來賓交流既有工具、事件脈絡及證據覆核。",
+            "images": [
+              {
+                "src": "/events/fintech-taipei-2026/booth-conversation.jpg",
+                "alt": "FinTech Taipei 2026 酪梨智慧展位的 SenseL 展示與現場交流",
+                "caption": "展位現場交流"
+              },
+              {
+                "src": "/events/fintech-taipei-2026/sensel-demo-conversation.jpg",
+                "alt": "來賓在酪梨智慧展位觀看 SenseL 示範與說明",
+                "caption": "SenseL 示範與說明"
+              },
+              {
+                "src": "/events/fintech-taipei-2026/booth-security-demo.jpg",
+                "alt": "FinTech Taipei 2026 展位螢幕展示金融資安主題內容",
+                "caption": "金融資安主題展示"
+              },
+              {
+                "src": "/events/fintech-taipei-2026/fintechspace-group-photo.jpg",
+                "alt": "FinTech Taipei 2026 現場參與者合影",
+                "caption": "活動現場紀錄"
+              }
+            ]
+          },
+          {
             "id": "ces-2025",
             "eyebrow": "FIELD NOTE · CES 2025",
             "title": "Avocado SenseL at CES 2025",
@@ -1329,10 +1377,6 @@
           "href": "/company/culture"
         }
       ],
-      "customerLogin": {
-        "label": "Customer Login",
-        "href": "/contact"
-      },
       "primaryCta": {
         "label": "Book a Security Scope Review",
         "href": "/contact"
@@ -1342,6 +1386,8 @@
       "eyebrow": "SENSEL · SECURITY FOR AI, IT & OT",
       "title": "Turn critical actions into verifiable security evidence.",
       "description": "SenseL connects AI agents, EDR, OT, and operating signals to create traceable episodes, replayable validation, and human-approved workflows.",
+      "guardianLabel": "Avocado Guardian",
+      "guardianSummary": "Connecting signals, evidence, and human decisions.",
       "primaryCta": {
         "label": "Explore the SenseL Platform",
         "href": "/platform"
@@ -1885,6 +1931,7 @@
           "role": "Co-Founder & CTO / Chief Architect",
           "email": "eric.mao@mail.avocadolab.ai",
           "whatsapp": "+886 939 097 985",
+          "linkedin": "https://www.linkedin.com/in/ching-hao-mao-25051a80/",
           "shortBio": "Eric leads SenseL product architecture and technology strategy across AI-native security operations, XDR, OT and IoMT security, threat intelligence, security validation, and secure AI governance.",
           "domains": [
             "Architecture",
@@ -2396,6 +2443,27 @@
           "description": "Use financial-services scenarios to practice test boundaries, evidence review, and remediation tracking. Hand over checklists and retest methods."
         }
       ],
+      "operationsEyebrow": "FINANCIAL CYBER RESILIENCE",
+      "operationsTitle": "From scattered signals to reviewable security decisions.",
+      "operationsSummary": "Within an agreed scope, work with existing security tools to relate events into sourced cases. Separate observations, inferences, and unknowns; leave response decisions and improvement tracking with people.",
+      "operationsItems": [
+        {
+          "id": "existing-signals",
+          "title": "Work with existing tools",
+          "description": "Connect authorized EDR, NDR, WAF, logs, and threat-intelligence sources without requiring teams to replace their current defenses first."
+        },
+        {
+          "id": "evidence-led-cases",
+          "title": "Build evidence-led cases",
+          "description": "Relate events across sources while retaining time, provenance, and counter-evidence so teams can review the reasoning."
+        },
+        {
+          "id": "human-led-response",
+          "title": "Keep people in control",
+          "description": "Owners set priorities, approve actions, and record improvements and reports. AI suggestions do not become conclusions by default."
+        }
+      ],
+      "aiValidationNote": "For AI assistants and customer service, authorized testing can cover unauthorized queries, prompt injection, tool permissions, and shutdown or human-handoff paths.",
       "processTitle": "From authorized scope to retest",
       "processSummary": "Each engagement starts by agreeing on testable systems, data, and responsibilities, then uses repeatable evidence to support improvement decisions.",
       "steps": [
@@ -2516,6 +2584,34 @@
         "title": "Events and product demonstrations",
         "summary": "Switch between events and photographs to see how Avocado.ai presents SenseL and discusses real operating needs in public settings.",
         "events": [
+          {
+            "id": "fintech-taipei-2026",
+            "eyebrow": "FINTECH TAIPEI · 2026",
+            "title": "Avocado.ai at FinTech Taipei 2026",
+            "summary": "At FinTech Taipei 2026, Avocado.ai presented SenseL approaches to financial security operations and validation, discussing existing tools, event context, and evidence review with visitors.",
+            "images": [
+              {
+                "src": "/events/fintech-taipei-2026/booth-conversation.jpg",
+                "alt": "A SenseL demonstration and conversation at the Avocado.ai booth during FinTech Taipei 2026",
+                "caption": "Booth conversation"
+              },
+              {
+                "src": "/events/fintech-taipei-2026/sensel-demo-conversation.jpg",
+                "alt": "Visitors watching a SenseL demonstration at the Avocado.ai booth",
+                "caption": "SenseL demonstration"
+              },
+              {
+                "src": "/events/fintech-taipei-2026/booth-security-demo.jpg",
+                "alt": "A booth screen showing a financial-security presentation at FinTech Taipei 2026",
+                "caption": "Financial-security presentation"
+              },
+              {
+                "src": "/events/fintech-taipei-2026/fintechspace-group-photo.jpg",
+                "alt": "Participants in a group photograph at FinTech Taipei 2026",
+                "caption": "Event group photograph"
+              }
+            ]
+          },
           {
             "id": "ces-2025",
             "eyebrow": "FIELD NOTE · CES 2025",

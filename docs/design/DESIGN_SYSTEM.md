@@ -2,15 +2,15 @@
 
 ## Design personality
 
-The interface should feel calm, technical, evidence-driven, and enterprise-ready. It should avoid generic hacker photography, glowing lock icons, Matrix-style decoration, and ornamental AI brains. Visual meaning should come from signal flow, episode timelines, evidence relationships, validation states, and real approved product or field imagery.
+The interface should feel calm, technical, evidence-driven, and enterprise-ready. It should avoid generic hacker photography, glowing lock icons, and Matrix-style decoration. Visual meaning should come from signal flow, evidence relationships, validation states, and real approved product or field imagery. The owner-approved neural-brain illustration and static SenseL Guardian may serve as brand accents, never as substitutes for evidence or as implied product controls.
 
 ## Core color tokens
 
-- Graphite `#101714`: primary dark surface and enterprise credibility.
-- Deep Forest `#184B3C`: platform and trust emphasis.
-- Avocado Green `#9BCB3C`: primary action and verified-success accent.
-- Warm White `#F6F7F2`: primary light surface.
-- Evidence Gray `#66716B`: metadata and secondary copy.
+- Graphite `#14231B`: primary dark surface and enterprise credibility.
+- Deep Forest `#245C36`: platform and trust emphasis.
+- Avocado Green `#9CCB3B`: primary action and verified-success accent.
+- Warm White `#F8FAF5`: primary light surface.
+- Evidence Gray `#5D6B61`: metadata and secondary copy.
 - Signal Amber `#D99A2B`: warning, gap, or pending-validation state.
 
 Green must not be used as the only indication of success. Pair state color with text or an icon.
@@ -22,6 +22,8 @@ Use a system-first sans-serif stack until approved web fonts and performance bud
 ## Layout
 
 Use a maximum content width around 1200px, generous section spacing, and a twelve-column desktop grid. On mobile, preserve the hierarchy of category, outcome, proof, and CTA; decorative diagrams may simplify but must not hide meaning.
+
+Shared public pages use the SenseL-inspired light mist/grid field, restrained white cards, thin forest borders, dark ink-green headings, lime action accents, and a static Guardian illustration. Authenticated dashboard controls and tenant data are not part of the public design system.
 
 ## Component set
 
