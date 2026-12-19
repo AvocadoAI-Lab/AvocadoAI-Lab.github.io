@@ -19,15 +19,15 @@ export function SectionHeader({ eyebrow, title, description, inverse = false, cl
     <div className={`max-w-2xl ${className}`}>
       <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>
       <h2 className={`mt-4 text-balance text-3xl font-semibold tracking-[-0.035em] sm:text-4xl ${inverse ? "text-warm-white" : "text-graphite"}`}>{title}</h2>
-      {description ? <p className={`mt-4 max-w-2xl text-base leading-7 sm:text-lg ${inverse ? "text-white/65" : "text-evidence"}`}>{description}</p> : null}
+      {description ? <p className={`mt-4 max-w-2xl text-base leading-7 sm:text-lg ${inverse ? "text-white/80" : "text-evidence"}`}>{description}</p> : null}
     </div>
   );
 }
 
 const variants = {
   primary: "bg-avocado text-graphite hover:bg-[#b2dc5e] border-avocado shadow-[0_8px_22px_rgba(155,203,60,0.2)]",
-  secondary: "bg-transparent text-current hover:bg-black/5 border-black/15",
-  inverse: "bg-transparent text-warm-white hover:bg-white/10 border-white/25",
+  secondary: "bg-transparent text-current hover:bg-forest/5 border-forest/30",
+  inverse: "bg-transparent text-warm-white hover:bg-white/10 border-white/45",
   text: "border-transparent bg-transparent px-0 text-forest hover:text-graphite",
 };
 
@@ -41,14 +41,14 @@ export function CtaLink({ locale, cta, variant = "primary", className = "" }: { 
 }
 
 export function Tag({ children, inverse = false }: { children: ReactNode; inverse?: boolean }) {
-  return <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${inverse ? "border-white/15 bg-white/5 text-white/70" : "border-black/10 bg-white/70 text-evidence"}`}>{children}</span>;
+  return <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${inverse ? "border-white/30 bg-white/10 text-white/85" : "border-forest/20 bg-white/90 text-graphite"}`}>{children}</span>;
 }
 
 export function PageHero({ eyebrow, title, summary, actions }: { eyebrow: string; title: string; summary: string; actions?: ReactNode }) {
   return (
-    <section className="page-hero border-b border-black/8 py-14 sm:py-20">
+    <section className="page-hero border-b border-forest/20 py-14 sm:py-20">
       <Container>
-        <div className="relative grid max-w-5xl overflow-hidden rounded-[1.7rem] border border-forest/10 bg-white/90 p-7 shadow-[0_18px_55px_rgba(20,35,27,0.055)] sm:p-10 md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-6 lg:p-12">
+        <div className="relative grid max-w-5xl overflow-hidden rounded-[1.7rem] border border-forest/20 bg-white p-7 shadow-[0_18px_55px_rgba(20,35,27,0.08)] sm:p-10 md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-6 lg:p-12">
           <div className="absolute right-0 top-0 h-1 w-40 bg-avocado" />
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -56,7 +56,7 @@ export function PageHero({ eyebrow, title, summary, actions }: { eyebrow: string
             <p className="mt-6 max-w-3xl text-base leading-8 text-evidence sm:text-lg">{summary}</p>
             {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
           </div>
-          <div aria-hidden="true" className="hidden h-36 w-36 place-items-center rounded-[1.3rem] border border-forest/10 bg-[#f3f7ee] md:grid">
+          <div aria-hidden="true" className="page-guardian-enter hidden h-36 w-36 place-items-center rounded-[1.3rem] border border-forest/20 bg-[#f3f7ee] md:grid">
             <Image alt="" className="h-28 w-28 object-contain" height={128} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={128} />
           </div>
         </div>
@@ -69,7 +69,7 @@ export function CheckList({ items, inverse = false }: { items: string[]; inverse
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li className={`flex gap-3 text-sm leading-6 sm:text-base ${inverse ? "text-white/75" : "text-evidence"}`} key={item}>
+        <li className={`flex gap-3 text-sm leading-6 sm:text-base ${inverse ? "text-white/85" : "text-evidence"}`} key={item}>
           <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-avocado" />
           <span>{item}</span>
         </li>

@@ -44,7 +44,7 @@ export function FintechServiceIcon({ id }: { id: string }) {
   }
 
   return (
-    <span aria-hidden="true" className="inline-grid h-16 w-16 shrink-0 place-items-center rounded-[1.1rem] border border-forest/10 bg-[#eef5e4] text-forest">
+    <span aria-hidden="true" className="inline-grid h-16 w-16 shrink-0 place-items-center rounded-[1.1rem] border border-forest/20 bg-[#eef5e4] text-forest">
       <svg className="h-11 w-11" fill="none" focusable="false" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" viewBox="0 0 64 64">
         {artwork}
       </svg>
@@ -69,10 +69,10 @@ export function WorkflowFigure({
         {steps.map((step, index) => {
           const isLast = index === steps.length - 1;
           return (
-            <li className={`relative min-w-0 overflow-visible rounded-[1.35rem] border p-5 shadow-[0_12px_30px_rgba(20,35,27,0.045)] sm:p-6 ${isLast ? "border-forest bg-forest text-warm-white" : "border-forest/12 bg-white text-graphite"}`} key={step.id}>
+            <li className={`relative min-w-0 overflow-visible rounded-[1.35rem] border p-5 shadow-[0_12px_30px_rgba(20,35,27,0.06)] sm:p-6 ${isLast ? "border-forest bg-forest text-warm-white" : "border-forest/20 bg-white text-graphite"}`} key={step.id}>
               <span aria-hidden="true" className={`absolute inset-x-5 top-0 h-1 rounded-b-full ${isLast ? "bg-avocado" : "bg-[#bcd78a]"}`} />
               <div className="flex items-center justify-between gap-3">
-                <span aria-hidden="true" className={`grid h-10 w-10 place-items-center rounded-full border font-mono text-xs font-bold ${isLast ? "border-avocado/60 bg-avocado text-graphite" : "border-forest/15 bg-[#eff5e7] text-forest"}`}>
+                <span aria-hidden="true" className={`grid h-10 w-10 place-items-center rounded-full border font-mono text-xs font-bold ${isLast ? "border-avocado/60 bg-avocado text-graphite" : "border-forest/25 bg-[#eff5e7] text-forest"}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span aria-hidden="true" className={`h-px min-w-5 flex-1 ${isLast ? "bg-avocado/45" : "bg-forest/15"}`} />
@@ -81,14 +81,14 @@ export function WorkflowFigure({
                 </svg>
               </div>
               <h4 className="mt-6 text-lg font-semibold tracking-[-0.025em]">{step.title}</h4>
-              <p className={`mt-3 text-sm leading-6 ${isLast ? "text-white/75" : "text-evidence"}`}>{step.description}</p>
+              <p className={`mt-3 text-sm leading-6 ${isLast ? "text-white/85" : "text-evidence"}`}>{step.description}</p>
               {!isLast ? <span aria-hidden="true" className="absolute -right-[0.85rem] top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 place-items-center rounded-full border border-forest/15 bg-white text-forest shadow-sm lg:grid">→</span> : null}
             </li>
           );
         })}
       </ol>
 
-      <div className="mt-4 rounded-[1.35rem] border border-forest/12 bg-white p-5 sm:p-6">
+      <div className="mt-4 rounded-[1.35rem] border border-forest/20 bg-white p-5 sm:p-6">
         <h4 className="text-base font-semibold text-graphite">{evidenceStatesTitle}</h4>
         <ul className="mt-4 grid gap-4 md:grid-cols-3">
           {evidenceStates.map((state, index) => (
@@ -121,7 +121,7 @@ export function AiChecksFigure({ checks, caption }: { checks: CultureItem[]; cap
       </div>
       <ol className="grid gap-3 sm:grid-cols-2">
         {checks.map((check, index) => (
-          <li className="rounded-[1.35rem] border border-forest/12 bg-white p-5 shadow-[0_10px_28px_rgba(20,35,27,0.035)] sm:p-6" key={check.id}>
+          <li className="rounded-[1.35rem] border border-forest/20 bg-white p-5 shadow-[0_10px_28px_rgba(20,35,27,0.055)] sm:p-6" key={check.id}>
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eaf3dd] font-mono text-xs font-bold text-forest">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="text-lg font-semibold tracking-[-0.025em] text-graphite">{check.title}</h3>

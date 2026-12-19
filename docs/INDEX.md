@@ -42,4 +42,5 @@
 - `plans/0003-fintech-ai-assurance.md` — de-identified FinTech AI Security Assurance landing page.
 - `plans/0004-sensel-guardian-fintech-expo.md` — public visual alignment, Guardian, financial-security story, and FinTech Taipei 2026 event records.
 - `plans/0005-fintech-service-visuals.md` — concrete FinTech service deliverables, native diagrams, and qualified first-engagement path.
+- `plans/0006-portal-contrast-motion.md` — higher-contrast surfaces and restrained, reduced-motion-safe visual feedback.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

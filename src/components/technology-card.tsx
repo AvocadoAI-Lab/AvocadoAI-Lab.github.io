@@ -6,7 +6,7 @@ export function TechnologyCard({ item, locale }: { item: TechnologyItem; locale:
   const newWindowLabel = locale === "zh-Hant" ? "於新視窗開啟" : "opens in a new window";
 
   return (
-    <article className="group flex h-full flex-col rounded-[2rem] border border-black/10 bg-white p-7 transition hover:-translate-y-1 hover:border-forest/30 hover:shadow-xl hover:shadow-black/5 sm:p-8">
+    <article className="group flex h-full flex-col rounded-[2rem] border border-forest/20 bg-white p-7 transition hover:-translate-y-1 hover:border-forest/40 hover:shadow-xl hover:shadow-black/10 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-[0.65rem] font-bold uppercase tracking-[0.14em] text-forest">{item.category}</p>
         <Tag>{item.status}</Tag>

@@ -8,16 +8,17 @@ import { Container, CtaLink, Eyebrow, SectionHeader, Tag } from "@/components/ui
 
 function HeroVisual({ content }: { content: SiteContent["hero"] }) {
   return (
-    <div aria-hidden="true" className="hero-signal relative min-h-[25rem] overflow-hidden rounded-[1.5rem] border border-forest/15 p-6 text-graphite sm:p-8">
+    <div aria-hidden="true" className="hero-signal hero-visual-enter relative min-h-[25rem] overflow-hidden rounded-[1.5rem] border border-forest/25 p-6 text-graphite sm:p-8">
       <div className="absolute right-0 top-0 h-1 w-40 bg-avocado" />
       <p className="relative font-mono text-xs font-bold uppercase tracking-[0.14em] text-forest">{content.visualInputLabel}</p>
       <div className="relative mt-5 flex flex-wrap gap-2">
         {content.visualInputs.map((input) => (
-          <span className="rounded-full border border-forest/15 bg-white px-3 py-1.5 font-mono text-xs font-bold text-forest" key={input}>{input}</span>
+          <span className="rounded-full border border-forest/25 bg-white px-3 py-1.5 font-mono text-xs font-bold text-forest" key={input}>{input}</span>
         ))}
       </div>
+      <div className="hero-signal-route relative mx-auto mt-5 h-7 w-1 overflow-hidden rounded-full" />
 
-      <div className="relative my-7 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
+      <div className="relative mb-7 mt-3 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
         <div className="flex min-h-48 flex-col items-center justify-center rounded-[1.25rem] border border-forest/30 bg-forest p-5 text-center text-warm-white shadow-[0_16px_38px_rgba(20,35,27,0.13)]">
           <Image
             alt=""
@@ -29,7 +30,7 @@ function HeroVisual({ content }: { content: SiteContent["hero"] }) {
             width={256}
           />
           <p className="mt-3 text-xl font-black tracking-[-0.04em]">{content.visualCoreLabel}</p>
-          <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-white/60">{content.visualCoreCaption}</p>
+          <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-white/85">{content.visualCoreCaption}</p>
         </div>
         <div className="flex min-h-48 flex-col items-center justify-center rounded-[1.25rem] border border-forest/12 bg-white/95 p-4 text-center shadow-[0_12px_32px_rgba(20,35,27,0.055)]">
           <Image
@@ -48,7 +49,7 @@ function HeroVisual({ content }: { content: SiteContent["hero"] }) {
 
       <div className="relative grid grid-cols-3 gap-2">
         {content.visualOutputs.map((output, index) => (
-          <div className="rounded-xl border border-forest/12 bg-white px-2 py-3 text-center" key={output}>
+          <div className="rounded-xl border border-forest/20 bg-white px-2 py-3 text-center" key={output}>
             <p className="font-mono text-[0.7rem] font-bold text-forest">0{index + 1}</p>
             <p className="mt-1 text-xs font-bold text-graphite sm:text-sm">{output}</p>
           </div>
@@ -69,7 +70,7 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
     <>
       <section className="portal-hero border-b border-black/8 py-8 sm:py-12 lg:py-16">
         <Container>
-          <div className="hero-panel grid gap-10 rounded-[1.8rem] border border-forest/10 bg-white p-6 shadow-[0_22px_65px_rgba(20,35,27,0.065)] sm:p-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:p-12">
+          <div className="hero-panel grid gap-10 rounded-[1.8rem] border border-forest/20 bg-white p-6 shadow-[0_22px_65px_rgba(20,35,27,0.09)] sm:p-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:p-12">
             <div className="py-2 lg:py-6">
               <Eyebrow>{content.hero.eyebrow}</Eyebrow>
               <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold tracking-[-0.055em] text-graphite sm:text-5xl lg:text-6xl">{content.hero.title}</h1>
@@ -82,7 +83,7 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
             <HeroVisual content={content.hero} />
           </div>
 
-          <div aria-label={content.proof.label} className="mt-8 rounded-2xl border border-black/8 bg-white/70 px-5 py-5">
+          <div aria-label={content.proof.label} className="mt-8 rounded-2xl border border-forest/15 bg-white/90 px-5 py-5">
             <p className="text-center font-mono text-[0.7rem] font-bold uppercase tracking-[0.16em] text-forest">{content.proof.label}</p>
             <div className="mt-4 flex flex-wrap justify-center gap-x-7 gap-y-2.5">
               {content.proof.items.map((item) => <span className="text-sm font-semibold text-graphite" key={item}>{item}</span>)}
@@ -96,10 +97,10 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
           <SectionHeader description={content.productFamily.description} eyebrow={content.productFamily.eyebrow} title={content.productFamily.title} />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {content.productFamily.items.map((item, index) => (
-              <article className={`group rounded-[1.6rem] border p-7 transition duration-200 hover:-translate-y-1 ${index === 0 ? "border-forest bg-forest text-warm-white shadow-[0_18px_50px_rgba(24,75,60,0.16)]" : "border-black/10 bg-[#f1f4ee] text-graphite hover:border-forest/30"}`} key={item.id}>
+              <article className={`interactive-card group rounded-[1.6rem] border p-7 ${index === 0 ? "border-forest bg-forest text-warm-white shadow-[0_18px_50px_rgba(24,75,60,0.16)]" : "border-forest/20 bg-[#f1f4ee] text-graphite"}`} key={item.id}>
                 <p className={`font-mono text-xs font-bold ${index === 0 ? "text-avocado" : "text-forest"}`}>0{index + 1}</p>
                 <h3 className="mt-5 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h3>
-                <p className={`mt-4 text-sm leading-7 ${index === 0 ? "text-white/70" : "text-evidence"}`}>{item.description}</p>
+                <p className={`mt-4 text-sm leading-7 ${index === 0 ? "text-white/85" : "text-evidence"}`}>{item.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {item.tags.map((tag) => <Tag inverse={index === 0} key={tag}>{tag}</Tag>)}
                 </div>
@@ -107,7 +108,7 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
               </article>
             ))}
           </div>
-          <article className="mt-5 grid gap-5 rounded-[1.6rem] border border-black/10 bg-white p-7 md:grid-cols-[auto_1fr_auto] md:items-center">
+          <article className="interactive-card mt-5 grid gap-5 rounded-[1.6rem] border border-forest/20 bg-white p-7 md:grid-cols-[auto_1fr_auto] md:items-center">
             <div aria-hidden="true" className="grid h-16 w-16 place-items-center rounded-2xl bg-graphite font-mono text-sm font-bold text-avocado">E200</div>
             <div>
               <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-forest">{content.ndrE200Page.homeEyebrow}</p>
@@ -119,12 +120,12 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
         </Container>
       </section>
 
-      <section className="border-y border-black/8 bg-[#f1f4ee] py-20 sm:py-24" id="solutions">
+      <section className="border-y border-forest/15 bg-[#e8f0e2] py-20 sm:py-24" id="solutions">
         <Container>
           <SectionHeader description={content.solutionsSection.description} eyebrow={content.solutionsSection.eyebrow} title={content.solutionsSection.title} />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {content.solutions.map((solution, index) => (
-              <article className="group rounded-[1.6rem] border border-black/9 bg-white p-7 transition duration-200 hover:-translate-y-1 hover:border-forest/30" key={solution.slug}>
+              <article className="interactive-card group rounded-[1.6rem] border border-forest/20 bg-white p-7" key={solution.slug}>
                 <div className="flex items-center justify-between gap-4">
                   <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-forest">{solution.kicker}</p>
                   <span className="font-mono text-xs font-bold text-evidence">0{index + 1}</span>
@@ -135,11 +136,11 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
               </article>
             ))}
           </div>
-          <article className="mt-5 flex flex-col gap-6 rounded-[1.6rem] border border-forest bg-forest p-7 text-warm-white sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <article className="interactive-card mt-5 flex flex-col gap-6 rounded-[1.6rem] border border-forest bg-forest p-7 text-warm-white sm:p-9 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-avocado">{content.fintechAssurancePage.homeEyebrow}</p>
               <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em]">{content.fintechAssurancePage.homeTitle}</h3>
-              <p className="mt-3 max-w-3xl text-sm leading-7 text-white/70 sm:text-base">{content.fintechAssurancePage.homeSummary}</p>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-white/85 sm:text-base">{content.fintechAssurancePage.homeSummary}</p>
             </div>
             <Link className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-bold text-avocado hover:text-warm-white" href={localizedHref(locale, "/services/fintech-ai-security-assurance")}>{content.fintechAssurancePage.homeLinkLabel}<ArrowIcon /></Link>
           </article>
@@ -161,7 +162,7 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
                     {steps.map((step) => (
                       <div key={step.number}>
                         <h3 className="text-lg font-semibold">{step.title}</h3>
-                        <p className="mt-2 text-sm leading-6 text-white/60">{step.description}</p>
+                        <p className="mt-2 text-sm leading-6 text-white/85">{step.description}</p>
                       </div>
                     ))}
                   </div>
@@ -243,7 +244,7 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
           <div className="rounded-[2.5rem] bg-forest p-8 text-warm-white sm:p-12 lg:p-14">
             <Eyebrow inverse>{content.finalCta.eyebrow}</Eyebrow>
             <h2 className="mt-5 max-w-4xl text-balance text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">{content.finalCta.title}</h2>
-            <p className="mt-5 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">{content.finalCta.description}</p>
+            <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">{content.finalCta.description}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <CtaLink cta={content.finalCta.primaryCta} locale={locale} />
               <CtaLink cta={content.finalCta.secondaryCta} locale={locale} variant="inverse" />

@@ -38,7 +38,7 @@ export function Icon({ name, className = "h-6 w-6" }: IconProps) {
 }
 
 export function ArrowIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M4 10h12m-4-4 4 4-4 4" /></svg>;
+  return <svg aria-hidden="true" className={`${className} arrow-nudge`} fill="none" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.8"><path strokeLinecap="round" strokeLinejoin="round" d="M4 10h12m-4-4 4 4-4 4" /></svg>;
 }
 
 export function MenuIcon() {

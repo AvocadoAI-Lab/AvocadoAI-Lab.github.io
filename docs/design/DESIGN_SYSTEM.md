@@ -7,10 +7,10 @@ The interface should feel calm, technical, evidence-driven, and enterprise-ready
 ## Core color tokens
 
 - Graphite `#14231B`: primary dark surface and enterprise credibility.
-- Deep Forest `#245C36`: platform and trust emphasis.
+- Deep Forest `#20542F`: platform and trust emphasis, darkened so small avocado-green labels remain readable.
 - Avocado Green `#9CCB3B`: primary action and verified-success accent.
 - Warm White `#F8FAF5`: primary light surface.
-- Evidence Gray `#5D6B61`: metadata and secondary copy.
+- Evidence Gray `#47584B`: metadata and secondary copy with stronger contrast on mist surfaces.
 - Signal Amber `#D99A2B`: warning, gap, or pending-validation state.
 
 Green must not be used as the only indication of success. Pair state color with text or an icon.
@@ -23,7 +23,7 @@ Use a system-first sans-serif stack until approved web fonts and performance bud
 
 Use a maximum content width around 1200px, generous section spacing, and a twelve-column desktop grid. On mobile, preserve the hierarchy of category, outcome, proof, and CTA; decorative diagrams may simplify but must not hide meaning.
 
-Shared public pages use the SenseL-inspired light mist/grid field, restrained white cards, thin forest borders, dark ink-green headings, lime action accents, and a static Guardian illustration. Authenticated dashboard controls and tenant data are not part of the public design system.
+Shared public pages use the SenseL-inspired light mist/grid field, restrained white cards, distinct forest borders, dark ink-green headings, lime action accents, and a static Guardian illustration. Pale sections must be distinct from their cards without relying on shadow alone. Authenticated dashboard controls and tenant data are not part of the public design system.
 
 ## Component set
 
@@ -49,8 +49,8 @@ Approved photography should use consistent lighting, crop, tone, and formality. 
 
 ## Motion
 
-Motion may clarify signal-to-evidence progression but must not be required to understand the page. Respect `prefers-reduced-motion`; avoid continuous particles and distracting loops.
+Motion may clarify signal-to-evidence progression but must not be required to understand the page. A one-time hero signal sweep, short hover/focus feedback, and a manually selected gallery-image fade are appropriate. Respect `prefers-reduced-motion`; avoid autoplay, continuous particles, and distracting loops.
 
 ## Accessibility
 
-Maintain semantic headings, sufficient contrast, visible keyboard focus, 44px touch targets, descriptive links, form labels, reduced-motion handling, and meaningful reading order. Decorative visuals use `aria-hidden`.
+Maintain semantic headings, at least 4.5:1 for normal text, visible keyboard focus with a dark outline on light surfaces and a light outline on dark surfaces, 44px touch targets, descriptive links, form labels, reduced-motion handling, and meaningful reading order. Decorative visuals use `aria-hidden`.

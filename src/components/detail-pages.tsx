@@ -15,7 +15,7 @@ function CtaPanel({ locale, eyebrow, title, description, cta }: { locale: Locale
         <div className="rounded-[2.2rem] bg-forest p-8 text-warm-white sm:p-12">
           <Eyebrow inverse>{eyebrow}</Eyebrow>
           <h2 className="mt-5 max-w-4xl text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{title}</h2>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">{description}</p>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">{description}</p>
           <div className="mt-8"><CtaLink cta={cta} locale={locale} /></div>
         </div>
       </Container>
@@ -25,11 +25,11 @@ function CtaPanel({ locale, eyebrow, title, description, cta }: { locale: Locale
 
 function ListCard({ title, items, dark = false }: { title: string; items: string[]; dark?: boolean }) {
   return (
-    <article className={`rounded-[2rem] border p-7 sm:p-8 ${dark ? "border-white/10 bg-white/[0.035]" : "border-black/10 bg-white"}`}>
+    <article className={`rounded-[2rem] border p-7 sm:p-8 ${dark ? "border-white/20 bg-white/[0.06]" : "border-forest/20 bg-white"}`}>
       <h2 className={`text-2xl font-semibold tracking-[-0.03em] ${dark ? "text-warm-white" : "text-graphite"}`}>{title}</h2>
       <ul className="mt-7 space-y-4">
         {items.map((item) => (
-          <li className={`flex gap-3 text-sm leading-7 sm:text-base ${dark ? "text-white/65" : "text-evidence"}`} key={item}>
+          <li className={`flex gap-3 text-sm leading-7 sm:text-base ${dark ? "text-white/85" : "text-evidence"}`} key={item}>
             <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-avocado" />
             <span>{item}</span>
           </li>
@@ -64,7 +64,7 @@ export function SolutionDetail({ locale, solution }: { locale: Locale; solution:
       {solution.relatedProduct ? (
         <section className="pt-12 pb-4">
           <Container>
-            <div className="flex flex-col gap-5 rounded-[1.6rem] border border-black/10 bg-[#edf2e9] p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-5 rounded-[1.6rem] border border-forest/20 bg-[#e9f0e3] p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-forest">IT/OT PRODUCT</p>
                 <h2 className="mt-3 text-2xl font-semibold">{solution.relatedProduct.title}</h2>
@@ -88,7 +88,7 @@ export function SolutionDetail({ locale, solution }: { locale: Locale; solution:
           <SectionHeader description={solution.pageSummary} eyebrow={solution.kicker} inverse title={labels.capabilities} />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {solution.capabilities.map((item, index) => (
-              <article className="rounded-3xl border border-white/10 bg-white/[0.035] p-6" key={item}>
+              <article className="rounded-3xl border border-white/20 bg-white/[0.06] p-6" key={item}>
                 <p className="font-mono text-xs font-bold text-avocado">{String(index + 1).padStart(2, "0")}</p>
                 <p className="mt-5 text-lg font-semibold leading-7 text-warm-white">{item}</p>
               </article>
@@ -100,7 +100,7 @@ export function SolutionDetail({ locale, solution }: { locale: Locale; solution:
         <Container>
           <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
             <ListCard items={solution.outcomes} title={labels.outcomes} />
-            <article className="rounded-[2rem] border border-black/10 bg-[#edf0e8] p-7 sm:p-8">
+            <article className="rounded-[2rem] border border-forest/20 bg-[#e9f0e3] p-7 sm:p-8">
               <h2 className="text-2xl font-semibold tracking-[-0.03em]">{labels.process}</h2>
               <ol className="mt-7 space-y-4">
                 {solution.process.map((step, index) => (
@@ -143,7 +143,7 @@ export function PlatformDetail({ locale, content }: { locale: Locale; content: S
           <SectionHeader eyebrow={page.eyebrow} title={page.principlesTitle} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {page.principles.map((principle, index) => (
-              <article className="rounded-[2rem] border border-black/10 bg-white p-7" key={principle.title}>
+              <article className="rounded-[2rem] border border-forest/20 bg-white p-7" key={principle.title}>
                 <p className="font-mono text-xs font-bold text-forest">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em]">{principle.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-evidence sm:text-base">{principle.description}</p>
@@ -157,7 +157,7 @@ export function PlatformDetail({ locale, content }: { locale: Locale; content: S
           <SectionHeader description={page.capabilitiesDescription} eyebrow="SENSEL CAPABILITIES" title={page.capabilitiesTitle} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             {page.capabilities.map((capability, index) => (
-              <article className="rounded-[2rem] border border-black/10 bg-white p-7 sm:p-8" key={capability.title}>
+              <article className="rounded-[2rem] border border-forest/20 bg-white p-7 sm:p-8" key={capability.title}>
                 <p className="font-mono text-xs font-bold text-forest">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em]">{capability.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-evidence sm:text-base">{capability.description}</p>
@@ -171,10 +171,10 @@ export function PlatformDetail({ locale, content }: { locale: Locale; content: S
           <SectionHeader description={page.architectureDescription} eyebrow="CONTROL & VALIDATION ARCHITECTURE" inverse title={page.architectureTitle} />
           <div className="mt-12 space-y-3">
             {layers.map(([title, description], index) => (
-              <article className="grid gap-4 rounded-3xl border border-white/10 bg-white/[0.035] p-6 md:grid-cols-[4rem_0.45fr_1fr] md:items-center" key={title}>
+              <article className="grid gap-4 rounded-3xl border border-white/20 bg-white/[0.06] p-6 md:grid-cols-[4rem_0.45fr_1fr] md:items-center" key={title}>
                 <span className="font-mono text-xs font-bold text-avocado">L{index + 1}</span>
                 <h3 className="text-xl font-semibold">{title}</h3>
-                <p className="text-sm leading-7 text-white/58 sm:text-base">{description}</p>
+                <p className="text-sm leading-7 text-white/85 sm:text-base">{description}</p>
               </article>
             ))}
           </div>
@@ -198,7 +198,7 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
           <SectionHeader description={page.problemDescription} eyebrow="WHY NOW" title={page.problemTitle} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {page.problems.map((problem) => (
-              <article className="rounded-[2rem] border border-black/10 bg-white p-7" key={problem.title}>
+              <article className="rounded-[2rem] border border-forest/20 bg-white p-7" key={problem.title}>
                 <div className="grid h-12 w-12 place-items-center rounded-2xl bg-forest text-avocado"><Icon name={problem.icon} /></div>
                 <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em]">{problem.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-evidence">{problem.description}</p>
@@ -213,14 +213,14 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
           <SectionHeader description={page.journeyDescription} eyebrow="ASSESS → VALIDATE → GATE" inverse title={page.journeyTitle} />
           <ol className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {product.modules.map((module, index) => (
-              <li className="flex flex-col rounded-[1.6rem] border border-white/10 bg-white/[0.035] p-6" key={module.id}>
+              <li className="flex flex-col rounded-[1.6rem] border border-white/20 bg-white/[0.06] p-6" key={module.id}>
                 <div className="flex items-center justify-between gap-3">
                   <p className="font-mono text-xs font-bold text-avocado">0{index + 1}</p>
                   <Tag inverse>{module.status}</Tag>
                 </div>
                 <p className="mt-8 font-mono text-[0.65rem] font-bold uppercase tracking-[0.14em] text-avocado">{module.category}</p>
                 <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em]">{module.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/60">{module.description}</p>
+                <p className="mt-4 text-sm leading-7 text-white/85">{module.description}</p>
                 <div className="mt-auto pt-8"><CheckList inverse items={module.deliverables} /></div>
               </li>
             ))}
@@ -233,7 +233,7 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
           <SectionHeader description={page.architectureDescription} eyebrow="ACTION-LEVEL EVIDENCE" title={page.architectureTitle} />
           <ol className="mt-12 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
             {page.architectureSteps.map((step) => (
-              <li className="rounded-3xl border border-black/10 bg-white p-6" key={step.number}>
+              <li className="rounded-3xl border border-forest/20 bg-white p-6" key={step.number}>
                 <p className="font-mono text-xs font-bold text-forest">{step.number}</p>
                 <h3 className="mt-5 text-lg font-bold">{step.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-evidence">{step.description}</p>
@@ -258,10 +258,10 @@ export function CaseStudiesDetail({ locale, content }: { locale: Locale; content
   return (
     <>
       <PageHero eyebrow={page.eyebrow} summary={page.summary} title={page.title} />
-      <nav aria-label={locale === "zh-Hant" ? "案例快速導覽" : "Case study shortcuts"} className="border-b border-black/8 bg-white py-5">
+      <nav aria-label={locale === "zh-Hant" ? "案例快速導覽" : "Case study shortcuts"} className="border-b border-forest/20 bg-white py-5">
         <Container className="flex flex-wrap gap-2">
           {content.caseStudies.items.map((item, index) => (
-            <a className="rounded-full border border-black/10 bg-warm-white px-4 py-2 text-sm font-semibold text-forest transition hover:border-forest/30 hover:bg-forest/5" href={`#${item.id}`} key={item.id}>
+            <a className="rounded-full border border-forest/25 bg-warm-white px-4 py-2 text-sm font-semibold text-forest transition hover:border-forest/45 hover:bg-forest/5" href={`#${item.id}`} key={item.id}>
               0{index + 1} · {item.sector}
             </a>
           ))}
@@ -270,7 +270,7 @@ export function CaseStudiesDetail({ locale, content }: { locale: Locale; content
       <section className="py-16 sm:py-20">
         <Container className="space-y-6">
           {content.caseStudies.items.map((item, index) => (
-            <article className={`scroll-mt-28 rounded-[2rem] border border-black/10 p-7 sm:p-9 ${index % 2 === 0 ? "bg-white" : "bg-[#eef2e9]"}`} id={item.id} key={item.id}>
+            <article className={`scroll-mt-28 rounded-[2rem] border border-forest/20 p-7 sm:p-9 ${index % 2 === 0 ? "bg-white" : "bg-[#e9f0e3]"}`} id={item.id} key={item.id}>
               <div className="grid gap-9 lg:grid-cols-[0.72fr_1.28fr] lg:gap-12">
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
@@ -283,7 +283,7 @@ export function CaseStudiesDetail({ locale, content }: { locale: Locale; content
                   <div className="mt-7 flex flex-wrap gap-2">{item.highlights.map((highlight) => <Tag key={highlight}>{highlight}</Tag>)}</div>
                 </div>
                 <div>
-                  <div className="border-b border-black/10 pb-7">
+                  <div className="border-b border-forest/20 pb-7">
                     <h3 className="text-lg font-semibold">{page.challengeLabel}</h3>
                     <p className="mt-3 text-sm leading-7 text-evidence sm:text-base">{item.challenge}</p>
                   </div>
@@ -317,7 +317,7 @@ export function TechnologyDetail({ locale, content }: { locale: Locale; content:
 
       <section className="soft-grid py-20 sm:py-28">
         <Container>
-          <div className="grid gap-8 rounded-[2.2rem] border border-black/10 bg-white p-8 sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div className="grid gap-8 rounded-[2.2rem] border border-forest/20 bg-white p-8 sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <Eyebrow>{page.eyebrow}</Eyebrow>
             <div>
               <h2 className="text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">{page.thesisTitle}</h2>
@@ -332,10 +332,10 @@ export function TechnologyDetail({ locale, content }: { locale: Locale; content:
           <SectionHeader description={page.architectureDescription} eyebrow="EDGE → EVIDENCE → VALIDATION" inverse title={page.architectureTitle} />
           <ol className="mt-12 grid gap-3 md:grid-cols-3 xl:grid-cols-6">
             {page.architectureSteps.map((step) => (
-              <li className="rounded-3xl border border-white/10 bg-white/[0.035] p-5" key={step.number}>
+              <li className="rounded-3xl border border-white/20 bg-white/[0.06] p-5" key={step.number}>
                 <p className="font-mono text-xs font-bold text-avocado">{step.number}</p>
                 <h3 className="mt-5 text-lg font-bold">{step.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-white/55">{step.description}</p>
+                <p className="mt-3 text-sm leading-6 text-white/85">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -351,12 +351,12 @@ export function TechnologyDetail({ locale, content }: { locale: Locale; content:
         </Container>
       </section>
 
-      <section className="border-y border-black/8 bg-[#edf0e8] py-20 sm:py-28">
+      <section className="border-y border-forest/20 bg-[#e9f0e3] py-20 sm:py-28">
         <Container>
           <SectionHeader description={page.maturityDescription} eyebrow="CLAIM DISCIPLINE" title={page.maturityTitle} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {page.maturityLevels.map((level, index) => (
-              <article className="rounded-[2rem] border border-black/10 bg-warm-white p-6" key={level.title}>
+              <article className="rounded-[2rem] border border-forest/20 bg-warm-white p-6" key={level.title}>
                 <p className="font-mono text-xs font-bold text-forest">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-5 text-xl font-semibold tracking-[-0.025em]">{level.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-evidence">{level.description}</p>
@@ -385,17 +385,17 @@ export function FoundersDetail({ locale, content }: { locale: Locale; content: S
           <SectionHeader eyebrow="FOUNDERS" title={page.leadershipTitle} />
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             {content.foundersSection.people.map((founder) => (
-              <article className="rounded-[2.2rem] border border-black/10 bg-white p-7 sm:p-10" key={founder.id}>
+              <article className="rounded-[2.2rem] border border-forest/20 bg-white p-7 sm:p-10" key={founder.id}>
                 <div className="grid h-24 w-24 place-items-center rounded-[1.7rem] bg-graphite text-2xl font-black text-avocado">{founder.id === "rain-chung" ? "RC" : "EM"}</div>
                 <h3 className="mt-7 text-3xl font-black tracking-[-0.04em]">{founder.name}</h3>
                 <p className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-forest">{founder.role}</p>
                 <address className="mt-7 space-y-3 not-italic">
-                  <a className="block rounded-2xl border border-black/8 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/25 hover:bg-forest/5" href={`mailto:${founder.email}`}>
+                  <a className="block rounded-2xl border border-forest/20 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/40 hover:bg-forest/5" href={`mailto:${founder.email}`}>
                     <span className="block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-evidence">{labels.email}</span>
                     <span className="mt-1 block break-all">{founder.email}</span>
                   </a>
                   <a
-                    className="block rounded-2xl border border-black/8 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/25 hover:bg-forest/5"
+                    className="block rounded-2xl border border-forest/20 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/40 hover:bg-forest/5"
                     href={`https://wa.me/${founder.whatsapp.replace(/\D/g, "")}`}
                     rel="noreferrer"
                     target="_blank"
@@ -406,7 +406,7 @@ export function FoundersDetail({ locale, content }: { locale: Locale; content: S
                   {founder.linkedin ? (
                     <a
                       aria-label={locale === "zh-Hant" ? `在新視窗查看 ${founder.name} 的 LinkedIn 個人檔案` : `View ${founder.name}'s LinkedIn profile in a new window`}
-                      className="block rounded-2xl border border-black/8 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/25 hover:bg-forest/5"
+                      className="block rounded-2xl border border-forest/20 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/40 hover:bg-forest/5"
                       href={founder.linkedin}
                       rel="noopener noreferrer"
                       target="_blank"
@@ -424,7 +424,7 @@ export function FoundersDetail({ locale, content }: { locale: Locale; content: S
       <section className="py-20 sm:py-28">
         <Container>
           <SectionHeader eyebrow="AVOCADO.AI" title={page.companyInfoTitle} />
-          <div className="mt-10 grid gap-5 rounded-[2.2rem] border border-black/10 bg-white p-7 sm:grid-cols-2 sm:p-10">
+          <div className="mt-10 grid gap-5 rounded-[2.2rem] border border-forest/20 bg-white p-7 sm:grid-cols-2 sm:p-10">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-evidence">{page.registrationNumberLabel}</p>
               <p className="mt-3 text-xl font-semibold text-graphite">{page.registrationNumber}</p>
@@ -475,7 +475,7 @@ export function ResourcesDetail({ locale, content }: { locale: Locale; content: 
           <h2 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl" id="resource-videos-title">{page.videos.title}</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {page.videos.items.map((video) => (
-              <article className="overflow-hidden rounded-[2rem] border border-black/10 bg-white" key={video.src}>
+              <article className="overflow-hidden rounded-[2rem] border border-forest/20 bg-white" key={video.src}>
                 <video
                   aria-label={video.title}
                   className="block aspect-video w-full bg-graphite"
@@ -501,7 +501,7 @@ export function ResourcesDetail({ locale, content }: { locale: Locale; content: 
           <div className="flex flex-wrap gap-3">{page.topics.map((topic) => <Tag key={topic}>{topic}</Tag>)}</div>
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {content.resources.items.map((item) => (
-              <article className="group rounded-[2rem] border border-black/10 bg-white p-7" key={item.title}>
+              <article className="group rounded-[2rem] border border-forest/20 bg-white p-7" key={item.title}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-forest">{item.type}</p>
                   {item.status ? <Tag>{item.status}</Tag> : null}
@@ -534,14 +534,14 @@ export function ContactDetail({ locale, content }: { locale: Locale; content: Si
         <Container>
           <div className="grid gap-5 sm:grid-cols-2">
             {page.workshops.map((workshop, index) => (
-              <article className="rounded-[2rem] border border-black/10 bg-white p-7" key={workshop.title}>
+              <article className="rounded-[2rem] border border-forest/20 bg-white p-7" key={workshop.title}>
                 <p className="font-mono text-xs font-bold text-forest">0{index + 1}</p>
                 <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em]">{workshop.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-evidence sm:text-base">{workshop.description}</p>
               </article>
             ))}
           </div>
-          <div className="mt-10 grid gap-5 rounded-[2rem] border border-black/10 bg-[#edf0e8] p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div className="mt-10 grid gap-5 rounded-[2rem] border border-forest/20 bg-[#e9f0e3] p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
               <h2 className="text-2xl font-semibold tracking-[-0.03em]">{locale === "zh-Hant" ? "聯絡與預約" : "Contact and booking"}</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-evidence">{page.privacyNote}</p>
@@ -559,9 +559,9 @@ export function ContactDetail({ locale, content }: { locale: Locale; content: Si
                   href={`mailto:${contactEmail}`}
                 >
                   <span className="text-sm font-bold">Email · {contactName}</span>
-                  <span className="mt-0.5 text-xs font-semibold text-white/70">{contactEmail}</span>
+                  <span className="mt-0.5 text-xs font-semibold text-white/85">{contactEmail}</span>
                 </a>
-              ) : <span className="inline-flex min-h-11 items-center justify-center rounded-full border border-black/12 bg-white px-5 py-2.5 text-sm font-bold text-evidence">{pendingLabel}</span>}
+              ) : <span className="inline-flex min-h-11 items-center justify-center rounded-full border border-forest/25 bg-white px-5 py-2.5 text-sm font-bold text-graphite">{pendingLabel}</span>}
               {configuredBookingUrl ? <a className="inline-flex min-h-11 items-center justify-center rounded-full bg-avocado px-5 py-2.5 text-sm font-bold text-graphite" href={booking}>{page.bookingLabel}</a> : null}
             </div>
           </div>

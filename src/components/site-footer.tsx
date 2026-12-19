@@ -6,18 +6,18 @@ import { Logo } from "@/components/logo";
 
 export function SiteFooter({ locale, content }: { locale: Locale; content: SiteContent }) {
   return (
-    <footer className="border-t border-white/10 bg-graphite py-12 text-warm-white">
+    <footer className="border-t border-white/20 bg-graphite py-12 text-warm-white">
       <Container>
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-start">
           <div>
             <Logo inverse locale={locale} />
-            <p className="mt-5 max-w-md text-sm leading-7 text-white/60">{content.footer.tagline}</p>
+            <p className="mt-5 max-w-md text-sm leading-7 text-white/80">{content.footer.tagline}</p>
           </div>
           <nav aria-label={locale === "zh-Hant" ? "頁尾導覽" : "Footer navigation"} className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:justify-self-end">
-            {content.footer.links.map((item) => <Link className="text-white/65 hover:text-avocado" href={localizedHref(locale, item.href)} key={item.label}>{item.label}</Link>)}
+            {content.footer.links.map((item) => <Link className="text-white/85 hover:text-avocado" href={localizedHref(locale, item.href)} key={item.label}>{item.label}</Link>)}
           </nav>
         </div>
-        <div className="mt-10 border-t border-white/10 pt-6 text-xs leading-5 text-white/45">
+        <div className="mt-10 border-t border-white/20 pt-6 text-xs leading-5 text-white/70">
           <p>© {new Date().getFullYear()} Avocado.ai</p>
         </div>
       </Container>

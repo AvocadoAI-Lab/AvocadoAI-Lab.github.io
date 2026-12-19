@@ -86,7 +86,7 @@ export function EventGallery({ eyebrow, title, summary, events, locale }: EventG
             <div className="relative flex min-h-[18rem] items-center justify-center bg-black/25 sm:min-h-[32rem] lg:min-h-[40rem]">
               <Image
                 alt={activeImage.alt}
-                className="object-contain"
+                className="gallery-image-enter object-contain"
                 fill
                 key={activeImage.src}
                 priority={activeEventIndex === 0 && activeImageIndex === 0}
@@ -105,8 +105,8 @@ export function EventGallery({ eyebrow, title, summary, events, locale }: EventG
             <div className="flex flex-col border-t border-white/12 p-6 sm:p-8 lg:border-l lg:border-t-0">
               <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-avocado">{activeEvent.eyebrow}</p>
               <h3 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-warm-white">{activeEvent.title}</h3>
-              <p className="mt-5 text-base leading-8 text-white/65">{activeEvent.summary}</p>
-              <p aria-live="polite" className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white/48">
+              <p className="mt-5 text-base leading-8 text-white/80">{activeEvent.summary}</p>
+              <p aria-live="polite" className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white/80">
                 {labels.image} {String(activeImageIndex + 1).padStart(2, "0")} / {String(activeEvent.images.length).padStart(2, "0")}
               </p>
               <p className="mt-3 text-sm font-semibold leading-6 text-white/72">{activeImage.caption}</p>

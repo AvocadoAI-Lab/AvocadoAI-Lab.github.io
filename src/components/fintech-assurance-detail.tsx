@@ -25,7 +25,7 @@ export function FintechAssuranceDetail({ locale, content }: { locale: Locale; co
           <p className="mt-5 max-w-3xl rounded-lg border-l-4 border-avocado bg-white/85 px-5 py-4 text-sm leading-7 text-evidence">{page.serviceChoiceNote}</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {page.services.map((service, index) => (
-              <article className="relative overflow-hidden rounded-[1.5rem] border border-forest/12 bg-white p-7 shadow-[0_14px_36px_rgba(20,35,27,0.035)] sm:p-9" key={service.id}>
+              <article className="relative overflow-hidden rounded-[1.5rem] border border-forest/20 bg-white p-7 shadow-[0_14px_36px_rgba(20,35,27,0.055)] sm:p-9" key={service.id}>
                 <div className="absolute right-0 top-0 h-1 w-24 bg-avocado" />
                 <div className="flex items-start justify-between gap-4">
                   <span aria-hidden="true" className="font-mono text-xs font-bold text-forest">{String(index + 1).padStart(2, "0")}</span>
@@ -33,7 +33,7 @@ export function FintechAssuranceDetail({ locale, content }: { locale: Locale; co
                 </div>
                 <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-graphite">{service.title}</h3>
                 <p className="mt-3 max-w-xl text-sm leading-7 text-evidence sm:text-base">{service.description}</p>
-                <div className="mt-6 border-t border-forest/10 pt-5">
+                <div className="mt-6 border-t border-forest/20 pt-5">
                   <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-forest">{page.serviceDeliverablesLabel}</p>
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {service.deliverables.map((deliverable) => (
@@ -50,7 +50,7 @@ export function FintechAssuranceDetail({ locale, content }: { locale: Locale; co
         </Container>
       </section>
 
-      <section className="dashboard-grid border-y border-forest/10 bg-[#f3f7ee] py-20 sm:py-28" id="financial-cyber-resilience">
+      <section className="dashboard-grid border-y border-forest/20 bg-[#edf3e8] py-20 sm:py-28" id="financial-cyber-resilience">
         <Container>
           <SectionHeader className="max-w-3xl" description={page.operationsSummary} eyebrow={page.operationsEyebrow} title={page.operationsTitle} />
           <div className="mt-10">
@@ -63,14 +63,14 @@ export function FintechAssuranceDetail({ locale, content }: { locale: Locale; co
           </div>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {page.operationsItems.map((item, index) => (
-              <article className="rounded-[1.25rem] border border-forest/12 bg-white/90 p-6" key={item.id}>
+              <article className="rounded-[1.25rem] border border-forest/20 bg-white p-6" key={item.id}>
                 <span aria-hidden="true" className="font-mono text-xs font-bold text-forest">0{index + 1}</span>
                 <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-graphite">{item.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-evidence">{item.description}</p>
               </article>
             ))}
           </div>
-          <div className="mt-5 flex items-start gap-5 rounded-[1.25rem] border border-forest/12 bg-white p-5 sm:items-center sm:p-6">
+          <div className="mt-5 flex items-start gap-5 rounded-[1.25rem] border border-forest/20 bg-white p-5 sm:items-center sm:p-6">
             <Image alt="" className="h-16 w-16 shrink-0 object-contain" height={80} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={80} />
             <div>
               <h3 className="text-lg font-semibold text-forest">{page.guardianAssistTitle}</h3>
@@ -91,24 +91,24 @@ export function FintechAssuranceDetail({ locale, content }: { locale: Locale; co
       <section className="surface-grid bg-graphite py-20 text-warm-white sm:py-28">
         <Container>
           <SectionHeader description={page.processSummary} eyebrow="DELIVERY METHOD" inverse title={page.processTitle} />
-          <div className="mt-10 rounded-[1.5rem] border border-white/15 bg-white/[0.055] p-6 sm:p-8">
+          <div className="mt-10 rounded-[1.5rem] border border-white/25 bg-white/[0.08] p-6 sm:p-8">
             <h3 className="text-xl font-semibold text-warm-white">{page.firstScopeTitle}</h3>
-            <p className="mt-3 max-w-3xl text-sm leading-7 text-white/70">{page.firstScopeSummary}</p>
+            <p className="mt-3 max-w-3xl text-sm leading-7 text-white/85">{page.firstScopeSummary}</p>
             <div className="mt-6 grid gap-3 md:grid-cols-3">
               {page.firstScopeInputs.map((input) => (
-                <div className="rounded-xl border border-white/12 bg-white/[0.055] p-5" key={input.id}>
+                <div className="rounded-xl border border-white/25 bg-white/[0.06] p-5" key={input.id}>
                   <p className="text-base font-semibold text-avocado">{input.title}</p>
-                  <p className="mt-2 text-sm leading-6 text-white/70">{input.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/85">{input.description}</p>
                 </div>
               ))}
             </div>
           </div>
           <ol className="mt-10 grid gap-4 md:grid-cols-2">
             {page.steps.map((step, index) => (
-              <li className="rounded-[1.6rem] border border-white/10 bg-white/[0.04] p-7" key={step.id}>
+              <li className="rounded-[1.6rem] border border-white/20 bg-white/[0.06] p-7" key={step.id}>
                 <span aria-hidden="true" className="font-mono text-xs font-bold text-avocado">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/70 sm:text-base">{step.description}</p>
+                <p className="mt-4 text-sm leading-7 text-white/85 sm:text-base">{step.description}</p>
               </li>
             ))}
           </ol>
@@ -120,13 +120,13 @@ export function FintechAssuranceDetail({ locale, content }: { locale: Locale; co
           <SectionHeader eyebrow="EVIDENCE & BOUNDARIES" title={page.outputsTitle} />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {page.outputs.map((output) => (
-              <li className="flex gap-4 rounded-[1.3rem] border border-black/10 bg-white p-5 text-sm font-semibold leading-7 text-graphite sm:text-base" key={output}>
+              <li className="flex gap-4 rounded-[1.3rem] border border-forest/20 bg-white p-5 text-sm font-semibold leading-7 text-graphite sm:text-base" key={output}>
                 <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-forest" />
                 <span>{output}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-10 rounded-[1.6rem] border border-black/10 bg-[#edf2e9] p-7 sm:p-9">
+          <div className="mt-10 rounded-[1.6rem] border border-forest/20 bg-[#e9f0e3] p-7 sm:p-9">
             <h3 className="text-xl font-semibold text-graphite">{page.boundaryTitle}</h3>
             <p className="mt-4 max-w-4xl text-sm leading-7 text-evidence sm:text-base">{page.boundaryNote}</p>
           </div>
