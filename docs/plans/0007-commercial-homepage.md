@@ -17,7 +17,7 @@ The public portal is a bilingual static Next.js site. Its current white-on-mist 
 - [x] 2026-12-20: Added bilingual buyer value and a scoped-engagement path; the primary homepage CTA leads to contact.
 - [x] 2026-12-20: Refined product/solution visual hierarchy without removing any current product or market entry.
 - [x] 2026-12-20: Passed content/routes/type/lint/build/Pages-export and diff checks; reviewed claims, desktop and 375/320px mobile layouts, and the reduced-motion CSS guard.
-- [ ] 2026-12-20: Publish to the existing repo and confirm live Chinese and English homepages.
+- [x] 2026-12-20: Published to the existing repo and confirmed live Chinese and English homepages.
 
 ## Surprises & Discoveries
 
@@ -48,4 +48,4 @@ Revert the focused homepage implementation commit. Existing routes, assets, and 
 
 ## Outcomes & Retrospective
 
-The new first screen presents SenseL on a dark, high-contrast stage with a visible contact path, a labelled illustrative workflow, and three scoped buyer-value pillars. The SenseL product family, E200, three market solutions, FinTech service, and case-study maturity labels remain visible. `npm run check`, `npm run build`, `npm run build:pages`, and `git diff --check` pass. Local browser review confirms one H1, no horizontal overflow at 320/375px, readable bilingual CTAs, and visible illustration disclosure. Publication and live verification remain pending.
+The new first screen presents SenseL on a dark, high-contrast stage with a visible contact path, a labelled illustrative workflow, and three scoped buyer-value pillars. The SenseL product family, E200, three market solutions, FinTech service, and case-study maturity labels remain visible. `npm run check`, `npm run build`, `npm run build:pages`, and `git diff --check` pass. Local browser review confirms one H1, no horizontal overflow at 320/375px, readable bilingual CTAs, and visible illustration disclosure. Commit `0c5bf25` passed both CI and Pages deployment. The live Chinese and English homepages show the new CTA, engagement pathway, and illustration disclosure; the Chinese first screen was visually verified on the custom domain.
