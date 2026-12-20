@@ -8,6 +8,7 @@ const requiredLocales = ["zh-Hant", "en"];
 const requiredSlugs = ["managed-security", "fab-intelligence", "healthcare-resilience"];
 const requiredAgentModuleIds = ["assess", "validate", "gate", "lens"];
 const requiredProductFamilyIds = ["agent-assurance", "security-operations", "validation-evidence"];
+const requiredCommercialJourneyIds = ["scope", "evidence", "next-step"];
 const requiredCaseIds = ["regional-hospital-edr", "semiconductor-ot-energy", "smb-supply-chain"];
 const requiredNdrDownloads = ["datasheet-zh-hant", "datasheet-en", "catalog-zh-hant"];
 const requiredCultureValueIds = ["integrity", "commitment", "innovation", "customer-trust"];
@@ -122,6 +123,23 @@ for (const locale of requiredLocales) {
   if (!site.hero?.primaryCta?.href) errors.push(`${locale}: missing hero CTA`);
   if (site.hero?.visualInputs?.length !== 6) errors.push(`${locale}: hero must declare six visual inputs`);
   if (!site.hero?.guardianLabel || !site.hero.guardianSummary) errors.push(`${locale}: missing Guardian brand copy`);
+  if (site.hero?.primaryCta?.href !== "/contact" || !site.hero.primaryCta.label ||
+      site.hero?.secondaryCta?.href !== "/platform" || !site.hero.secondaryCta.label ||
+      !site.hero.visualCaption) {
+    errors.push(`${locale}: incomplete commercial hero`);
+  }
+  const buyerPillars = site.proof?.items ?? [];
+  if (!site.proof?.label || buyerPillars.length !== 3 ||
+      buyerPillars.some((item) => !item.title || !item.description)) {
+    errors.push(`${locale}: requires three complete buyer-value pillars`);
+  }
+  const journey = site.commercialJourney;
+  if (!journey?.eyebrow || !journey.title || !journey.description ||
+      journey.cta?.href !== "/contact" || !journey.cta.label ||
+      JSON.stringify((journey.steps ?? []).map(({ id }) => id)) !== JSON.stringify(requiredCommercialJourneyIds) ||
+      (journey.steps ?? []).some((step) => !step.title || !step.description)) {
+    errors.push(`${locale}: incomplete commercial journey`);
+  }
 
   const fintechEvent = site.resourcesPage?.eventGallery?.events?.find(({ id }) => id === "fintech-taipei-2026");
   if (!fintechEvent?.title || !fintechEvent.summary || JSON.stringify(fintechEvent.images?.map(({ src }) => src)) !== JSON.stringify(requiredFintechEventImages)) {
@@ -260,6 +278,10 @@ for (const locale of requiredLocales) {
 }
 
 const stableProductFamilyFields = (items) => items.map(({ id, href }) => ({ id, href }));
+const journeyIds = (locale) => content[locale]?.commercialJourney?.steps?.map(({ id }) => id) ?? [];
+if (JSON.stringify(journeyIds("zh-Hant")) !== JSON.stringify(journeyIds("en"))) {
+  errors.push("Commercial journey step ids and order must match across locales");
+}
 if (JSON.stringify(stableProductFamilyFields(content["zh-Hant"]?.productFamily?.items ?? [])) !== JSON.stringify(stableProductFamilyFields(content.en?.productFamily?.items ?? []))) {
   errors.push("Product-family ids, links, and order must match across locales");
 }

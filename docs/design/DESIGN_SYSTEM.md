@@ -25,11 +25,13 @@ Use a maximum content width around 1200px, generous section spacing, and a twelv
 
 Shared public pages use the SenseL-inspired light mist/grid field, restrained white cards, distinct forest borders, dark ink-green headings, lime action accents, and a static Guardian illustration. Pale sections must be distinct from their cards without relying on shadow alone. Authenticated dashboard controls and tenant data are not part of the public design system.
 
+The homepage may use a deeper graphite-to-forest commercial stage to make the positioning and first-contact action immediately clear. Its neural-brain/Guardian workflow is a labelled conceptual illustration, not a screenshot or a live system state. A three-part buyer-value rail explains authorized signals, reviewable evidence, and human decisions; it is not a customer-results or trust-logo bar. The next engagement section invites a scoped first use case without promising a fixed package, delivery time, or outcome. Product cards keep distinct entry points for the SenseL family and AvocadoNDR E200, followed by the existing market solutions.
+
 ## Component set
 
 - Site header with locale switch and one primary CTA.
 - Hero with semantic headline and nonessential platform visual.
-- Proof bar with only approved claims.
+- Buyer-value rail with scoped, non-quantified capability statements; genuine evidence keeps its maturity label.
 - Problem card.
 - Closed-loop step.
 - Solution card.

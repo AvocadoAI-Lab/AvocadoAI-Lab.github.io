@@ -1,63 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
-import type { Locale, SiteContent } from "@/types/content";
+import type { IconName, Locale, SiteContent } from "@/types/content";
 import { localizedHref } from "@/lib/links";
-import { basePath } from "@/lib/site";
+import { CommercialHeroVisual } from "@/components/commercial-hero-visual";
 import { ArrowIcon, Icon } from "@/components/icons";
 import { Container, CtaLink, Eyebrow, SectionHeader, Tag } from "@/components/ui";
 
-function HeroVisual({ content }: { content: SiteContent["hero"] }) {
-  return (
-    <div aria-hidden="true" className="hero-signal hero-visual-enter relative min-h-[25rem] overflow-hidden rounded-[1.5rem] border border-forest/25 p-6 text-graphite sm:p-8">
-      <div className="absolute right-0 top-0 h-1 w-40 bg-avocado" />
-      <p className="relative font-mono text-xs font-bold uppercase tracking-[0.14em] text-forest">{content.visualInputLabel}</p>
-      <div className="relative mt-5 flex flex-wrap gap-2">
-        {content.visualInputs.map((input) => (
-          <span className="rounded-full border border-forest/25 bg-white px-3 py-1.5 font-mono text-xs font-bold text-forest" key={input}>{input}</span>
-        ))}
-      </div>
-      <div className="hero-signal-route relative mx-auto mt-5 h-7 w-1 overflow-hidden rounded-full" />
-
-      <div className="relative mb-7 mt-3 grid gap-3 sm:grid-cols-[1.05fr_0.95fr]">
-        <div className="flex min-h-48 flex-col items-center justify-center rounded-[1.25rem] border border-forest/30 bg-forest p-5 text-center text-warm-white shadow-[0_16px_38px_rgba(20,35,27,0.13)]">
-          <Image
-            alt=""
-            className="mx-auto h-24 w-24 select-none object-contain"
-            draggable={false}
-            height={256}
-            src={`${basePath}/brand/sensel-neural-brain-avocado-core-v2.png`}
-            unoptimized
-            width={256}
-          />
-          <p className="mt-3 text-xl font-black tracking-[-0.04em]">{content.visualCoreLabel}</p>
-          <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-white/85">{content.visualCoreCaption}</p>
-        </div>
-        <div className="flex min-h-48 flex-col items-center justify-center rounded-[1.25rem] border border-forest/12 bg-white/95 p-4 text-center shadow-[0_12px_32px_rgba(20,35,27,0.055)]">
-          <Image
-            alt=""
-            className="h-28 w-28 select-none object-contain"
-            draggable={false}
-            height={160}
-            src={`${basePath}/brand/sensel-guardian-wave.svg`}
-            unoptimized
-            width={160}
-          />
-          <p className="mt-2 text-sm font-bold text-forest">{content.guardianLabel}</p>
-          <p className="mt-1 max-w-44 text-xs leading-5 text-evidence">{content.guardianSummary}</p>
-        </div>
-      </div>
-
-      <div className="relative grid grid-cols-3 gap-2">
-        {content.visualOutputs.map((output, index) => (
-          <div className="rounded-xl border border-forest/20 bg-white px-2 py-3 text-center" key={output}>
-            <p className="font-mono text-[0.7rem] font-bold text-forest">0{index + 1}</p>
-            <p className="mt-1 text-xs font-bold text-graphite sm:text-sm">{output}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+const productIcons: IconName[] = ["validation", "signal", "evidence"];
 
 export function HomePage({ locale, content }: { locale: Locale; content: SiteContent }) {
   const platformGroups = [
@@ -68,26 +16,34 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
 
   return (
     <>
-      <section className="portal-hero border-b border-black/8 py-8 sm:py-12 lg:py-16">
+      <section className="commercial-hero relative isolate overflow-hidden border-b border-forest/25 py-12 sm:py-16 lg:py-20">
+        <div aria-hidden="true" className="commercial-hero-grid pointer-events-none absolute inset-0" />
         <Container>
-          <div className="hero-panel grid gap-10 rounded-[1.8rem] border border-forest/20 bg-white p-6 shadow-[0_22px_65px_rgba(20,35,27,0.09)] sm:p-10 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:p-12">
-            <div className="py-2 lg:py-6">
-              <Eyebrow>{content.hero.eyebrow}</Eyebrow>
-              <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold tracking-[-0.055em] text-graphite sm:text-5xl lg:text-6xl">{content.hero.title}</h1>
-              <p className="mt-6 max-w-2xl text-base leading-8 text-evidence sm:text-lg">{content.hero.description}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-12">
+            <div className="max-w-2xl py-2 lg:py-8">
+              <Eyebrow inverse>{content.hero.eyebrow}</Eyebrow>
+              <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-warm-white sm:text-5xl lg:text-6xl">{content.hero.title}</h1>
+              <div aria-hidden="true" className="mt-7 h-1 w-16 rounded-full bg-avocado" />
+              <p className="mt-6 max-w-xl text-base leading-8 text-white/85 sm:text-lg">{content.hero.description}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <CtaLink cta={content.hero.primaryCta} locale={locale} />
-                <CtaLink cta={content.hero.secondaryCta} locale={locale} variant="secondary" />
+                <CtaLink cta={content.hero.secondaryCta} locale={locale} variant="inverse" />
               </div>
             </div>
-            <HeroVisual content={content.hero} />
+            <CommercialHeroVisual content={content.hero} />
           </div>
 
-          <div aria-label={content.proof.label} className="mt-8 rounded-2xl border border-forest/15 bg-white/90 px-5 py-5">
-            <p className="text-center font-mono text-[0.7rem] font-bold uppercase tracking-[0.16em] text-forest">{content.proof.label}</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-x-7 gap-y-2.5">
-              {content.proof.items.map((item) => <span className="text-sm font-semibold text-graphite" key={item}>{item}</span>)}
-            </div>
+          <div className="relative mt-12 border-t border-white/20 pt-7">
+            <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.16em] text-avocado">{content.proof.label}</p>
+            <ul className="mt-5 grid gap-3 md:grid-cols-3">
+              {content.proof.items.map((item, index) => (
+                <li className="rounded-[1.1rem] border border-white/20 bg-white/[0.065] px-5 py-5" key={item.title}>
+                  <p className="font-mono text-xs font-bold text-avocado">0{index + 1}</p>
+                  <p className="mt-3 text-base font-semibold text-warm-white">{item.title}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/75">{item.description}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
       </section>
@@ -97,14 +53,20 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
           <SectionHeader description={content.productFamily.description} eyebrow={content.productFamily.eyebrow} title={content.productFamily.title} />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {content.productFamily.items.map((item, index) => (
-              <article className={`interactive-card group rounded-[1.6rem] border p-7 ${index === 0 ? "border-forest bg-forest text-warm-white shadow-[0_18px_50px_rgba(24,75,60,0.16)]" : "border-forest/20 bg-[#f1f4ee] text-graphite"}`} key={item.id}>
-                <p className={`font-mono text-xs font-bold ${index === 0 ? "text-avocado" : "text-forest"}`}>0{index + 1}</p>
-                <h3 className="mt-5 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h3>
+              <article className={`interactive-card group relative overflow-hidden rounded-[1.6rem] border p-7 sm:p-8 ${index === 0 ? "border-forest bg-forest text-warm-white shadow-[0_18px_50px_rgba(24,75,60,0.16)]" : "border-forest/20 bg-[#f2f6ee] text-graphite"}`} key={item.id}>
+                <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 ${index === 0 ? "bg-avocado" : "bg-forest/45"}`} />
+                <div className="flex items-start justify-between gap-4">
+                  <div aria-hidden="true" className={`grid h-12 w-12 place-items-center rounded-2xl ${index === 0 ? "border border-avocado/40 bg-avocado/10 text-avocado" : "border border-forest/20 bg-white text-forest"}`}>
+                    <Icon className="h-6 w-6" name={productIcons[index]} />
+                  </div>
+                  <span aria-hidden="true" className={`font-mono text-4xl font-black tracking-[-0.08em] ${index === 0 ? "text-white/20" : "text-forest/20"}`}>0{index + 1}</span>
+                </div>
+                <h3 className="mt-8 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h3>
                 <p className={`mt-4 text-sm leading-7 ${index === 0 ? "text-white/85" : "text-evidence"}`}>{item.description}</p>
                 <div className="mt-6 flex flex-wrap gap-2">
                   {item.tags.map((tag) => <Tag inverse={index === 0} key={tag}>{tag}</Tag>)}
                 </div>
-                <Link className={`mt-8 inline-flex items-center gap-2 text-sm font-bold ${index === 0 ? "text-avocado" : "text-forest"}`} href={localizedHref(locale, item.href)}>{item.linkLabel}<ArrowIcon /></Link>
+                <Link className={`mt-8 inline-flex min-h-11 items-center gap-2 border-t pt-4 text-sm font-bold ${index === 0 ? "border-white/20 text-avocado" : "border-forest/20 text-forest"}`} href={localizedHref(locale, item.href)}>{item.linkLabel}<ArrowIcon /></Link>
               </article>
             ))}
           </div>
@@ -120,12 +82,36 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
         </Container>
       </section>
 
-      <section className="border-y border-forest/15 bg-[#e8f0e2] py-20 sm:py-24" id="solutions">
+      <section className="border-y border-forest/15 bg-[#e9f1e4] py-20 sm:py-24" id="engagement">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-16">
+            <div>
+              <Eyebrow>{content.commercialJourney.eyebrow}</Eyebrow>
+              <h2 className="mt-4 max-w-xl text-balance text-3xl font-semibold tracking-[-0.04em] text-graphite sm:text-4xl">{content.commercialJourney.title}</h2>
+              <p className="mt-5 max-w-xl text-base leading-8 text-evidence">{content.commercialJourney.description}</p>
+              <div className="mt-8"><CtaLink cta={content.commercialJourney.cta} locale={locale} /></div>
+            </div>
+            <ol className="grid gap-3">
+              {content.commercialJourney.steps.map((step, index) => (
+                <li className="grid gap-4 rounded-[1.3rem] border border-forest/20 bg-white p-5 shadow-[0_12px_30px_rgba(20,35,27,0.045)] sm:grid-cols-[3rem_1fr] sm:p-6" key={step.id}>
+                  <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full bg-forest font-mono text-xs font-bold text-avocado">0{index + 1}</span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-graphite">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-evidence">{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-y border-forest/15 bg-white py-20 sm:py-24" id="solutions">
         <Container>
           <SectionHeader description={content.solutionsSection.description} eyebrow={content.solutionsSection.eyebrow} title={content.solutionsSection.title} />
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
             {content.solutions.map((solution, index) => (
-              <article className="interactive-card group rounded-[1.6rem] border border-forest/20 bg-white p-7" key={solution.slug}>
+              <article className="interactive-card group rounded-[1.6rem] border border-forest/20 bg-[#f4f7f1] p-7" key={solution.slug}>
                 <div className="flex items-center justify-between gap-4">
                   <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.12em] text-forest">{solution.kicker}</p>
                   <span className="font-mono text-xs font-bold text-evidence">0{index + 1}</span>

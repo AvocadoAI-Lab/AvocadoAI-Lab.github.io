@@ -41,12 +41,12 @@
       "guardianLabel": "酪梨守護者",
       "guardianSummary": "連結訊號、證據與人工決策。",
       "primaryCta": {
-        "label": "探索 SenseL 平台",
-        "href": "/platform"
+        "label": "討論首個驗證範圍",
+        "href": "/contact"
       },
       "secondaryCta": {
-        "label": "查看場域案例",
-        "href": "/case-studies"
+        "label": "了解 SenseL 平台",
+        "href": "/platform"
       },
       "visualInputLabel": "Enterprise & Agent Signals",
       "visualInputs": [
@@ -59,6 +59,7 @@
       ],
       "visualCoreLabel": "SenseL",
       "visualCoreCaption": "Evidence · Replay · Policy",
+      "visualCaption": "流程示意，非產品畫面。",
       "visualOutputs": [
         "Evidence",
         "Replay",
@@ -66,14 +67,47 @@
       ]
     },
     "proof": {
-      "label": "ONE SENSEL PLATFORM",
+      "label": "SENSEL VALUE IN PRACTICE",
       "items": [
-        "AI Agent 安全",
-        "資安營運",
-        "OT 與 Edge",
-        "人工核准",
-        "彈性部署"
+        {
+          "title": "授權訊號",
+          "description": "依專案範圍接入既有安全與 Agent 資料。"
+        },
+        {
+          "title": "可覆核證據",
+          "description": "保留來源、判讀與驗證脈絡，讓團隊回查。"
+        },
+        {
+          "title": "人工決策",
+          "description": "高風險動作與後續改善由授權人員確認。"
+        }
       ]
+    },
+    "commercialJourney": {
+      "eyebrow": "START WITH ONE SCOPE",
+      "title": "先把一個風險問題，變成可驗證的計畫。",
+      "description": "不必一次導入所有能力；先確認場景、授權資料與主責，再決定合適的 SenseL 產品或服務。",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "界定場景",
+          "description": "選定 AI Agent、IT 或 OT 的優先問題與決策主責。"
+        },
+        {
+          "id": "evidence",
+          "title": "確認證據",
+          "description": "盤點可用訊號、資料權限與受控測試方式。"
+        },
+        {
+          "id": "next-step",
+          "title": "規劃下一步",
+          "description": "對齊可覆核交付物、改善主責與後續重驗。"
+        }
+      ],
+      "cta": {
+        "label": "討論首案範圍",
+        "href": "/contact"
+      }
     },
     "productFamily": {
       "eyebrow": "SENSEL PRODUCT FAMILY",
@@ -1498,12 +1532,12 @@
       "guardianLabel": "Avocado Guardian",
       "guardianSummary": "Connecting signals, evidence, and human decisions.",
       "primaryCta": {
-        "label": "Explore the SenseL Platform",
-        "href": "/platform"
+        "label": "Scope a First Use Case",
+        "href": "/contact"
       },
       "secondaryCta": {
-        "label": "Review Field Cases",
-        "href": "/case-studies"
+        "label": "Explore the SenseL Platform",
+        "href": "/platform"
       },
       "visualInputLabel": "Enterprise & Agent Signals",
       "visualInputs": [
@@ -1516,6 +1550,7 @@
       ],
       "visualCoreLabel": "SenseL",
       "visualCoreCaption": "Evidence · Replay · Policy",
+      "visualCaption": "Workflow illustration, not a product screenshot.",
       "visualOutputs": [
         "Evidence",
         "Replay",
@@ -1523,14 +1558,47 @@
       ]
     },
     "proof": {
-      "label": "ONE SENSEL PLATFORM",
+      "label": "SENSEL VALUE IN PRACTICE",
       "items": [
-        "AI Agent Security",
-        "Security Operations",
-        "OT & Edge",
-        "Human Approval",
-        "Flexible Deployment"
+        {
+          "title": "Authorized signals",
+          "description": "Use existing security and agent data within an agreed project scope."
+        },
+        {
+          "title": "Reviewable evidence",
+          "description": "Preserve sources, reasoning, and validation context for team review."
+        },
+        {
+          "title": "Human decisions",
+          "description": "Authorized people retain approval of high-risk actions and next steps."
+        }
       ]
+    },
+    "commercialJourney": {
+      "eyebrow": "START WITH ONE SCOPE",
+      "title": "Turn one risk question into a verifiable plan.",
+      "description": "You do not need every capability at once. Agree on the use case, authorized data, and owners before selecting a SenseL product or service.",
+      "steps": [
+        {
+          "id": "scope",
+          "title": "Define the scenario",
+          "description": "Choose one priority AI-agent, IT, or OT question and an accountable owner."
+        },
+        {
+          "id": "evidence",
+          "title": "Confirm the evidence",
+          "description": "Review available signals, data authority, and controlled test methods."
+        },
+        {
+          "id": "next-step",
+          "title": "Plan the next phase",
+          "description": "Agree on reviewable records, remediation ownership, and a retest path."
+        }
+      ],
+      "cta": {
+        "label": "Scope a First Engagement",
+        "href": "/contact"
+      }
     },
     "productFamily": {
       "eyebrow": "SENSEL PRODUCT FAMILY",

@@ -29,6 +29,17 @@ export type PlatformStep = {
   description: string;
 };
 
+export type BuyerValuePillar = {
+  title: string;
+  description: string;
+};
+
+export type CommercialJourneyStep = {
+  id: "scope" | "evidence" | "next-step";
+  title: string;
+  description: string;
+};
+
 export type ProductFamilyItem = {
   id: "agent-assurance" | "security-operations" | "validation-evidence";
   title: string;
@@ -273,11 +284,19 @@ export type SiteContent = {
     visualInputs: string[];
     visualCoreLabel: string;
     visualCoreCaption: string;
+    visualCaption: string;
     guardianLabel: string;
     guardianSummary: string;
     visualOutputs: string[];
   };
-  proof: { label: string; items: string[] };
+  proof: { label: string; items: BuyerValuePillar[] };
+  commercialJourney: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    steps: CommercialJourneyStep[];
+    cta: Cta;
+  };
   productFamily: {
     eyebrow: string;
     title: string;

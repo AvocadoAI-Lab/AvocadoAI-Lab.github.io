@@ -43,4 +43,5 @@
 - `plans/0004-sensel-guardian-fintech-expo.md` — public visual alignment, Guardian, financial-security story, and FinTech Taipei 2026 event records.
 - `plans/0005-fintech-service-visuals.md` — concrete FinTech service deliverables, native diagrams, and qualified first-engagement path.
 - `plans/0006-portal-contrast-motion.md` — higher-contrast surfaces and restrained, reduced-motion-safe visual feedback.
+- `plans/0007-commercial-homepage.md` — premium SenseL first screen, buyer value, and scoped commercial entry path.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

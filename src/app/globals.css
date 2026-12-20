@@ -59,7 +59,7 @@ summary::-webkit-details-marker {
   outline-offset: 3px;
 }
 
-:is(.bg-forest, .bg-graphite, .surface-grid) :focus-visible {
+:is(.bg-forest, .bg-graphite, .surface-grid, .commercial-hero) :focus-visible {
   outline-color: var(--color-warm-white);
 }
 
@@ -103,38 +103,25 @@ summary::-webkit-details-marker {
   background-size: 48px 48px;
 }
 
-.portal-hero {
+.commercial-hero {
   background:
-    radial-gradient(circle at 85% 10%, rgba(156, 203, 59, 0.24), transparent 28%),
-    linear-gradient(180deg, #e7f1df 0%, var(--color-warm-white) 78%);
+    radial-gradient(circle at 77% 14%, rgba(156, 203, 59, 0.18), transparent 33%),
+    radial-gradient(circle at 5% 94%, rgba(32, 84, 47, 0.45), transparent 36%),
+    linear-gradient(115deg, #0c1a12 0%, #142b1c 56%, #1c4027 100%);
+}
+
+.commercial-hero-grid {
+  background-image:
+    linear-gradient(rgba(156, 203, 59, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(156, 203, 59, 0.055) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: linear-gradient(90deg, transparent 5%, black 70%);
 }
 
 .page-hero {
   background:
     radial-gradient(circle at 80% 0%, rgba(156, 203, 59, 0.22), transparent 28%),
     #e9f1e4;
-}
-
-.hero-signal {
-  background-color: #edf4e8;
-  background-image:
-    linear-gradient(rgba(32, 84, 47, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(32, 84, 47, 0.075) 1px, transparent 1px);
-  background-size: 42px 42px;
-}
-
-.hero-glow {
-  background:
-    radial-gradient(circle at 80% 18%, rgba(156, 203, 59, 0.18), transparent 34%),
-    radial-gradient(circle at 12% 80%, rgba(36, 92, 54, 0.18), transparent 38%),
-    var(--color-graphite);
-}
-
-.text-gradient {
-  background: linear-gradient(100deg, #f8faf5 4%, #cce891 52%, #f8faf5 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .hero-signal-route {
