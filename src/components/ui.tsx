@@ -46,18 +46,21 @@ export function Tag({ children, inverse = false }: { children: ReactNode; invers
 
 export function PageHero({ eyebrow, title, summary, actions }: { eyebrow: string; title: string; summary: string; actions?: ReactNode }) {
   return (
-    <section className="page-hero border-b border-forest/20 py-14 sm:py-20">
+    <section className="page-hero relative isolate overflow-hidden border-b border-forest/30 py-16 text-warm-white sm:py-24">
+      <div aria-hidden="true" className="commercial-hero-grid pointer-events-none absolute inset-0" />
       <Container>
-        <div className="relative grid max-w-5xl overflow-hidden rounded-[1.7rem] border border-forest/20 bg-white p-7 shadow-[0_18px_55px_rgba(20,35,27,0.08)] sm:p-10 md:grid-cols-[minmax(0,1fr)_9rem] md:items-center md:gap-6 lg:p-12">
-          <div className="absolute right-0 top-0 h-1 w-40 bg-avocado" />
+        <div className="relative grid gap-10 md:grid-cols-[minmax(0,1fr)_12rem] md:items-center lg:gap-16">
           <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="mt-5 text-balance text-4xl font-semibold tracking-[-0.045em] text-graphite sm:text-5xl lg:text-6xl">{title}</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-evidence sm:text-lg">{summary}</p>
+            <Eyebrow inverse>{eyebrow}</Eyebrow>
+            <h1 className="mt-5 max-w-4xl text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.05em] text-warm-white sm:text-5xl lg:text-6xl">{title}</h1>
+            <div aria-hidden="true" className="mt-7 h-1 w-16 rounded-full bg-avocado" />
+            <p className="mt-6 max-w-3xl text-base leading-8 text-white/85 sm:text-lg">{summary}</p>
             {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
           </div>
-          <div aria-hidden="true" className="page-guardian-enter hidden h-36 w-36 place-items-center rounded-[1.3rem] border border-forest/20 bg-[#f3f7ee] md:grid">
-            <Image alt="" className="h-28 w-28 object-contain" height={128} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={128} />
+          <div aria-hidden="true" className="page-guardian-enter relative hidden h-48 w-48 place-items-center overflow-hidden rounded-[2rem] border border-avocado/30 bg-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.22)] md:grid">
+            <div className="absolute h-36 w-36 rounded-full border border-avocado/25" />
+            <div className="absolute h-28 w-28 rounded-full border border-avocado/20" />
+            <Image alt="" className="relative h-32 w-32 object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.32)]" height={144} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={144} />
           </div>
         </div>
       </Container>

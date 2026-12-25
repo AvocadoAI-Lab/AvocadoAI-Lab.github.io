@@ -378,6 +378,10 @@ export type SiteContent = {
     eyebrow: string;
     title: string;
     summary: string;
+    visualLabel: string;
+    visualCaption: string;
+    sectionNavLabel: string;
+    sectionNav: { id: "agent-challenges" | "agent-products" | "agent-workflow" | "agent-boundaries"; label: string }[];
     problemTitle: string;
     problemDescription: string;
     problems: CardItem[];

@@ -59,7 +59,7 @@ summary::-webkit-details-marker {
   outline-offset: 3px;
 }
 
-:is(.bg-forest, .bg-graphite, .surface-grid, .commercial-hero) :focus-visible {
+:is(.bg-forest, .bg-graphite, .surface-grid, .commercial-hero, .page-hero, .agentic-flow-surface) :focus-visible {
   outline-color: var(--color-warm-white);
 }
 
@@ -120,8 +120,15 @@ summary::-webkit-details-marker {
 
 .page-hero {
   background:
-    radial-gradient(circle at 80% 0%, rgba(156, 203, 59, 0.22), transparent 28%),
-    #e9f1e4;
+    radial-gradient(circle at 86% 12%, rgba(156, 203, 59, 0.17), transparent 30%),
+    radial-gradient(circle at 0% 100%, rgba(37, 102, 59, 0.32), transparent 38%),
+    linear-gradient(115deg, #0b1711 0%, #142b1c 64%, #1b3c27 100%);
+}
+
+.agentic-flow-surface {
+  background:
+    radial-gradient(circle at 45% 25%, rgba(156, 203, 59, 0.14), transparent 46%),
+    linear-gradient(145deg, #10241a, #0c1712);
 }
 
 .hero-signal-route {

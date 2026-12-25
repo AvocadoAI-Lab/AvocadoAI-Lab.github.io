@@ -27,6 +27,8 @@ Shared public pages use the SenseL-inspired light mist/grid field, restrained wh
 
 The homepage may use a deeper graphite-to-forest commercial stage to make the positioning and first-contact action immediately clear. Its neural-brain/Guardian workflow is a labelled conceptual illustration, not a screenshot or a live system state. A three-part buyer-value rail explains authorized signals, reviewable evidence, and human decisions; it is not a customer-results or trust-logo bar. The next engagement section invites a scoped first use case without promising a fixed package, delivery time, or outcome. Product cards keep distinct entry points for the SenseL family and AvocadoNDR E200, followed by the existing market solutions.
 
+Detail pages now open on the same graphite-to-forest brand stage, with a restrained grid and a Guardian accent. This creates a clear product entry without importing a competitor's accent colors, screenshots, or badges. Agent Assurance adds an HTML/CSS action-validation map built from its own six approved steps; the diagram is visibly labelled conceptual and must never be mistaken for live telemetry or a shipped feature interface. Its short section navigation uses real anchors, keyboard focus, and a horizontal mobile overflow rather than hidden content or auto-advancing interaction.
+
 ## Component set
 
 - Site header with locale switch and one primary CTA.
