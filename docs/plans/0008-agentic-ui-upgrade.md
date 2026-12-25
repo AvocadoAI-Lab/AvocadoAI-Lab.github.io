@@ -18,7 +18,7 @@ The source checkout is outside this session's writable roots. Work in a local cl
 - [x] 2026-12-25: Implemented a branded shared detail-page hero and adjusted the E200 secondary CTA for the dark surface.
 - [x] 2026-12-25: Implemented a bilingual Agent Assurance workflow illustration and anchor navigation.
 - [x] 2026-12-25: Validated content/routes/types/lint, claims, desktop and 320/375px layouts, and static export with the webpack build option.
-- [ ] 2026-12-25: Publish a reviewable branch/PR or record the exact access blocker.
+- [x] 2026-12-25: Published `codex/agentic-ui-upgrade` and opened draft PR #1 for review; production `main` remains unchanged.
 
 ## Surprises & Discoveries
 
@@ -47,4 +47,4 @@ Revert the focused implementation commit. No content is migrated or backend chan
 
 ## Outcomes & Retrospective
 
-The first slice is implemented in a writable local clone. Shared detail pages now open on a dark Avocado-branded stage, and E200's secondary action remains legible. Agent Assurance has a visible scope CTA, a labelled conceptual six-step action map, and bilingual section anchors while retaining all module maturity labels. `npm run check`, `npm run build -- --webpack`, `npm run build:pages -- --webpack`, and `git diff --check` pass. Local browser review of Chinese/English Agent Assurance and the E200 detail page confirmed one H1, readable controls, no horizontal overflow at 320/375px, and a visible illustration disclosure. Publication remains pending.
+The first slice is implemented and published on the review branch in draft PR #1. Shared detail pages now open on a dark Avocado-branded stage, and E200's secondary action remains legible. Agent Assurance has a visible scope CTA, a labelled conceptual six-step action map, and bilingual section anchors while retaining all module maturity labels. `npm run check`, `npm run build -- --webpack`, `npm run build:pages -- --webpack`, and `git diff --check` pass. Local browser review of Chinese/English Agent Assurance and the E200 detail page confirmed one H1, readable controls, no horizontal overflow at 320/375px, and a visible illustration disclosure. Production `main` remains unchanged pending review and merge.
