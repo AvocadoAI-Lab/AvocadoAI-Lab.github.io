@@ -49,6 +49,24 @@ export function CommercialHeroVisual({ content }: { content: SiteContent["hero"]
               unoptimized
               width={256}
             />
+            <svg aria-hidden="true" className="hero-neural-circuit absolute inset-0 h-full w-full" focusable="false" viewBox="0 0 240 240">
+              <ellipse className="hero-avocado-core-glow" cx="117" cy="97" rx="23" ry="29" />
+              <g className="hero-neural-firing" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <path className="hero-neural-path hero-neural-path-one" d="M54 116 C67 117 73 105 79 88 C85 99 92 104 103 106 C108 104 112 98 119 96" pathLength="100" />
+                <path className="hero-neural-path hero-neural-path-two" d="M120 97 C130 84 138 84 149 92 C158 93 163 95 169 101 C178 105 184 115 189 122" pathLength="100" />
+                <path className="hero-neural-path hero-neural-path-three" d="M70 131 C85 128 93 137 105 139 C120 134 130 139 136 143 C148 139 154 130 163 124 C176 124 185 125 190 121" pathLength="100" />
+                <path className="hero-neural-path hero-neural-path-four" d="M106 139 C116 147 126 151 129 163 L134 173" pathLength="100" />
+              </g>
+              <g className="hero-neural-synapses">
+                <circle cx="79" cy="88" r="2.5" />
+                <circle cx="103" cy="106" r="2.5" />
+                <circle cx="149" cy="92" r="2.5" />
+                <circle cx="169" cy="101" r="2.5" />
+                <circle cx="136" cy="143" r="2.5" />
+                <circle cx="163" cy="124" r="2.5" />
+                <circle cx="129" cy="163" r="2.5" />
+              </g>
+            </svg>
           </div>
           <div className="relative text-center">
             <p className="text-xl font-black tracking-[-0.04em] text-warm-white sm:text-2xl">{content.visualCoreLabel}</p>

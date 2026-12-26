@@ -202,6 +202,33 @@ summary::-webkit-details-marker {
   opacity: 0;
 }
 
+.hero-neural-path {
+  stroke: #d9ff79;
+  stroke-width: 2.2;
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 110;
+  filter: drop-shadow(0 0 3px #d9ff79) drop-shadow(0 0 8px rgba(156, 203, 59, 0.9));
+  opacity: 0;
+}
+
+.hero-neural-synapses circle {
+  fill: #e6ff9c;
+  filter: drop-shadow(0 0 3px #d9ff79) drop-shadow(0 0 8px #9ccb3b);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-avocado-core-glow {
+  fill: none;
+  stroke: #e6ff9c;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #d9ff79) drop-shadow(0 0 13px rgba(156, 203, 59, 0.8));
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-signal-chip {
     animation: hero-chip-acknowledge 16s ease-in-out infinite;
@@ -231,6 +258,29 @@ summary::-webkit-details-marker {
 
   .hero-neural-glint {
     animation: hero-brain-glint 16s ease-in-out infinite;
+  }
+
+  .hero-neural-path {
+    animation: hero-neural-current 16s linear infinite;
+  }
+
+  .hero-neural-path-two { animation-delay: 550ms; }
+  .hero-neural-path-three { animation-delay: 1100ms; }
+  .hero-neural-path-four { animation-delay: 1650ms; }
+
+  .hero-neural-synapses circle {
+    animation: hero-neural-synapse 16s ease-in-out infinite;
+  }
+
+  .hero-neural-synapses circle:nth-child(2) { animation-delay: 350ms; }
+  .hero-neural-synapses circle:nth-child(3) { animation-delay: 700ms; }
+  .hero-neural-synapses circle:nth-child(4) { animation-delay: 1050ms; }
+  .hero-neural-synapses circle:nth-child(5) { animation-delay: 1400ms; }
+  .hero-neural-synapses circle:nth-child(6) { animation-delay: 1750ms; }
+  .hero-neural-synapses circle:nth-child(7) { animation-delay: 2100ms; }
+
+  .hero-avocado-core-glow {
+    animation: hero-avocado-ignite 16s ease-in-out infinite;
   }
 
   .hero-neural-mote {
@@ -352,6 +402,23 @@ summary::-webkit-details-marker {
   34%, 52% { opacity: 0.44; }
   59% { opacity: 0; mask-position: 0% 0; }
   60%, 100% { opacity: 0; mask-position: 100% 0; }
+}
+
+@keyframes hero-neural-current {
+  0%, 24% { opacity: 0; stroke-dashoffset: 110; }
+  32%, 49% { opacity: 0.95; }
+  55% { opacity: 0; stroke-dashoffset: -40; }
+  56%, 100% { opacity: 0; stroke-dashoffset: 110; }
+}
+
+@keyframes hero-neural-synapse {
+  0%, 27%, 53%, 100% { opacity: 0; transform: scale(0.75); }
+  36%, 43% { opacity: 1; transform: scale(1.7); }
+}
+
+@keyframes hero-avocado-ignite {
+  0%, 28%, 60%, 100% { opacity: 0; transform: scale(0.94); }
+  38%, 51% { opacity: 0.75; transform: scale(1.05); }
 }
 
 @keyframes hero-neural-node {
