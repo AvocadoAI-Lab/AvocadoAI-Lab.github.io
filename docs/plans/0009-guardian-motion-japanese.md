@@ -16,7 +16,7 @@ Work from the current GitHub `main` snapshot on a review branch. Preserve approv
 - [x] 2026-12-26: Added a finite Guardian wave/blink/bob and solution/case story routes with reduced-motion fallback.
 - [x] 2026-12-26: Added translated Japanese content, three-way route-preserving navigation, metadata, and parity checks.
 - [x] 2026-12-26: Validated content, routes, types, lint, standalone and static builds, static `lang` tags, and Japanese desktop/375px case layouts.
-- [ ] Publish a reviewable PR; do not merge into production without explicit instruction.
+- [x] 2026-12-26: Published draft PR #2 for copy and visual review; production remains unchanged.
 
 ## Surprises & Discoveries
 
@@ -47,4 +47,4 @@ Revert the focused PR. No backend or customer data changes occur.
 
 ## Outcomes & Retrospective
 
-Motion and Japanese route/content work are implemented. Content, route, type, and lint checks pass; both `next build --webpack` and GitHub Pages static export pass with 52 generated pages. The export language post-step sets 15 pages each to `zh-Hant`, `en`, and `ja`. Japanese homepage and case layouts were checked at desktop and 375px without horizontal overflow. A native Japanese marketing and technical-language review is recommended before merging the draft PR. Publication to a review branch remains pending.
+Motion and Japanese route/content work are implemented and published in draft PR #2. Content, route, type, and lint checks pass; both `next build --webpack` and GitHub Pages static export pass with 52 generated pages. The export language post-step sets 15 pages each to `zh-Hant`, `en`, and `ja`. Japanese homepage and case layouts were checked at desktop and 375px without horizontal overflow. A native Japanese marketing and technical-language review is recommended before merging the draft PR. Production remains unchanged.
