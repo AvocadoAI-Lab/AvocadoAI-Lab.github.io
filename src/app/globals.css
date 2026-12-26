@@ -147,7 +147,162 @@ summary::-webkit-details-marker {
   transform: translateY(-120%);
 }
 
+.hero-neural-halo {
+  background: radial-gradient(circle, rgba(156, 203, 59, 0.14), rgba(156, 203, 59, 0.035) 50%, transparent 72%);
+}
+
+.hero-neural-orbit {
+  border: 1px solid rgba(156, 203, 59, 0.17);
+}
+
+.hero-neural-orbit-outer {
+  border-top-color: rgba(156, 203, 59, 0.4);
+  border-bottom-color: rgba(156, 203, 59, 0.06);
+}
+
+.hero-neural-orbit-outer::after {
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: var(--color-avocado);
+  box-shadow: 0 0 11px rgba(156, 203, 59, 0.7);
+  content: "";
+}
+
+.hero-neural-orbit-inner {
+  border-right-color: rgba(156, 203, 59, 0.32);
+  border-left-color: rgba(156, 203, 59, 0.06);
+}
+
+.hero-neural-mote {
+  z-index: 2;
+  height: 4px;
+  width: 4px;
+  background: #ddf78a;
+  box-shadow: 0 0 8px 2px rgba(156, 203, 59, 0.55);
+  opacity: 0.42;
+}
+
+.hero-neural-mote-one { left: 25%; top: 38%; }
+.hero-neural-mote-two { left: 73%; top: 29%; }
+.hero-neural-mote-three { left: 30%; top: 67%; }
+.hero-neural-mote-four { left: 78%; top: 62%; }
+
+.hero-neural-glint {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: brightness(1.5) saturate(1.65);
+  mask-image: linear-gradient(105deg, transparent 35%, #000 50%, transparent 65%);
+  mask-position: 100% 0;
+  mask-size: 250% 100%;
+  opacity: 0;
+}
+
+.hero-neural-path {
+  stroke: #d9ff79;
+  stroke-width: 2.2;
+  stroke-dasharray: 18 82;
+  stroke-dashoffset: 110;
+  filter: drop-shadow(0 0 3px #d9ff79) drop-shadow(0 0 8px rgba(156, 203, 59, 0.9));
+  opacity: 0;
+}
+
+.hero-neural-synapses circle {
+  fill: #e6ff9c;
+  filter: drop-shadow(0 0 3px #d9ff79) drop-shadow(0 0 8px #9ccb3b);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-avocado-core-glow {
+  fill: none;
+  stroke: #e6ff9c;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #d9ff79) drop-shadow(0 0 13px rgba(156, 203, 59, 0.8));
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .hero-signal-chip {
+    animation: hero-chip-acknowledge 16s ease-in-out infinite;
+  }
+
+  .hero-signal-chip:nth-child(2) { animation-delay: 400ms; }
+  .hero-signal-chip:nth-child(3) { animation-delay: 800ms; }
+  .hero-signal-chip:nth-child(4) { animation-delay: 1200ms; }
+  .hero-signal-chip:nth-child(5) { animation-delay: 1600ms; }
+  .hero-signal-chip:nth-child(6) { animation-delay: 2000ms; }
+
+  .hero-neural-halo {
+    animation: hero-halo-breathe 16s ease-in-out infinite;
+  }
+
+  .hero-neural-orbit-outer {
+    animation: hero-orbit-clockwise 24s linear infinite;
+  }
+
+  .hero-neural-orbit-inner {
+    animation: hero-orbit-counterclockwise 32s linear infinite;
+  }
+
+  .hero-neural-brain {
+    animation: hero-brain-breathe 16s ease-in-out infinite;
+  }
+
+  .hero-neural-glint {
+    animation: hero-brain-glint 16s ease-in-out infinite;
+  }
+
+  .hero-neural-path {
+    animation: hero-neural-current 16s linear infinite;
+  }
+
+  .hero-neural-path-two { animation-delay: 550ms; }
+  .hero-neural-path-three { animation-delay: 1100ms; }
+  .hero-neural-path-four { animation-delay: 1650ms; }
+
+  .hero-neural-synapses circle {
+    animation: hero-neural-synapse 16s ease-in-out infinite;
+  }
+
+  .hero-neural-synapses circle:nth-child(2) { animation-delay: 350ms; }
+  .hero-neural-synapses circle:nth-child(3) { animation-delay: 700ms; }
+  .hero-neural-synapses circle:nth-child(4) { animation-delay: 1050ms; }
+  .hero-neural-synapses circle:nth-child(5) { animation-delay: 1400ms; }
+  .hero-neural-synapses circle:nth-child(6) { animation-delay: 1750ms; }
+  .hero-neural-synapses circle:nth-child(7) { animation-delay: 2100ms; }
+
+  .hero-avocado-core-glow {
+    animation: hero-avocado-ignite 16s ease-in-out infinite;
+  }
+
+  .hero-neural-mote {
+    animation: hero-neural-node 16s ease-in-out infinite;
+  }
+
+  .hero-neural-mote-two { animation-delay: 800ms; }
+  .hero-neural-mote-three { animation-delay: 1600ms; }
+  .hero-neural-mote-four { animation-delay: 2400ms; }
+
+  .hero-outcome-route {
+    animation: hero-route-response 16s ease-in-out infinite;
+  }
+
+  .hero-outcome-card {
+    animation: hero-outcome-acknowledge 16s ease-in-out infinite;
+  }
+
+  .hero-outcome-card:nth-child(1) { animation-delay: 10s; }
+  .hero-outcome-card:nth-child(2) { animation-delay: 11.3s; }
+  .hero-outcome-card:nth-child(3) { animation-delay: 12.6s; }
+
   .guardian-greeting {
     animation: guardian-bob 2.2s ease-in-out .25s 2 both;
     transform-origin: 50% 75%;
@@ -183,7 +338,7 @@ summary::-webkit-details-marker {
   }
 
   .hero-signal-route::after {
-    animation: signal-sweep 1450ms ease-out 350ms 1 both;
+    animation: hero-signal-descent 16s ease-in-out infinite;
   }
 
   .interactive-card {
@@ -221,10 +376,72 @@ summary::-webkit-details-marker {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes signal-sweep {
-  0% { opacity: 0; transform: translateY(-120%); }
-  15%, 70% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(120%); }
+@keyframes hero-chip-acknowledge {
+  0%, 3%, 12%, 100% { border-color: rgba(255, 255, 255, 0.25); background-color: rgba(255, 255, 255, 0.08); box-shadow: none; }
+  6%, 9% { border-color: rgba(197, 237, 104, 0.72); background-color: rgba(156, 203, 59, 0.16); box-shadow: 0 0 16px rgba(156, 203, 59, 0.16); }
+}
+
+@keyframes hero-signal-descent {
+  0%, 16%, 30%, 100% { opacity: 0; transform: translateY(-120%); }
+  20%, 25% { opacity: 0.85; }
+  29% { opacity: 0; transform: translateY(120%); }
+}
+
+@keyframes hero-halo-breathe {
+  0%, 20%, 70%, 100% { opacity: 0.55; transform: scale(0.96); }
+  38%, 55% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes hero-brain-breathe {
+  0%, 22%, 72%, 100% { transform: translateY(0) scale(1); }
+  41%, 56% { transform: translateY(-2px) scale(1.018); }
+}
+
+@keyframes hero-brain-glint {
+  0%, 25% { opacity: 0; mask-position: 100% 0; }
+  34%, 52% { opacity: 0.44; }
+  59% { opacity: 0; mask-position: 0% 0; }
+  60%, 100% { opacity: 0; mask-position: 100% 0; }
+}
+
+@keyframes hero-neural-current {
+  0%, 24% { opacity: 0; stroke-dashoffset: 110; }
+  32%, 49% { opacity: 0.95; }
+  55% { opacity: 0; stroke-dashoffset: -40; }
+  56%, 100% { opacity: 0; stroke-dashoffset: 110; }
+}
+
+@keyframes hero-neural-synapse {
+  0%, 27%, 53%, 100% { opacity: 0; transform: scale(0.75); }
+  36%, 43% { opacity: 1; transform: scale(1.7); }
+}
+
+@keyframes hero-avocado-ignite {
+  0%, 28%, 60%, 100% { opacity: 0; transform: scale(0.94); }
+  38%, 51% { opacity: 0.75; transform: scale(1.05); }
+}
+
+@keyframes hero-neural-node {
+  0%, 24%, 60%, 100% { opacity: 0.35; transform: scale(1); }
+  38%, 45% { opacity: 0.9; transform: scale(1.6); }
+}
+
+@keyframes hero-orbit-clockwise {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hero-orbit-counterclockwise {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes hero-route-response {
+  0%, 58%, 72%, 100% { opacity: 0.42; filter: none; }
+  63%, 68% { opacity: 1; filter: drop-shadow(0 0 5px rgba(156, 203, 59, 0.6)); }
+}
+
+@keyframes hero-outcome-acknowledge {
+  0%, 4%, 11%, 100% { border-color: rgba(255, 255, 255, 0.2); background-color: rgba(255, 255, 255, 0.08); box-shadow: none; }
+  7% { border-color: rgba(197, 237, 104, 0.65); background-color: rgba(156, 203, 59, 0.13); box-shadow: 0 0 20px rgba(156, 203, 59, 0.13); }
 }
 
 @keyframes gallery-enter {
