@@ -53,7 +53,9 @@ Approved photography should use consistent lighting, crop, tone, and formality. 
 
 ## Motion
 
-Motion may clarify signal-to-evidence progression but must not be required to understand the page. A one-time hero signal sweep, short hover/focus feedback, and a manually selected gallery-image fade are appropriate. Respect `prefers-reduced-motion`; avoid autoplay, continuous particles, and distracting loops.
+Motion may clarify signal-to-evidence progression but must not be required to understand the page. A finite Guardian greeting (wave, blink, small bob), short hover/focus feedback on solution and case steps, a one-time hero signal sweep, and a manually selected gallery-image fade are appropriate. Respect `prefers-reduced-motion`; avoid continuous particles, endless loops, and simulated live telemetry. The Guardian remains a decorative brand asset with empty alt text beside complete visible copy.
+
+The public locale set is Traditional Chinese, English, and Japanese. Japanese routes mirror the same published content and stable case/technology statuses; PDF download labels must state the actual document language. Locale switching preserves the current route and uses visible names for all three languages.
 
 ## Accessibility
 

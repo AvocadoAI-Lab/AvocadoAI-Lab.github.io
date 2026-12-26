@@ -11,7 +11,3 @@ export function localizedHref(locale: Locale, href: string): string {
 
   return `/${locale}${href === "/" ? "" : href}`;
 }
-
-export function alternateLocale(locale: Locale): Locale {
-  return locale === "zh-Hant" ? "en" : "zh-Hant";
-}

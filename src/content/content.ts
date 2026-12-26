@@ -1,8 +1,9 @@
 import rawContent from "./site-content.json";
+import jaContent from "./site-content.ja.json";
 import type { Locale, SiteContent, Solution } from "@/types/content";
 import { locales } from "@/types/content";
 
-const content = rawContent as Record<Locale, SiteContent>;
+const content = { ...rawContent, ja: jaContent } as Record<Locale, SiteContent>;
 
 export function isLocale(value: string): value is Locale {
   return locales.includes(value as Locale);

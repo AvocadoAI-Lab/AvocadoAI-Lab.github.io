@@ -3,8 +3,9 @@ import path from "node:path";
 
 const contentPath = path.resolve("src/content/site-content.json");
 const content = JSON.parse(fs.readFileSync(contentPath, "utf8"));
+content.ja = JSON.parse(fs.readFileSync(path.resolve("src/content/site-content.ja.json"), "utf8"));
 const errors = [];
-const requiredLocales = ["zh-Hant", "en"];
+const requiredLocales = ["zh-Hant", "en", "ja"];
 const requiredSlugs = ["managed-security", "fab-intelligence", "healthcare-resilience"];
 const requiredAgentModuleIds = ["assess", "validate", "gate", "lens"];
 const requiredAgentNavIds = ["agent-challenges", "agent-products", "agent-workflow", "agent-boundaries"];
@@ -329,4 +330,17 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("Content verification passed for zh-Hant and en.");
+function stableStructure(value) {
+  if (Array.isArray(value)) return value.map(stableStructure);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, ["id", "slug", "href", "src", "icon", "maturity", "evidenceStatus", "claimIds", "number", "email", "whatsapp", "linkedin"].includes(key) ? child : stableStructure(child)]));
+  return typeof value;
+}
+if (JSON.stringify(stableStructure(content.ja)) !== JSON.stringify(stableStructure(content.en))) {
+  errors.push("Japanese content structure or stable links/identifiers differ from English");
+}
+if (errors.length > 0) {
+  console.error("Content verification failed:");
+  errors.forEach((error) => console.error(`- ${error}`));
+  process.exit(1);
+}
+console.log("Content verification passed for zh-Hant, en, and ja.");

@@ -21,6 +21,8 @@ export function EventGallery({ eyebrow, title, summary, events, locale }: EventG
   const activeImage = activeEvent.images[activeImageIndex];
   const labels = locale === "zh-Hant"
     ? { events: "活動切換", previous: "上一張照片", next: "下一張照片", image: "照片" }
+    : locale === "ja"
+    ? { events: "イベントを選択", previous: "前の写真", next: "次の写真", image: "写真" }
     : { events: "Choose an event", previous: "Previous photo", next: "Next photo", image: "Photo" };
 
   function selectEvent(index: number) {

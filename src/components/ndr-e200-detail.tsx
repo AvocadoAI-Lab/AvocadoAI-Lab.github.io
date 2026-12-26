@@ -134,7 +134,7 @@ export function NdrE200Detail({ content, locale }: Props) {
             </div>
             <div className="flex flex-wrap gap-3">
               <CtaLink cta={page.cta} locale={locale} />
-              <Link className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/45 px-5 py-2.5 text-sm font-bold text-warm-white" href={localizedHref(locale, "/solutions/fab-intelligence")}>{locale === "zh-Hant" ? "查看半導體解決方案" : "Explore semiconductor solution"}<ArrowIcon /></Link>
+              <Link className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/45 px-5 py-2.5 text-sm font-bold text-warm-white" href={localizedHref(locale, "/solutions/fab-intelligence")}>{locale === "zh-Hant" ? "查看半導體解決方案" : locale === "ja" ? "半導体向けソリューションを見る" : "Explore semiconductor solution"}<ArrowIcon /></Link>
             </div>
           </div>
         </Container>

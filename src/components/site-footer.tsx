@@ -13,7 +13,7 @@ export function SiteFooter({ locale, content }: { locale: Locale; content: SiteC
             <Logo inverse locale={locale} />
             <p className="mt-5 max-w-md text-sm leading-7 text-white/80">{content.footer.tagline}</p>
           </div>
-          <nav aria-label={locale === "zh-Hant" ? "頁尾導覽" : "Footer navigation"} className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:justify-self-end">
+          <nav aria-label={locale === "zh-Hant" ? "頁尾導覽" : locale === "ja" ? "フッターナビゲーション" : "Footer navigation"} className="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:justify-self-end">
             {content.footer.links.map((item) => <Link className="text-white/85 hover:text-avocado" href={localizedHref(locale, item.href)} key={item.label}>{item.label}</Link>)}
           </nav>
         </div>
