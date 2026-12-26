@@ -118,7 +118,10 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
                 </div>
                 <h3 className="mt-6 text-2xl font-semibold tracking-[-0.035em]">{solution.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-evidence sm:text-base">{solution.homeSummary}</p>
-                <Link className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest" href={localizedHref(locale, `/solutions/${solution.slug}`)}>{locale === "zh-Hant" ? "查看解決方案" : "Explore solution"}<ArrowIcon /></Link>
+                <ol className="story-route mt-6 space-y-2 border-t border-forest/15 pt-5">
+                  {solution.process.slice(0, 3).map((step, stepIndex) => <li className="story-route-step flex items-start gap-3 text-xs font-semibold leading-5 text-forest" key={step}><span className="story-route-dot grid h-6 w-6 shrink-0 place-items-center rounded-full border border-forest/35 bg-white font-mono text-[0.65rem]">0{stepIndex + 1}</span><span>{step}</span></li>)}
+                </ol>
+                <Link className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest" href={localizedHref(locale, `/solutions/${solution.slug}`)}>{locale === "zh-Hant" ? "查看解決方案" : locale === "ja" ? "ソリューションを見る" : "Explore solution"}<ArrowIcon /></Link>
               </article>
             ))}
           </div>
@@ -175,7 +178,10 @@ export function HomePage({ locale, content }: { locale: Locale; content: SiteCon
                 <div className="mt-5"><Tag>{item.status}</Tag></div>
                 <h3 className="mt-5 text-2xl font-semibold tracking-[-0.035em]">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-evidence">{item.summary}</p>
-                <Link className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest" href={localizedHref(locale, `/case-studies#${item.id}`)}>{locale === "zh-Hant" ? "查看案例" : "View case"}<ArrowIcon /></Link>
+                <ol className="story-route mt-6 grid gap-2 border-t border-forest/15 pt-5 sm:grid-cols-3 lg:grid-cols-1">
+                  {item.highlights.map((highlight, stepIndex) => <li className="story-route-step flex items-center gap-2 text-xs font-semibold leading-5 text-forest" key={highlight}><span className="story-route-dot grid h-6 w-6 shrink-0 place-items-center rounded-full border border-forest/35 bg-white font-mono text-[0.65rem]">0{stepIndex + 1}</span>{highlight}</li>)}
+                </ol>
+                <Link className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest" href={localizedHref(locale, `/case-studies#${item.id}`)}>{locale === "zh-Hant" ? "查看案例" : locale === "ja" ? "事例を見る" : "View case"}<ArrowIcon /></Link>
               </article>
             ))}
           </div>

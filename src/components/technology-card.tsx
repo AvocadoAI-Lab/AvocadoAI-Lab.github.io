@@ -3,7 +3,7 @@ import { ArrowIcon } from "@/components/icons";
 import { Tag } from "@/components/ui";
 
 export function TechnologyCard({ item, locale }: { item: TechnologyItem; locale: Locale }) {
-  const newWindowLabel = locale === "zh-Hant" ? "於新視窗開啟" : "opens in a new window";
+  const newWindowLabel = locale === "zh-Hant" ? "於新視窗開啟" : locale === "ja" ? "新しいウィンドウで開きます" : "opens in a new window";
 
   return (
     <article className="group flex h-full flex-col rounded-[2rem] border border-forest/20 bg-white p-7 transition hover:-translate-y-1 hover:border-forest/40 hover:shadow-xl hover:shadow-black/10 sm:p-8">

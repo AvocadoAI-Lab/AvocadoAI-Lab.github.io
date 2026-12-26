@@ -60,7 +60,7 @@ export function PageHero({ eyebrow, title, summary, actions }: { eyebrow: string
           <div aria-hidden="true" className="page-guardian-enter relative hidden h-48 w-48 place-items-center overflow-hidden rounded-[2rem] border border-avocado/30 bg-white/[0.06] shadow-[0_24px_60px_rgba(0,0,0,0.22)] md:grid">
             <div className="absolute h-36 w-36 rounded-full border border-avocado/25" />
             <div className="absolute h-28 w-28 rounded-full border border-avocado/20" />
-            <Image alt="" className="relative h-32 w-32 object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.32)]" height={144} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={144} />
+            <Image alt="" className="guardian-greeting relative h-32 w-32 object-contain drop-shadow-[0_12px_16px_rgba(0,0,0,0.32)]" height={144} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={144} />
           </div>
         </div>
       </Container>

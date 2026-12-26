@@ -49,6 +49,10 @@ export function SolutionDetail({ locale, solution }: { locale: Locale; solution:
     process: "建議導入路徑",
     closeEyebrow: "START WITH A SCOPED WORKSHOP",
     closeDescription: "先確認場域、資料、責任邊界與可驗收成果，再決定導入範圍與服務層級。",
+  } : locale === "ja" ? {
+    audience: "対象となる組織", challenges: "解決すべき課題", capabilities: "ソリューションの機能",
+    outcomes: "目指す運用成果", process: "推奨導入プロセス", closeEyebrow: "範囲を定めたワークショップから",
+    closeDescription: "環境、データ、責任範囲、検収可能な成果を確認してから、導入範囲とサービスレベルを決めます。",
   } : {
     audience: "Who it is for",
     challenges: "Operating challenges",
@@ -103,10 +107,10 @@ export function SolutionDetail({ locale, solution }: { locale: Locale; solution:
             <ListCard items={solution.outcomes} title={labels.outcomes} />
             <article className="rounded-[2rem] border border-forest/20 bg-[#e9f0e3] p-7 sm:p-8">
               <h2 className="text-2xl font-semibold tracking-[-0.03em]">{labels.process}</h2>
-              <ol className="mt-7 space-y-4">
+              <ol className="story-route mt-7 space-y-4">
                 {solution.process.map((step, index) => (
-                  <li className="grid grid-cols-[2.5rem_1fr] gap-3" key={step}>
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-graphite font-mono text-xs font-bold text-avocado">{index + 1}</span>
+                  <li className="story-route-step grid grid-cols-[2.5rem_1fr] gap-3" key={step}>
+                    <span className="story-route-dot grid h-9 w-9 place-items-center rounded-full border border-forest/20 bg-graphite font-mono text-xs font-bold text-avocado">{index + 1}</span>
                     <span className="pt-1.5 text-sm font-semibold leading-6 text-graphite sm:text-base">{step}</span>
                   </li>
                 ))}
@@ -128,6 +132,12 @@ export function PlatformDetail({ locale, content }: { locale: Locale; content: S
     ["Governed AI", "在 detector 事實、action outcome 與權限邊界內進行摘要、脈絡整理與調查假設"],
     ["Validation", "以隔離情境、Replay、人工核准、固定範圍與安全護欄執行控制驗證"],
     ["Improvement & Assurance", "保留修正、重測、artifact、Audit 與改善狀態"],
+  ] : locale === "ja" ? [
+    ["Edge, Agent & Data", "EDR、WAF、OT Edge、CTI、Agent、Tool、MCP と運用データを、稼働状態と最小化に配慮して取り込みます"],
+    ["Evidence Fabric", "出所、資産、モデル、プロンプト、ポリシー、権限、欠落情報、証拠 ID を各 Episode の改訂に紐づけます"],
+    ["Governed AI", "検知事実、アクションの結果、権限の範囲に基づいて要約・文脈整理・調査仮説を支援します"],
+    ["Validation", "隔離されたシナリオ、リプレイ、人による承認、定めた範囲と安全策のもとで対策を検証します"],
+    ["Improvement & Assurance", "是正、再テスト、成果物、監査履歴と改善状況を記録します"],
   ] : [
     ["Edge, Agent & Data", "Ingest EDR, WAF, OT edge, CTI, Agent, Tool, MCP, and operating data with health state and minimization"],
     ["Evidence Fabric", "Bind provenance, assets, models, prompts, policies, authority, gaps, and evidence IDs to each episode revision"],
@@ -286,7 +296,7 @@ export function CaseStudiesDetail({ locale, content }: { locale: Locale; content
   return (
     <>
       <PageHero eyebrow={page.eyebrow} summary={page.summary} title={page.title} />
-      <nav aria-label={locale === "zh-Hant" ? "案例快速導覽" : "Case study shortcuts"} className="border-b border-forest/20 bg-white py-5">
+      <nav aria-label={locale === "zh-Hant" ? "案例快速導覽" : locale === "ja" ? "事例へのショートカット" : "Case study shortcuts"} className="border-b border-forest/20 bg-white py-5">
         <Container className="flex flex-wrap gap-2">
           {content.caseStudies.items.map((item, index) => (
             <a className="rounded-full border border-forest/25 bg-warm-white px-4 py-2 text-sm font-semibold text-forest transition hover:border-forest/45 hover:bg-forest/5" href={`#${item.id}`} key={item.id}>
@@ -308,7 +318,9 @@ export function CaseStudiesDetail({ locale, content }: { locale: Locale; content
                   <p className="mt-6 font-mono text-[0.7rem] font-bold uppercase tracking-[0.14em] text-forest">{item.sector}</p>
                   <h2 className="mt-4 text-balance text-3xl font-semibold tracking-[-0.04em]">{item.title}</h2>
                   <p className="mt-5 text-sm leading-7 text-evidence sm:text-base">{item.summary}</p>
-                  <div className="mt-7 flex flex-wrap gap-2">{item.highlights.map((highlight) => <Tag key={highlight}>{highlight}</Tag>)}</div>
+                  <ol className="story-route mt-7 space-y-2 border-t border-forest/15 pt-5">
+                    {item.highlights.map((highlight, stepIndex) => <li className="story-route-step flex items-center gap-3 text-sm font-semibold text-forest" key={highlight}><span className="story-route-dot grid h-7 w-7 shrink-0 place-items-center rounded-full border border-forest/35 bg-white font-mono text-xs">0{stepIndex + 1}</span>{highlight}</li>)}
+                  </ol>
                 </div>
                 <div>
                   <div className="border-b border-forest/20 pb-7">
@@ -403,6 +415,7 @@ export function FoundersDetail({ locale, content }: { locale: Locale; content: S
   const page = content.foundersPage;
   const labels = locale === "zh-Hant"
     ? { email: "電子郵件", whatsapp: "WhatsApp" }
+    : locale === "ja" ? { email: "メール", whatsapp: "WhatsApp" }
     : { email: "Email", whatsapp: "WhatsApp" };
 
   return (
@@ -433,14 +446,14 @@ export function FoundersDetail({ locale, content }: { locale: Locale; content: S
                   </a>
                   {founder.linkedin ? (
                     <a
-                      aria-label={locale === "zh-Hant" ? `在新視窗查看 ${founder.name} 的 LinkedIn 個人檔案` : `View ${founder.name}'s LinkedIn profile in a new window`}
+                      aria-label={locale === "zh-Hant" ? `在新視窗查看 ${founder.name} 的 LinkedIn 個人檔案` : locale === "ja" ? `${founder.name} の LinkedIn プロフィールを新しいウィンドウで開く` : `View ${founder.name}'s LinkedIn profile in a new window`}
                       className="block rounded-2xl border border-forest/20 bg-warm-white px-5 py-4 text-sm font-semibold text-forest transition hover:border-forest/40 hover:bg-forest/5"
                       href={founder.linkedin}
                       rel="noopener noreferrer"
                       target="_blank"
                     >
                       <span className="block font-mono text-[0.65rem] uppercase tracking-[0.12em] text-evidence">LinkedIn</span>
-                      <span className="mt-1 block">{locale === "zh-Hant" ? "查看個人檔案" : "View profile"}</span>
+                      <span className="mt-1 block">{locale === "zh-Hant" ? "查看個人檔案" : locale === "ja" ? "プロフィールを見る" : "View profile"}</span>
                     </a>
                   ) : null}
                 </address>
@@ -482,7 +495,7 @@ export function TrustDetail({ locale, content }: { locale: Locale; content: Site
             {page.sections.map((section) => <ListCard items={section.items} key={section.title} title={section.title} />)}
           </div>
           <div className="mt-10 rounded-[2rem] border border-signal-amber/25 bg-signal-amber/8 p-7 text-sm leading-7 text-evidence">
-            {locale === "zh-Hant" ? "公開 Trust Center 不等於完整稽核證據庫。敏感報告、架構細節與合規文件應在 NDA、身分控管與存取紀錄下分享。" : "A public Trust Center is not a complete audit evidence repository. Sensitive reports, architecture detail, and assurance documents should be shared under NDA, access control, and logging."}
+            {locale === "zh-Hant" ? "公開 Trust Center 不等於完整稽核證據庫。敏感報告、架構細節與合規文件應在 NDA、身分控管與存取紀錄下分享。" : locale === "ja" ? "公開 Trust Center は完全な監査証拠庫ではありません。機密性の高い報告書、構成の詳細、保証文書は、NDA、アクセス制御、記録管理のもとで共有します。" : "A public Trust Center is not a complete audit evidence repository. Sensitive reports, architecture detail, and assurance documents should be shared under NDA, access control, and logging."}
           </div>
         </Container>
       </section>
@@ -536,7 +549,7 @@ export function ResourcesDetail({ locale, content }: { locale: Locale; content: 
                 </div>
                 <h2 className="mt-6 text-2xl font-semibold tracking-[-0.03em]">{item.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-evidence">{item.summary}</p>
-                {item.href && item.linkLabel ? <a aria-label={`${item.linkLabel}: ${item.title} (${locale === "zh-Hant" ? "於新視窗開啟" : "opens in a new window"})`} className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest group-hover:text-graphite" href={item.href} rel="noreferrer" target="_blank">{item.linkLabel}<ArrowIcon /></a> : null}
+                {item.href && item.linkLabel ? <a aria-label={`${item.linkLabel}: ${item.title} (${locale === "zh-Hant" ? "於新視窗開啟" : locale === "ja" ? "新しいウィンドウで開きます" : "opens in a new window"})`} className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-forest group-hover:text-graphite" href={item.href} rel="noreferrer" target="_blank">{item.linkLabel}<ArrowIcon /></a> : null}
               </article>
             ))}
           </div>
@@ -553,7 +566,7 @@ export function ContactDetail({ locale, content }: { locale: Locale; content: Si
   const emailIsConfigured = contactEmail.includes("@") && !contactEmail.startsWith("REPLACE_");
   const configuredBookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL;
   const booking = bookingUrl(locale);
-  const pendingLabel = locale === "zh-Hant" ? "待設定核准聯絡管道" : "Approved contact channel pending";
+  const pendingLabel = locale === "zh-Hant" ? "待設定核准聯絡管道" : locale === "ja" ? "承認済みの連絡先は準備中です" : "Approved contact channel pending";
 
   return (
     <>
@@ -571,7 +584,7 @@ export function ContactDetail({ locale, content }: { locale: Locale; content: Si
           </div>
           <div className="mt-10 grid gap-5 rounded-[2rem] border border-forest/20 bg-[#e9f0e3] p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <h2 className="text-2xl font-semibold tracking-[-0.03em]">{locale === "zh-Hant" ? "聯絡與預約" : "Contact and booking"}</h2>
+              <h2 className="text-2xl font-semibold tracking-[-0.03em]">{locale === "zh-Hant" ? "聯絡與預約" : locale === "ja" ? "お問い合わせ・ご予約" : "Contact and booking"}</h2>
               <p className="mt-3 max-w-2xl text-sm leading-7 text-evidence">{page.privacyNote}</p>
               <address className="mt-6 border-l-2 border-avocado pl-4 not-italic">
                 <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-forest">{page.officeLabel}</p>

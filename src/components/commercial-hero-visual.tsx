@@ -39,7 +39,7 @@ export function CommercialHeroVisual({ content }: { content: SiteContent["hero"]
             <p className="mt-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/80">{content.visualCoreCaption}</p>
           </div>
           <div className="relative mt-5 flex items-center gap-3 rounded-xl border border-white/20 bg-graphite/75 px-4 py-3 sm:ml-auto sm:max-w-[15rem]">
-            <Image alt="" className="h-10 w-10 shrink-0 object-contain" height={48} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={48} />
+            <Image alt="" className="guardian-greeting h-10 w-10 shrink-0 object-contain" height={48} src={`${basePath}/brand/sensel-guardian-wave.svg`} unoptimized width={48} />
             <div>
               <p className="text-xs font-bold text-warm-white">{content.guardianLabel}</p>
               <p className="mt-0.5 text-xs leading-4 text-white/80">{content.guardianSummary}</p>

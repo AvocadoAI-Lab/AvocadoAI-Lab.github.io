@@ -15,17 +15,36 @@
       <stop offset="1" stop-color="#6E4425"/>
     </radialGradient>
   </defs>
+  <style>
+    .guardian-wave { transform-origin: 380px 300px; }
+    .guardian-eyes { transform-origin: 256px 234px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .guardian-wave { animation: guardian-hello 1.4s ease-in-out .65s 2; }
+      .guardian-eyes { animation: guardian-blink 3.6s ease-in-out .9s 2; }
+    }
+    @keyframes guardian-hello {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-11deg); }
+      60% { transform: rotate(7deg); }
+    }
+    @keyframes guardian-blink {
+      0%, 43%, 49%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(.12); }
+    }
+  </style>
   <g fill="#FBFDF4" stroke="#FBFDF4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M130 322 94 374" stroke-width="70"/>
-    <path d="M384 300 434 234" stroke-width="70"/>
     <ellipse cx="204" cy="462" rx="32" ry="19" stroke-width="28"/>
     <ellipse cx="308" cy="462" rx="32" ry="19" stroke-width="28"/>
     <path d="M256 64C206 64 178 110 166 168c-10 46-58 82-62 150-6 86 64 140 152 140s158-54 152-140c-4-68-52-104-62-150C334 110 306 64 256 64Z" stroke-width="28"/>
   </g>
   <path d="M130 322 94 374" stroke="#1B2E14" stroke-width="50" stroke-linecap="round"/>
   <path d="M130 322 94 374" stroke="#4C7A2C" stroke-width="34" stroke-linecap="round"/>
-  <path d="M384 300 434 234" stroke="#1B2E14" stroke-width="50" stroke-linecap="round"/>
-  <path d="M384 300 434 234" stroke="#4C7A2C" stroke-width="34" stroke-linecap="round"/>
+  <g class="guardian-wave">
+    <path d="M384 300 434 234" stroke="#FBFDF4" stroke-width="70" stroke-linecap="round"/>
+    <path d="M384 300 434 234" stroke="#1B2E14" stroke-width="50" stroke-linecap="round"/>
+    <path d="M384 300 434 234" stroke="#4C7A2C" stroke-width="34" stroke-linecap="round"/>
+  </g>
   <ellipse cx="204" cy="462" rx="32" ry="19" fill="#3B6322" stroke="#1B2E14" stroke-width="8"/>
   <ellipse cx="308" cy="462" rx="32" ry="19" fill="#3B6322" stroke="#1B2E14" stroke-width="8"/>
   <path d="M256 64C206 64 178 110 166 168c-10 46-58 82-62 150-6 86 64 140 152 140s158-54 152-140c-4-68-52-104-62-150C334 110 306 64 256 64Z" fill="url(#guardian-skin)" stroke="#1B2E14" stroke-width="8" stroke-linejoin="round"/>
@@ -38,12 +57,14 @@
     <path d="m12 3-7 3v5c0 4.4 3 8.3 7 9.5 4-1.2 7-5.1 7-9.5V6l-7-3Z" stroke="#F1D3A1" stroke-width="1.7" stroke-linejoin="round"/>
     <path d="m12 8 .9 2.1L15 11l-2.1.9L12 14l-.9-2.1L9 11l2.1-.9L12 8Z" fill="#F1D3A1"/>
   </g>
-  <ellipse cx="218" cy="234" rx="17" ry="20" fill="#1B2E14"/>
-  <circle cx="224" cy="227" r="6.5" fill="#FFF"/>
-  <circle cx="213" cy="242" r="2.8" fill="#FFF" fill-opacity=".85"/>
-  <ellipse cx="294" cy="234" rx="17" ry="20" fill="#1B2E14"/>
-  <circle cx="300" cy="227" r="6.5" fill="#FFF"/>
-  <circle cx="289" cy="242" r="2.8" fill="#FFF" fill-opacity=".85"/>
+  <g class="guardian-eyes">
+    <ellipse cx="218" cy="234" rx="17" ry="20" fill="#1B2E14"/>
+    <circle cx="224" cy="227" r="6.5" fill="#FFF"/>
+    <circle cx="213" cy="242" r="2.8" fill="#FFF" fill-opacity=".85"/>
+    <ellipse cx="294" cy="234" rx="17" ry="20" fill="#1B2E14"/>
+    <circle cx="300" cy="227" r="6.5" fill="#FFF"/>
+    <circle cx="289" cy="242" r="2.8" fill="#FFF" fill-opacity=".85"/>
+  </g>
   <ellipse cx="180" cy="266" rx="15" ry="8.5" fill="#F2A29B" fill-opacity=".75"/>
   <ellipse cx="332" cy="266" rx="15" ry="8.5" fill="#F2A29B" fill-opacity=".75"/>
   <path d="M236 262c4 22 36 22 40 0Z" fill="#1B2E14" stroke="#1B2E14" stroke-width="5" stroke-linejoin="round"/>

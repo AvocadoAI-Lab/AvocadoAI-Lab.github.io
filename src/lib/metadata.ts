@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/types/content";
+import { locales } from "@/types/content";
 import { siteUrl } from "@/lib/site";
 
 export function pageMetadata({ locale, title, description, path = "" }: { locale: Locale; title: string; description: string; path?: string }): Metadata {
@@ -9,10 +10,7 @@ export function pageMetadata({ locale, title, description, path = "" }: { locale
     description,
     alternates: {
       canonical,
-      languages: {
-        "zh-Hant": `${siteUrl}/zh-Hant${path}`,
-        en: `${siteUrl}/en${path}`,
-      },
+      languages: Object.fromEntries(locales.map((language) => [language, `${siteUrl}/${language}${path}`])),
     },
     openGraph: {
       type: "website",
@@ -20,7 +18,7 @@ export function pageMetadata({ locale, title, description, path = "" }: { locale
       title,
       description,
       url: canonical,
-      locale: locale === "zh-Hant" ? "zh_TW" : "en_US",
+      locale: locale === "zh-Hant" ? "zh_TW" : locale === "ja" ? "ja_JP" : "en_US",
     },
     twitter: {
       card: "summary_large_image",

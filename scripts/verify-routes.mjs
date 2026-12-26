@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 
 const content = JSON.parse(fs.readFileSync(path.resolve("src/content/site-content.json"), "utf8"));
+content.ja = JSON.parse(fs.readFileSync(path.resolve("src/content/site-content.ja.json"), "utf8"));
 const errors = [];
 const allowedStatic = new Set(["/agent-assurance", "/platform", "/products/ndr-e200", "/services/fintech-ai-security-assurance", "/case-studies", "/technology", "/resources", "/trust", "/company/culture", "/company/founders", "/contact"]);
 const allowedSolutions = new Set(["/solutions/managed-security", "/solutions/fab-intelligence", "/solutions/healthcare-resilience"]);
