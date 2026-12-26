@@ -46,4 +46,5 @@
 - `plans/0007-commercial-homepage.md` — premium SenseL first screen, buyer value, and scoped commercial entry path.
 - `plans/0008-agentic-ui-upgrade.md` — SPLX-informed information hierarchy for shared detail heroes and Agent Assurance workflow storytelling.
 - `plans/0009-guardian-motion-japanese.md` — restrained Guardian and field-story motion plus a Japanese public-site locale.
+- `plans/0010-neural-hero-loop.md` — continuous brain-and-avocado signal-to-evidence homepage animation.
 - `codex/PROMPTS.md` — milestone-specific prompts for Codex.

@@ -16,24 +16,40 @@ export function CommercialHeroVisual({ content }: { content: SiteContent["hero"]
         </div>
         <ul className="mt-4 flex flex-wrap gap-2">
           {content.visualInputs.map((input) => (
-            <li className="rounded-full border border-white/25 bg-white/[0.08] px-3 py-1.5 font-mono text-[0.7rem] font-semibold text-warm-white" key={input}>{input}</li>
+            <li className="hero-signal-chip rounded-full border border-white/25 bg-white/[0.08] px-3 py-1.5 font-mono text-[0.7rem] font-semibold text-warm-white" key={input}>{input}</li>
           ))}
         </ul>
 
         <div aria-hidden="true" className="hero-signal-route mx-auto mt-4 h-5 w-1" />
 
         <div className="relative overflow-hidden rounded-[1.45rem] border border-avocado/35 bg-[#173b25] px-5 py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:px-7">
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-3 h-52 w-52 -translate-x-1/2 rounded-full border border-avocado/20 sm:h-60 sm:w-60" />
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-8 h-40 w-40 -translate-x-1/2 rounded-full border border-avocado/15 sm:h-48 sm:w-48" />
-          <Image
-            alt=""
-            className="relative mx-auto h-44 w-44 select-none object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)] sm:h-52 sm:w-52"
-            draggable={false}
-            height={256}
-            src={`${basePath}/brand/sensel-neural-brain-avocado-core-v2.png`}
-            unoptimized
-            width={256}
-          />
+          <div aria-hidden="true" className="hero-neural-stage pointer-events-none relative mx-auto grid h-52 w-52 place-items-center sm:h-60 sm:w-60">
+            <span className="hero-neural-halo absolute inset-[9%] rounded-full" />
+            <span className="hero-neural-orbit hero-neural-orbit-outer absolute inset-0 rounded-full" />
+            <span className="hero-neural-orbit hero-neural-orbit-inner absolute inset-[11%] rounded-full" />
+            <span className="hero-neural-mote hero-neural-mote-one absolute rounded-full" />
+            <span className="hero-neural-mote hero-neural-mote-two absolute rounded-full" />
+            <span className="hero-neural-mote hero-neural-mote-three absolute rounded-full" />
+            <span className="hero-neural-mote hero-neural-mote-four absolute rounded-full" />
+            <Image
+              alt=""
+              className="hero-neural-brain relative h-44 w-44 select-none object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.38)] sm:h-52 sm:w-52"
+              draggable={false}
+              height={256}
+              src={`${basePath}/brand/sensel-neural-brain-avocado-core-v2.png`}
+              unoptimized
+              width={256}
+            />
+            <Image
+              alt=""
+              className="hero-neural-glint absolute h-44 w-44 select-none object-contain sm:h-52 sm:w-52"
+              draggable={false}
+              height={256}
+              src={`${basePath}/brand/sensel-neural-brain-avocado-core-v2.png`}
+              unoptimized
+              width={256}
+            />
+          </div>
           <div className="relative text-center">
             <p className="text-xl font-black tracking-[-0.04em] text-warm-white sm:text-2xl">{content.visualCoreLabel}</p>
             <p className="mt-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-white/80">{content.visualCoreCaption}</p>
@@ -47,10 +63,10 @@ export function CommercialHeroVisual({ content }: { content: SiteContent["hero"]
           </div>
         </div>
 
-        <div aria-hidden="true" className="mx-auto h-5 w-px bg-gradient-to-b from-avocado/70 to-avocado/20" />
+        <div aria-hidden="true" className="hero-outcome-route mx-auto h-5 w-px bg-gradient-to-b from-avocado/70 to-avocado/20" />
         <ol className="grid grid-cols-3 gap-2">
           {content.visualOutputs.map((output, index) => (
-            <li className="min-w-0 rounded-xl border border-white/20 bg-white/[0.08] px-2 py-3 text-center" key={output}>
+            <li className="hero-outcome-card min-w-0 rounded-xl border border-white/20 bg-white/[0.08] px-2 py-3 text-center" key={output}>
               <span aria-hidden="true" className="block font-mono text-[0.65rem] font-bold text-avocado">0{index + 1}</span>
               <span className="mt-1 block text-xs font-bold text-warm-white sm:text-sm">{output}</span>
             </li>
