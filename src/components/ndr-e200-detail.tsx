@@ -49,7 +49,7 @@ export function NdrE200Detail({ content, locale }: Props) {
         actions={(
           <>
             <a className="inline-flex min-h-11 items-center gap-2 rounded-full border border-avocado bg-avocado px-5 py-2.5 text-sm font-bold text-graphite" download href={`${basePath}${page.downloads[0].href}`}>{page.heroDownloadLabel}<ArrowIcon /></a>
-            <CtaLink cta={page.cta} locale={locale} variant="secondary" />
+            <CtaLink cta={page.cta} locale={locale} variant="inverse" />
           </>
         )}
         eyebrow={page.eyebrow}

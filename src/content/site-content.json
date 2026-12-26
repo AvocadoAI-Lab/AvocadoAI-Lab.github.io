@@ -829,7 +829,16 @@
     "agentAssurancePage": {
       "eyebrow": "SENSEL AGENT ASSURANCE",
       "title": "保護真正會發生的動作，而不只檢查提示詞。",
-      "summary": "SenseL Agent Assurance 將 Agent、Tool、MCP、Identity、Permission 與 execution trace 納入既有 Validation Plane：先以可重播證據找出風險，再把修補轉成每次版本都能執行的 regression gate。",
+      "summary": "針對 Agent、Tool 與 MCP 的動作和權限，從授權測試建立可重播證據；再依產品階段，將發現用於版本重測與人工決策。",
+      "visualLabel": "ACTION-LEVEL VALIDATION PATH",
+      "visualCaption": "流程概念示意，非產品畫面或即時資料；執行範圍依授權專案而定。",
+      "sectionNavLabel": "Agent Assurance 頁面導覽",
+      "sectionNav": [
+        { "id": "agent-challenges", "label": "為何需要" },
+        { "id": "agent-products", "label": "產品階段" },
+        { "id": "agent-workflow", "label": "驗證流程" },
+        { "id": "agent-boundaries", "label": "適用與邊界" }
+      ],
       "problemTitle": "當 Agent 能改變系統狀態，文字分類已不足以證明安全。",
       "problemDescription": "真正的 ground truth 是危險工具是否被提出、放行與執行，以及修補後在相同版本邊界下能否重現驗證。",
       "problems": [
@@ -905,7 +914,7 @@
         "Lens 僅適用可取得 weights／activations 的 open-weight 模型，目前為研究選項"
       ],
       "cta": {
-        "label": "預約 Agent Security Scope Assessment",
+        "label": "討論 Agent 安全評估",
         "href": "/contact"
       }
     },
@@ -2320,7 +2329,16 @@
     "agentAssurancePage": {
       "eyebrow": "SENSEL AGENT ASSURANCE",
       "title": "Secure the action, not just the prompt.",
-      "summary": "SenseL Agent Assurance extends the existing Validation Plane to Agent, Tool, MCP, Identity, Permission, and execution traces: first prove risk with replayable evidence, then turn remediation into a regression gate that runs on every version.",
+      "summary": "Start with authorized tests of agent, tool, and MCP actions and permissions. Use replayable evidence to guide version retests and human decisions as the product matures.",
+      "visualLabel": "ACTION-LEVEL VALIDATION PATH",
+      "visualCaption": "Conceptual workflow, not a product screenshot or live data. Execution scope depends on authorization.",
+      "sectionNavLabel": "Agent Assurance page navigation",
+      "sectionNav": [
+        { "id": "agent-challenges", "label": "Why it matters" },
+        { "id": "agent-products", "label": "Product stages" },
+        { "id": "agent-workflow", "label": "Validation path" },
+        { "id": "agent-boundaries", "label": "Fit & boundaries" }
+      ],
       "problemTitle": "When agents can change system state, text classification cannot prove safety.",
       "problemDescription": "The meaningful ground truth is whether a dangerous tool action was proposed, allowed, and executed—and whether the remediation survives a retest inside the same version boundary.",
       "problems": [
@@ -2396,7 +2414,7 @@
         "Lens applies only to open-weight models with accessible weights and activations and remains a research option"
       ],
       "cta": {
-        "label": "Book an Agent Security Scope Assessment",
+        "label": "Scope an Agent Assessment",
         "href": "/contact"
       }
     },

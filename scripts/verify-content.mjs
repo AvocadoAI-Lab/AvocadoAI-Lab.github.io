@@ -7,6 +7,7 @@ const errors = [];
 const requiredLocales = ["zh-Hant", "en"];
 const requiredSlugs = ["managed-security", "fab-intelligence", "healthcare-resilience"];
 const requiredAgentModuleIds = ["assess", "validate", "gate", "lens"];
+const requiredAgentNavIds = ["agent-challenges", "agent-products", "agent-workflow", "agent-boundaries"];
 const requiredProductFamilyIds = ["agent-assurance", "security-operations", "validation-evidence"];
 const requiredCommercialJourneyIds = ["scope", "evidence", "next-step"];
 const requiredCaseIds = ["regional-hospital-edr", "semiconductor-ot-energy", "smb-supply-chain"];
@@ -178,6 +179,12 @@ for (const locale of requiredLocales) {
   }
 
   const agentModules = site.agentAssurance?.modules ?? [];
+  const agentPage = site.agentAssurancePage;
+  if (!agentPage?.visualLabel || !agentPage.visualCaption || !agentPage.sectionNavLabel ||
+      JSON.stringify(agentPage.sectionNav?.map(({ id }) => id)) !== JSON.stringify(requiredAgentNavIds) ||
+      agentPage.sectionNav?.some((item) => !item.label)) {
+    errors.push(`${locale}: incomplete Agent Assurance visual or section navigation`);
+  }
   const agentModuleIds = agentModules.map((agentModule) => agentModule.id);
   if (JSON.stringify(agentModuleIds) !== JSON.stringify(requiredAgentModuleIds)) {
     errors.push(`${locale}: Agent Assurance modules must be ordered assess, validate, gate, lens`);
@@ -281,6 +288,10 @@ const stableProductFamilyFields = (items) => items.map(({ id, href }) => ({ id, 
 const journeyIds = (locale) => content[locale]?.commercialJourney?.steps?.map(({ id }) => id) ?? [];
 if (JSON.stringify(journeyIds("zh-Hant")) !== JSON.stringify(journeyIds("en"))) {
   errors.push("Commercial journey step ids and order must match across locales");
+}
+const agentNavIds = (locale) => content[locale]?.agentAssurancePage?.sectionNav?.map(({ id }) => id) ?? [];
+if (JSON.stringify(agentNavIds("zh-Hant")) !== JSON.stringify(agentNavIds("en"))) {
+  errors.push("Agent Assurance section navigation must match across locales");
 }
 if (JSON.stringify(stableProductFamilyFields(content["zh-Hant"]?.productFamily?.items ?? [])) !== JSON.stringify(stableProductFamilyFields(content.en?.productFamily?.items ?? []))) {
   errors.push("Product-family ids, links, and order must match across locales");

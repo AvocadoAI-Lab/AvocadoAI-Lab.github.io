@@ -3,6 +3,7 @@ import type { Locale, SiteContent, Solution } from "@/types/content";
 import { localizedHref } from "@/lib/links";
 import { basePath, bookingUrl, contactEmail, contactName } from "@/lib/site";
 import { EventGallery } from "@/components/event-gallery";
+import { AgentActionVisual } from "@/components/agent-action-visual";
 import { ArrowIcon, Icon } from "@/components/icons";
 import { NdrE200Downloads } from "@/components/ndr-e200-detail";
 import { TechnologyCard } from "@/components/technology-card";
@@ -191,9 +192,36 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
 
   return (
     <>
-      <PageHero eyebrow={page.eyebrow} summary={page.summary} title={page.title} />
+      <section className="page-hero relative isolate overflow-hidden border-b border-forest/30 py-16 text-warm-white sm:py-24">
+        <div aria-hidden="true" className="commercial-hero-grid pointer-events-none absolute inset-0" />
+        <Container>
+          <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-14">
+            <div>
+              <Eyebrow inverse>{page.eyebrow}</Eyebrow>
+              <h1 className="mt-5 text-balance text-4xl font-semibold leading-[1.08] tracking-[-0.05em] sm:text-5xl lg:text-6xl">{page.title}</h1>
+              <div aria-hidden="true" className="mt-7 h-1 w-16 rounded-full bg-avocado" />
+              <p className="mt-6 max-w-xl text-base leading-8 text-white/85 sm:text-lg">{page.summary}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <CtaLink cta={page.cta} locale={locale} />
+                <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/45 px-5 py-2.5 text-sm font-bold text-warm-white transition hover:bg-white/10" href="#agent-workflow">{page.sectionNav[2].label}<ArrowIcon /></a>
+              </div>
+            </div>
+            <AgentActionVisual page={page} />
+          </div>
+        </Container>
+      </section>
 
-      <section className="soft-grid py-20 sm:py-28">
+      <nav aria-label={page.sectionNavLabel} className="sticky top-18 z-40 border-b border-forest/15 bg-warm-white/95 backdrop-blur-xl">
+        <Container className="flex gap-2 overflow-x-auto py-3">
+          {page.sectionNav.map((item, index) => (
+            <a className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-forest/20 px-4 text-sm font-semibold text-forest transition hover:border-forest/55 hover:bg-forest/5" href={`#${item.id}`} key={item.id}>
+              <span aria-hidden="true" className="font-mono text-[0.7rem] text-evidence">0{index + 1}</span>{item.label}
+            </a>
+          ))}
+        </Container>
+      </nav>
+
+      <section className="soft-grid scroll-mt-36 py-20 sm:py-28" id="agent-challenges">
         <Container>
           <SectionHeader description={page.problemDescription} eyebrow="WHY NOW" title={page.problemTitle} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -208,7 +236,7 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
         </Container>
       </section>
 
-      <section className="surface-grid bg-graphite py-20 text-warm-white sm:py-28">
+      <section className="surface-grid scroll-mt-36 bg-graphite py-20 text-warm-white sm:py-28" id="agent-products">
         <Container>
           <SectionHeader description={page.journeyDescription} eyebrow="ASSESS → VALIDATE → GATE" inverse title={page.journeyTitle} />
           <ol className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -228,7 +256,7 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
         </Container>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="scroll-mt-36 py-20 sm:py-28" id="agent-workflow">
         <Container>
           <SectionHeader description={page.architectureDescription} eyebrow="ACTION-LEVEL EVIDENCE" title={page.architectureTitle} />
           <ol className="mt-12 grid gap-4 md:grid-cols-3 xl:grid-cols-6">
@@ -240,7 +268,7 @@ export function AgentAssuranceDetail({ locale, content }: { locale: Locale; cont
               </li>
             ))}
           </ol>
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div className="mt-12 grid scroll-mt-36 gap-5 lg:grid-cols-2" id="agent-boundaries">
             <ListCard items={page.audiences} title={page.audienceTitle} />
             <ListCard items={page.boundaries} title={page.boundaryTitle} />
           </div>
